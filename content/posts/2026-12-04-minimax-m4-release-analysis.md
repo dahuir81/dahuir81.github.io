@@ -1,10 +1,9 @@
-+++
-title = "MiniMax M4 发布：算力约束下的架构突围与长程执行力"
-date = 2026-12-04
-draft = false
-tags = ["MiniMax", "LLM", "AI芯片", "Agent", "算力生态"]
-categories = ["AI 架构与供应链"]
-+++
+---
+title: "MiniMax M4 发布：算力约束下的架构突围与长程执行力"
+date: 2026-12-04T20:10:00+08:00
+draft: false
+tags: ["MiniMax", "LLM", "AI芯片", "Agent", "算力生态"]
+---
 
 ## 一、核心定位与发布背景
 
