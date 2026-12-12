@@ -3,381 +3,867 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>华为 ESOP / TUP 激励新政：AGY 深度推演与测算审视（2026）</title>
+  <title>2026 华为 ESOP / TUP 激励新政深度推演：150 万股专项与万亿动态修正</title>
   <style>
     :root {
       --bg: #0b0e14;
       --card: #131822;
       --card-2: #19202d;
+      --card-3: #10151e;
       --text: #e6edf3;
+      --subtext: #c9d1d9;
       --muted: #8b949e;
       --border: #263042;
-      --accent: #f85149;
-      --ok: #3fb950;
-      --ok-soft: rgba(63, 185, 80, 0.12);
+      --border-soft: #1e2736;
+      --neg: #f85149;
+      --neg-soft: rgba(248, 81, 73, 0.13);
+      --pos: #3fb950;
+      --pos-soft: rgba(63, 185, 80, 0.13);
       --warn: #d29922;
-      --warn-soft: rgba(210, 153, 34, 0.12);
+      --warn-soft: rgba(210, 153, 34, 0.13);
       --blue: #58a6ff;
+      --blue-soft: rgba(88, 166, 255, 0.13);
+      --purple: #bc8cff;
+      --purple-soft: rgba(188, 140, 255, 0.13);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      padding: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 28px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
+    body {
+      padding: 28px 16px 64px;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(88, 166, 255, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(188, 140, 255, 0.07), transparent 36%);
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    /* Header */
     header {
-      background: linear-gradient(145deg, #161c28, #10141d);
+      background: linear-gradient(155deg, #171e2c 0%, #10151f 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 26px 24px 22px;
       margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
     }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--purple), var(--pos));
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
       font-weight: 600;
-      color: var(--blue);
-      background: rgba(88, 166, 255, 0.12);
-      border: 1px solid rgba(88, 166, 255, 0.25);
       padding: 2px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+      font-family: var(--mono);
     }
-    h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.35; color: #ffffff; }
-    .sub { color: var(--muted); font-size: 14px; margin: 0; }
-    .grid {
+    .pill.blue { color: var(--blue); background: var(--blue-soft); border: 1px solid rgba(88, 166, 255, 0.3); }
+    .pill.purple { color: var(--purple); background: var(--purple-soft); border: 1px solid rgba(188, 140, 255, 0.3); }
+    .pill.warn { color: #f0c674; background: var(--warn-soft); border: 1px solid rgba(210, 153, 34, 0.3); }
+    .pill.pos { color: #7ee787; background: var(--pos-soft); border: 1px solid rgba(63, 185, 80, 0.3); }
+    .pill.neg { color: #ff8b85; background: var(--neg-soft); border: 1px solid rgba(248, 81, 73, 0.3); }
+
+    h1 {
+      font-size: 23px;
+      line-height: 1.35;
+      margin: 0 0 10px;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0;
+    }
+
+    /* Grids */
+    .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      header { padding: 20px 18px; }
+      section { padding: 18px 16px; }
+    }
+    @media (max-width: 440px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* KPI & Mini Cards */
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 13px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .kpi .label { font-size: 12px; color: var(--muted); }
-    .kpi .val { font-size: 24px; font-weight: 700; margin: 4px 0; }
-    .kpi .note { font-size: 12px; color: var(--muted); }
-    .neg { color: var(--accent); }
-    .pos { color: var(--ok); }
-    .blue { color: var(--blue); }
+    .kpi .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi .val {
+      font-size: 20px;
+      font-weight: 700;
+      font-family: var(--mono);
+      line-height: 1.25;
+      margin: 2px 0 6px;
+      color: #ffffff;
+    }
+    .kpi .note {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .subcard {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .subcard h3 {
+      font-size: 14.5px;
+      margin: 0 0 8px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .subcard p, .subcard li {
+      font-size: 13px;
+      color: var(--subtext);
+      margin: 0;
+    }
+    .subcard ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .subcard li { margin-bottom: 5px; }
+
+    /* Sections */
     section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-bottom: 16px;
+      border-radius: 15px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
     }
     h2 {
       font-size: 17px;
-      margin: 0 0 12px;
-      padding-bottom: 8px;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
       color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    ul { margin: 8px 0 0; padding-left: 20px; }
-    li { margin-bottom: 8px; font-size: 14px; color: #d0d7de; }
+    h2 .sec-tag {
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    h3.block-title {
+      font-size: 14.5px;
+      color: #ffffff;
+      margin: 18px 0 8px;
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--subtext);
+    }
+    ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 7px;
+      font-size: 13.8px;
+      color: var(--subtext);
+    }
     strong { color: #ffffff; }
     code {
       background: var(--card-2);
       border: 1px solid var(--border);
       padding: 1px 6px;
       border-radius: 5px;
-      font-size: 12.5px;
+      font-size: 12.2px;
+      font-family: var(--mono);
       color: var(--blue);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
-    th:first-child, td:first-child { text-align: left; }
-    th { color: var(--muted); font-weight: 600; background: var(--card-2); }
-    .callout {
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      margin-top: 14px;
+    .neg { color: var(--neg); font-weight: 600; }
+    .pos { color: var(--pos); font-weight: 600; }
+    .blue { color: var(--blue); font-weight: 600; }
+    .warn-text { color: #f0c674; font-weight: 600; }
+    .purple { color: var(--purple); font-weight: 600; }
+    .mono { font-family: var(--mono); }
+
+    /* Formula block */
+    .formula {
+      background: var(--card-3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--blue);
+      border-radius: 9px;
+      padding: 11px 14px;
+      margin: 10px 0 12px;
+      font-family: var(--mono);
+      font-size: 12.6px;
+      color: #dbeafe;
+      overflow-x: auto;
+      line-height: 1.65;
     }
-    .callout.warn { background: var(--warn-soft); color: #f0c674; border: 1px solid rgba(210, 153, 34, 0.3); }
-    .callout.ok { background: var(--ok-soft); color: #7ee787; border: 1px solid rgba(63, 185, 80, 0.3); }
-    pre.report {
-      white-space: pre-wrap;
-      word-break: break-word;
-      background: var(--card-2);
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 16px;
-      font-size: 13px;
-      line-height: 1.65;
-      color: #d0d7de;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      max-height: 760px;
-      overflow-y: auto;
+      margin: 10px 0 12px;
+      background: var(--card-3);
     }
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 560px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child {
+      text-align: left;
+      white-space: normal;
+      min-width: 120px;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--card-2);
+      font-size: 12px;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight td {
+      background: rgba(88, 166, 255, 0.06);
+    }
+    tr.focus-row td {
+      background: rgba(188, 140, 255, 0.08);
+    }
+
+    /* CSS Progress / Retention Bars */
+    .bar-box {
+      background: var(--card-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+    .bar-title {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      color: var(--subtext);
+    }
+    .bar-track {
+      height: 10px;
+      background: #1c2432;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .fill-blue { background: linear-gradient(90deg, #388bfd, #58a6ff); }
+    .fill-pos { background: linear-gradient(90deg, #2ea043, #3fb950); }
+    .fill-warn { background: linear-gradient(90deg, #b07d19, #d29922); }
+    .fill-neg { background: linear-gradient(90deg, #da3633, #f85149); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 13.3px;
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+    .callout.warn { background: var(--warn-soft); color: #f0c674; border: 1px solid rgba(210, 153, 34, 0.32); }
+    .callout.ok { background: var(--pos-soft); color: #8be998; border: 1px solid rgba(63, 185, 80, 0.32); }
+    .callout.info { background: var(--blue-soft); color: #9ecbff; border: 1px solid rgba(88, 166, 255, 0.32); }
+    .callout.danger { background: var(--neg-soft); color: #ffa198; border: 1px solid rgba(248, 81, 73, 0.32); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="tag">2026-12-12 · AGY 深度推演刷新版</span>
-    <h1>华为 ESOP / TUP 激励新政：测算拆解与动态修正</h1>
-    <p class="sub">综合《董事会通知【2026】049 号》、心声社区测算表、0.4 配比摊薄 1/3 推演及徐直军 2026 算力大会最新动态（由 Antigravity 深度模型完成数学建模）</p>
+    <div class="badges">
+      <span class="pill blue">2026-12-12 · 深度量化推演</span>
+      <span class="pill purple">150万股大持股专项</span>
+      <span class="pill pos">万亿营收 × 昇腾10倍动态修正</span>
+      <span class="pill warn">内部推演口径</span>
+    </div>
+    <h1>华为 ESOP / TUP 激励新政深度分析：150 万股专项与动态均衡模型</h1>
+    <p class="sub">整合《董事会通知【2026】049 号》、1:0.4 总量配发与心声表数学反演、45% 顶格税率下 150 万股 vs 10 万股对比，以及 2026 营收破万亿、昇腾芯片百万片→5 年 10 倍增长下的真实盈亏平衡线。</p>
   </header>
 
-  <div class="grid">
+  <!-- 顶部 4 格核心 KPI -->
+  <div class="grid-4">
     <div class="kpi">
-      <div class="label">第 1 年过渡期（税后）</div>
-      <div class="val neg">-25.3%</div>
-      <div class="note">71,712 vs 原 96,000（10 万股）</div>
+      <div class="label">150万股 · 静态首年 / 稳态</div>
+      <div class="val"><span class="neg">-28.4%</span> → <span class="pos">+17.8%</span></div>
+      <div class="note">税后 103.03万 → 169.56万（原 144万）；第 4 年打平，第 7 年累计填坑</div>
     </div>
     <div class="kpi">
-      <div class="label">第 3 年打平反超（税后）</div>
-      <div class="val pos">+4.1%</div>
-      <div class="note">累计 12 万 TUP，税后 99,936</div>
+      <div class="label">10万股 · 静态首年 / 稳态</div>
+      <div class="val"><span class="neg">-25.3%</span> → <span class="pos">+33.5%</span></div>
+      <div class="note">税后 7.17万 → 12.82万（原 9.60万）；第 3 年打平，第 5 年累计填坑</div>
     </div>
     <div class="kpi">
-      <div class="label">第 5 年稳态上限（税后）</div>
-      <div class="val pos">+33.5%</div>
-      <div class="note">累计 20 万 TUP，税后 128,160</div>
+      <div class="label">零增长 ESOP 稳态稀释</div>
+      <div class="val blue">-37.0% ~ -49.5%</div>
+      <div class="note">绝非仅降 1/3；失血定向回流在职员工，退休股纯承压</div>
     </div>
     <div class="kpi">
-      <div class="label">零增长下 ESOP 权重稀释</div>
-      <div class="val blue">37%~50%</div>
-      <div class="note">失血定向回流在职员工</div>
+      <div class="label">5年保本所需利润 CAGR</div>
+      <div class="val purple">+0.18% vs +14.6%</div>
+      <div class="note">在职150万股(45%税)几乎零增长即打平；退休保留股需翻倍</div>
     </div>
   </div>
 
+  <!-- 一、核心规则与事实边界 -->
   <section>
-    <h2>一、核心结论与测算表审视</h2>
-    <ul>
-      <li><strong>第 1 年降 25.3% 是过渡期假象</strong>：表内只算了第 1 年 1 批 TUP（4 万份），但 ESOP 分红从 1.2 元直接降到 0.72 元；第 3 年（12 万份）即反超，第 5 年稳态（20 万份）税后达 128,160（+33.5%）。</li>
-      <li><strong>隐藏参数“0.7 系数”</strong>：表内 <code>20,160 ÷ 40,000 = 0.504</code> 元/TUP，默认 TUP 单份分红只有 ESOP（0.72 元）的 70%。</li>
-      <li><strong>税负摩擦与企业税盾</strong>：ESOP 扣 20% 股息税，TUP 并入综合所得扣 30%~45% 累进税；但 TUP 作为薪酬可为华为公司带来约 <strong>15% 企业所得税税盾</strong>。</li>
-      <li><strong>万亿营收 + 昇腾 10 倍增长的真正意图</strong>：在 2026 高景气起点推进，是用 <strong>CAGR 8%~15% 的增量蛋糕</strong>对冲老员工绝对额下滑，把零和博弈转化为“在职大赚、退休微降或打平”的增量改革。</li>
-    </ul>
+    <h2>一、核心规则拆解与制度本质 <span class="sec-tag">RULES &amp; INTENT</span></h2>
+    <p>网传新政的底层逻辑，是用<strong>“5 年到期清零、离职即废的动态劳动权益（TUP）”</strong>去切分和重定价<strong>“永久存续的资本性分红（ESOP/ESOP1）”</strong>，在不动摇总股本合法性的前提下，完成从“坐车人食利”向“拉车人激励”的跨群体再分配。</p>
+
+    <div class="grid-3">
+      <div class="subcard">
+        <h3><span>总量 1:0.4 配发 TUP</span><span class="pill blue">核心杠杆</span></h3>
+        <ul>
+          <li>按持有 <code>ESOP+ESOP1</code> <strong>总量</strong>每年免费配发 <code>0.4</code> 倍 TUP（5 年有效、到期清零）。</li>
+          <li><strong>10万股</strong>：年配 4 万、第 5 年稳态挂 <strong>20 万 TUP</strong>。</li>
+          <li><strong>150万股</strong>：年配 60 万、第 5 年稳态挂 <strong>300 万 TUP</strong>。</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3><span>首次认购 +0.3 TUP</span><span class="pill pos">新人补贴</span></h3>
+        <ul>
+          <li>首次买股当年获配 <code>0.4 + 0.3 = 0.7</code> 份 TUP（同享 5 年期）。</li>
+          <li>等价于给新配股提供约 <strong>8%~10% 的隐性折价</strong>，对冲前 2 年分红下行压力。</li>
+          <li>静态表口径下第 2 年即打平（+0.4%），第 5 年高达 +44.5%。</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3><span>首次额度保留 2 年</span><span class="pill purple">免费期权</span></h3>
+        <ul>
+          <li>首次配股资格可延长保留 2 年再决定是否出资认购。</li>
+          <li>金融本质是赠送新人一张 <strong>2 年期美式看涨期权</strong>。</li>
+          <li>可观望 2027–2028 实际分红率及昇腾盈利节奏后再行权。</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="callout warn">
-      <strong>事实边界</strong>：目前唯一硬依据是<strong>董事会【2026】049 号通知</strong>（2027-01-01 生效）；“分红降到 0.72 元 / 5 年期 / 0.7 系数”均属心声社区推测口径。
+      <strong>事实边界与口径说明：</strong>目前唯一官方硬依据为<strong>《董事会通知【2026】049 号》</strong>（2027-01-01 生效）。心声社区流传的“每股分红从 <code>1.20</code> 元降到 <code>0.72</code> 元、5 年无递延、TUP 隐含系数 <code>0.70</code>”均属基于<strong>存量总量每年 1:0.4 配发</strong>的推演口径（坊间另有“仅按年度新增配股 1:0.4 配发”的温和口径，不会引发大面积存量摊薄）。本文基准沿用 <code>D0 = 1.20 元/股</code>。
     </div>
   </section>
 
+  <!-- 二、穿透 0.4 摊薄 1/3 与心声表 4 大漏洞 -->
   <section>
-    <h2>二、1~5 年滚动爬坡推演（以 10 万股 ESOP 为例）</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>年度</th>
-          <th>有效 TUP 持有量</th>
-          <th>ESOP 税后 (20%)</th>
-          <th>TUP 税后 (30%)</th>
-          <th>税后合计</th>
-          <th>较改革前 (96,000)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>第 1 年</td><td>40,000</td><td>57,600</td><td>14,112</td><td>71,712</td><td class="neg">-25.3%</td></tr>
-        <tr><td>第 2 年</td><td>80,000</td><td>57,600</td><td>28,224</td><td>85,824</td><td class="neg">-10.6%</td></tr>
-        <tr><td>第 3 年</td><td>120,000</td><td>57,600</td><td>42,336</td><td>99,936</td><td class="pos">+4.1%</td></tr>
-        <tr><td>第 4 年</td><td>160,000</td><td>57,600</td><td>56,448</td><td>114,048</td><td class="pos">+18.8%</td></tr>
-        <tr><td>第 5 年（稳态）</td><td>200,000</td><td>57,600</td><td>70,560</td><td>128,160</td><td class="pos">+33.5%</td></tr>
-      </tbody>
-    </table>
+    <h2>二、数学穿透：为什么都说“降 1/3”？心声表藏着哪 4 个漏洞？ <span class="sec-tag">MATH AUDIT</span></h2>
+
+    <h3 class="block-title">1. “0.4 配比摊薄 1/3”的三种数学真相（利润池零增长假设）</h3>
+    <ul>
+      <li><strong>直觉一 · 单期扩股错觉（降 28.6% ≈ 1/3）</strong>：部分评论误以为 <code>1:0.4</code> 是一次性扩股 40%，于是按 <code>1 / (1 + 0.4) = 71.43%</code> 得出降幅 <strong>28.57%</strong>。错在忽略了 TUP 是<strong>连续 5 年滚动叠发</strong>，稳态权重远超 1.4 倍。</li>
+      <li><strong>直觉二 · 拍脑袋切蛋糕（降 40%——心声表真实底牌）</strong>：直接假定从分红盘子切走 40% 给 TUP，ESOP 锁死在 <code>0.60 × D0</code>（<code>1.20 → 0.72</code> 元）。这虽不满足总量守恒，却是网传测算表的生成起点。</li>
+      <li><strong>真相 · 5 年滚动稳态动态摊薄模型</strong>：设全公司 ESOP 中在职占比 <code>α</code>（基准取 <strong>0.70</strong>，退休保留股占 30%），TUP 税前分红系数为 <code>c</code>，第 <code>t</code> 年有效累加批次数为 <code>t̃</code>（无递延稳态 <code>t̃=5</code> 即挂 2.0 份 TUP；传统递延 <code>0, 1/3, 2/3, 1, 1</code> 稳态 <code>t̃=3</code> 等效 1.2 份）。零增长下 ESOP 分红保留率：</li>
+    </ul>
+
+    <div class="formula">
+      S_eff(t) = S · (1 + 0.4 · α · c · t̃) &nbsp;&nbsp;⇒&nbsp;&nbsp; k_t = D_t / D_0 = (1 + g)^t / (1 + 0.4 · α · c · t̃)
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>零增长（g = 0%）第 5 年稳态 ESOP 降幅</th>
+            <th>α = 0.60（退休40%）</th>
+            <th>α = 0.70（基准假设）</th>
+            <th>α = 0.80（退休20%）</th>
+            <th>α = 1.00（全员在职）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>传统递延</strong>（等效 1.2 TUP，c = 0.7）</td>
+            <td class="warn-text">-33.5%（刚好 1/3）</td>
+            <td class="neg">-37.0%</td>
+            <td class="neg">-40.2%</td>
+            <td class="neg">-45.7%</td>
+          </tr>
+          <tr>
+            <td><strong>传统递延</strong>（等效 1.2 TUP，c = 1.0）</td>
+            <td class="neg">-41.9%</td>
+            <td class="neg">-45.7%</td>
+            <td class="neg">-49.0%</td>
+            <td class="neg">-54.5%</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>无递延全额</strong>（稳态 2.0 TUP，c = 0.7）</td>
+            <td class="neg">-45.7%</td>
+            <td class="neg">-49.5%</td>
+            <td class="neg">-52.8%</td>
+            <td class="neg">-58.3%</td>
+          </tr>
+          <tr>
+            <td><strong>无递延全额</strong>（稳态 2.0 TUP，c = 1.0）</td>
+            <td class="neg">-54.5%</td>
+            <td class="neg">-58.3%</td>
+            <td class="neg">-61.5%</td>
+            <td class="neg">-66.7%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>可见，只有“传统递延 + c=0.7 + 退休股高达 40%”的特定组合才刚好对应 <strong>-33.5%</strong>；若按无递延 5 年稳态（2.0 TUP），<strong>零增长下 ESOP 每股分红真实降幅接近腰斩（-49.5%）</strong>。</p>
+
+    <h3 class="block-title">2. 逆向验算心声测算表（-25.3% → +33.5%）与 4 大隐蔽漏洞</h3>
+    <div class="formula">
+      联立第1年(-25.3%)与第5年(+33.5%): x + y = 0.747, x + 5y = 1.335 &nbsp;⇒&nbsp; x = 0.600（ESOP砍40%）, y = 0.147/年<br>
+      验算单批增量: y = 0.4 × c × 0.60 × (1 - τ_TUP) / 0.80 = 0.21 × (1 - τ_TUP) = 0.147 &nbsp;⇒&nbsp; c = 0.70, τ_TUP = 30.0%（唯一解）
+    </div>
+
+    <ul>
+      <li><strong>漏洞一 · 先克扣后扩池的自相矛盾</strong>：心声表把 ESOP 静态锁死在 <code>0.72</code> 元（0.60×D0）。第 1 年全公司分红总支出骤降 ~28%（不降池不可能跌到 0.72）；而第 5 年在职员工税前合计达 <code>1.44×D0</code>，若 α=0.70 需全公司扩池 <strong>+18.8%</strong> 才能撑住该表，并非纯零和切蛋糕。</li>
+      <li><strong>漏洞二 · 高职级 45% 边际个税的“税负楔子”</strong>：表内隐含 <code>τ_TUP = 30%</code> 仅适配中基层；高持股老兵基本薪资+年终奖早已占满低税档，新增 TUP 直接顶格适用 <strong>45%</strong>，导致部分转给在职的收益被税务局以 25 个百分点的税率差抽走。</li>
+      <li><strong>漏洞三 · 被普遍忽略的“15% 企业所得税税盾”</strong>：ESOP 来自税后净利润，每发 1 元需消耗 <code>1/(1-0.15) = 1.1765</code> 元税前利润（EBT）；而 TUP 计入<strong>薪酬费用税前扣除</strong>，每发 1 元仅耗 <code>1.00</code> 元 EBT（自带 <strong>+17.65% 资金杠杆</strong>）。计入企业税盾后，支撑心声表第 5 年稳态全公司仅需 EBT 增长 <strong>+10.0%</strong>（年化 1.9%）。</li>
+      <li><strong>漏洞四 · 递延节奏与净资产增值期权</strong>：若沿用华为传统 TUP <code>0, 1/3, 2/3, 1, 1</code> 递延，前 2 年现金流更疼但摊薄更轻；且第 5 年到期时传统 TUP 还会兑现 5 年期<strong>每股净资产增值</strong>（BV5 - BV0）。</li>
+    </ul>
+
+    <!-- 全链路留存率对比条 -->
+    <div class="bar-box">
+      <div class="bar-title">
+        <strong>全链路税收留存率穿透（每 1.00 元税前利润 EBT，员工最终税后到手比例）</strong>
+        <span class="mono">企业税 τ_c = 15% · ESOP 股息税 20%</span>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>TUP · 30% 个税档（中基层骨干，免企业税）</span><strong class="pos">70.0%（反超旧制 +2.0pct）</strong></div>
+        <div class="bar-track"><div class="bar-fill fill-pos" style="width: 70%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>ESOP 旧制（企业税15% + 个人股息税20%）</span><strong class="blue">68.0%（基准参照线）</strong></div>
+        <div class="bar-track"><div class="bar-fill fill-blue" style="width: 68%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>TUP · 35% 个税档（17–19 级骨干）</span><strong class="warn-text">65.0%（微损 3.0pct）</strong></div>
+        <div class="bar-track"><div class="bar-fill fill-warn" style="width: 65%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>TUP · 45% 顶格税档（150万股高管/大户）</span><strong class="neg">55.0%（综合税损 13.0pct）</strong></div>
+        <div class="bar-track"><div class="bar-fill fill-neg" style="width: 55%;"></div></div>
+      </div>
+    </div>
   </section>
 
+  <!-- 三、【专项测算】150万股大持股场景 -->
   <section>
-    <h2>三、Antigravity 完整深度推演报告原文</h2>
-    <pre class="report">&gt; **前提声明**：截至 2026 年底，本文讨论的“按 ESOP+ESOP1 总量每年 1:0.4 配发 TUP”等细则属于内部社区及坊间流传的改革版本，**华为官方尚未发布正式红头文件**。坊间另存在“按年度新增配股 1:0.4 配发”的温和版本；但只有按**“存量持有总量每年 1:0.4 配发”**口径，才会触发全网热议的“分红大摊薄”与“5年滚动稳态”效应。下文严格基于该“总量配发”口径建立数学模型并开展深度推演。
+    <h2>三、【专项测算】150 万股大持股场景（45% 顶格个税） <span class="sec-tag">1.5M SHARES DEEP DIVE</span></h2>
+    <p><strong>场景设定</strong>：持有 ESOP+ESOP1 合计 <strong>150 万股</strong>，改制前按 <code>D0 = 1.20 元/股</code> 分红，税前 <strong>180.00 万</strong>、扣 20% 股息税（36.00 万）后税后 <strong>144.00 万</strong>。改制后每年配发 <strong>60 万 TUP</strong>，第 5 年稳态滚动持有 <strong>300 万 TUP</strong>，由于主业年薪+奖金基数高，TUP 全部按 <strong>45% 顶格综合所得税</strong>计算。</p>
 
----
+    <h3 class="block-title">A. 心声测算表静态口径（ESOP 0.72 元、TUP 0.504 元，5 年无递延）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>年度（有效 TUP）</th>
+            <th>ESOP 税前</th>
+            <th>TUP 税前</th>
+            <th>税前合计（较180万）</th>
+            <th>缴税额（综合税率）</th>
+            <th>税后合计（较144万）</th>
+            <th>累计盈亏差（vs旧制）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>第 1 年</strong>（60 万）</td>
+            <td>108.00万</td>
+            <td>30.24万</td>
+            <td>138.24万 <span class="neg">(-23.2%)</span></td>
+            <td>35.21万 (25.5%)</td>
+            <td><strong>103.03万</strong> <span class="neg">(-28.4%)</span></td>
+            <td class="neg">-40.97万</td>
+          </tr>
+          <tr>
+            <td>第 2 年（120 万）</td>
+            <td>108.00万</td>
+            <td>60.48万</td>
+            <td>168.48万 <span class="neg">(-6.4%)</span></td>
+            <td>48.82万 (29.0%)</td>
+            <td>119.66万 <span class="neg">(-16.9%)</span></td>
+            <td class="neg">-65.30万</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>第 3 年</strong>（180 万）</td>
+            <td>108.00万</td>
+            <td>90.72万</td>
+            <td>198.72万 <span class="pos">(+10.4%)</span></td>
+            <td>62.42万 (31.4%)</td>
+            <td><strong>136.30万</strong> <span class="neg">(-5.3%)</span></td>
+            <td class="neg">-73.01万（坑底）</td>
+          </tr>
+          <tr>
+            <td>第 4 年（240 万）</td>
+            <td>108.00万</td>
+            <td>120.96万</td>
+            <td>228.96万 <span class="pos">(+27.2%)</span></td>
+            <td>76.03万 (33.2%)</td>
+            <td>152.93万 <span class="pos">(+6.2%)</span></td>
+            <td class="neg">-64.08万</td>
+          </tr>
+          <tr class="focus-row">
+            <td><strong>第 5 年稳态</strong>（300 万）</td>
+            <td>108.00万</td>
+            <td>151.20万</td>
+            <td><strong>259.20万</strong> <span class="pos">(+44.0%)</span></td>
+            <td><strong>89.64万 (34.6%)</strong></td>
+            <td><strong>169.56万</strong> <span class="pos">(+17.8%)</span></td>
+            <td class="neg">-38.52万（第7年转正）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout danger">
+      <strong>静态表下的残酷税负事实</strong>：第 5 年稳态税前虽涨了 <strong>+79.20 万（+44.0%）</strong>，但年缴税额从 36.00 万飙升至 <strong>89.64 万</strong>（多缴 53.64 万）——即 <strong>67.7% 的税前增量流向了税务局</strong>，个人税后仅实增 +25.56 万（+17.8%）。更关键的是，前 3 年累计少拿 <strong>73.01 万</strong>，直到<strong>第 7 年</strong>累计现金流才勉强填平（+12.60 万）！
+    </div>
 
-## 核心结论速览（Executive Summary）
-
-1. **制度本质**：网传新政是一场针对“拉车人（在职奋斗者）”与“坐车人（存量/退休食利者）”的**大规模跨群体利润再分配**。通过压低永久资本（ESOP）的单位分红权重、将增量收益注入“5年到期清零、离职即废”的动态劳动权益（TUP），华为在不动摇总股本合法性的前提下，完成了从**“存量资本主导”向“当期贡献主导”**的结构性切换。
-2. **数学真相（拆解“降 1/3”与网传测算表）**：
-   - 全网流传的“分红降低 1/3”多源于单期扩股直觉（$1/1.4 \approx 71.4\%$，降 $28.6\%$）或切蛋糕粗算；但在**5年滚动稳态（每股在职 ESOP 叠加 2.0 份存续 TUP）**下，若利润池零增长，ESOP 每股分红真实降幅可达 **37.0%~49.5%**（而非仅 1/3）。
-   - 网传测算表（第 1 年税后 **-25.3%** → 第 5 年稳态 **+33.5%**）经逆向反演，其底层唯一精确参数为：**ESOP 分红一次性砍 40%（锁死在 $0.60 D_0$）+ TUP 税前系数 $0.70$ + TUP 个税按 $30\%$ 计**。该表存在四大隐患：**未考虑总利润池约束、低估高职级 45% 边际个税、忽略 TUP 费用化带来的企业所得税税盾、未区分递延归属机制**。
-3. **基本面胜负手（万亿营收 + 昇腾 5 年 10 倍）**：
-   - **在职员工**的“保本门槛”极低（算上 TUP 企业税盾后，即便公司利润**零增长**，5年稳态税后收益仍为正）；若叠加华为 2026 营收破万亿、昇腾芯片 5 年 10 倍增长驱动分红池实现年化 **8%~15%** 扩张，在职员工第 5 年税后收益将暴涨 **+45.6% ~ +126.0%**。
-   - **退休保留股员工**则面临极高的“保本门槛”：由于无法续配 TUP，华为未来 5 年分红池必须累计增长 **+58.8% ~ +98.0%**（年化 CAGR **9.7% ~ 14.6%**），退休员工每股分红才勉强打平；在基准增长（CAGR 8%）下仍将实际缩水 **-7.5% ~ -25.8%**。
-
----
-
-## 一、 核心规则拆解与机制意图
-
-| 政策条款（网传总量口径） | 机制运行逻辑 | 战略意图与金融本质 |
-| :--- | :--- | :--- |
-| **持有 ESOP+ESOP1 总量每年 1:0.4 配发 TUP** | 无需员工出资，每年按在职持股总量免费授予 0.4 倍 TUP；每批 5 年有效、到期清零 | 第 5 年进入滚动稳态：每股在职 ESOP 身上稳定挂载 **$5 \times 0.4 = 2.0$ 份 TUP**（每年新发 0.4、到期清零 0.4），大幅稀释纯存量股权重 |
-| **首次认购额外送 0.3 TUP** | 首次买股当年获配 $0.4 + 0.3 = 0.7$ 份 TUP（该 0.3 份同享 5 年有效期） | 相当于给新人认购提供 **~8%~10% 的隐性折价补贴**，平滑新政前 2 年分红率下行带来的买股回本焦虑 |
-| **首次配股额度保留期延长 2 年** | 获得首次配股资格后，允许最长观察 2 年再决定是否掏钱认购 | 免费赠予新人一张 **2 年期美式看涨期权**：既缓解安家/贷款现金流压力，又允许新人观望 2 年新政实际分红率后再行权 |
-
----
-
-## 二、 审视计算逻辑（一）：为什么评论都说“0.4 配比会让 ESOP 分红降低 1/3”？
-
-坊间关于“降 1/3”的说法，实际上混杂了**三种完全不同的数学逻辑**。只有在利润池恒定（$P_t = P_0$）的前提下，才能看清各自的偏差所在：
-
-### 1. 逻辑一：静态单期扩股直觉（降 28.6% ≈ “约 1/3”）
-很多评论把 `1:0.4` 误解为**一次性扩股 40%**，假设 TUP 与 ESOP 同权分红且利润池不变：
-$$\frac{D_1}{D_0} = \frac{1}{1 + 0.4} = \frac{5}{7} \approx 71.43\% \implies \text{降幅 } 28.57\%$$
-口语化传播中常被四舍五入为“降低近 1/3”。**错误在于**：忽略了 TUP 是**每年滚动新发、5 年才清零**，第 2~5 年总权益基数会持续膨胀，远不止 1.4 倍。
-
-### 2. 逻辑二：静态切蛋糕粗算（降 40%——网传测算表的真实底牌）
-部分测算者直接将“配 0.4 TUP”拍脑袋简化为“从原分红盘子切走 40% 给 TUP，ESOP 只剩 60%”（即 $k = D_{\text{new}}/D_0 = 0.60$）。这虽然不是严谨的股本摊薄公式，却恰好是下文**网传测算表的精确生成假设**。
-
-### 3. 逻辑三：5 年滚动稳态下的真实动态摊薄模型（被严重低估的深水区）
-设全公司 ESOP 总股本为 $S$，其中**在职员工持股占比为 $\alpha$**（退休保留股占比 $1-\alpha$；参考华为约 16~17 万持股人结构，行业估算 $\alpha \approx 0.65 \sim 0.80$，下文基准取 **$\alpha = 0.70$**），每份 TUP 的税前分红折算系数为 $c$（如 $c=0.7$ 或 $1.0$），第 $t$ 年有效参与分红的累加批次数为 $\tilde{t}$：
-- **口径 A（无递延，首年即全额分红）**：$\tilde{t} = t$，第 5 年稳态 $\tilde{t} = 5$（每股在职 ESOP 挂 $2.0$ 份有效 TUP）；
-- **口径 B（华为传统 TUP 递延：`0, 1/3, 2/3, 1, 1`）**：第 1~5 年累加有效权重依次为 $0,\; \frac{1}{3},\; 1,\; 2,\; 3$，第 5 年稳态 $\tilde{t} = 3$（等效 $1.2$ 份满权 TUP）。
-
-在**税后利润池不变（零增长）**的前提下，第 $t$ 年全公司等效分红权益基数为：
-$$S_{\text{eff}}(t) = S \cdot \left(1 + 0.4 \cdot \alpha \cdot c \cdot \tilde{t}\right)$$
-因此，ESOP 每股分红保留率 $k_t = \frac{D_t}{D_0} = \frac{1}{1 + 0.4 \alpha c \tilde{t}}$。
-
-| 零增长利润池（$P_5=P_0$）第 5 年稳态摊薄测算 | $\alpha = 0.60$（退休占40%） | **$\alpha = 0.70$（基准假设）** | $\alpha = 0.80$（退休占20%） | $\alpha = 1.00$（全员在职） |
-| :--- | :---: | :---: | :---: | :---: |
-| **传统递延（稳态 1.2 TUP），$c=0.7$** | **-33.5%** | **-37.0%** | -40.2% | -45.7% |
-| **传统递延（稳态 1.2 TUP），$c=1.0$** | -41.9% | **-45.7%** | -49.0% | -54.5% |
-| **无递延全额（稳态 2.0 TUP），$c=0.7$** | -45.7% | **-49.5%** | -52.8% | -58.3% |
-| **无递延全额（稳态 2.0 TUP），$c=1.0$** | -54.5% | **-58.3%** | -61.5% | -66.7% |
-
-&gt; **关键发现**：在零增长假设下，只有“传统递延 + $c=0.7$ + 退休占比高达 40%”的极特定组合才刚好对应 **-33.5%（降低 1/3）**；一旦进入无递延或 $c=1.0$ 的 5 年滚动稳态，**ESOP 每股分红的真实摊薄幅度将直奔 45%~58%（接近腰斩）**！
-
----
-
-## 三、 审视计算逻辑（二）：逆向验算网传测算表（-25.3% → +33.5%）与 4 大漏洞审计
-
-### 1. 精确数学反演：还原网传测算表的唯一公式
-设旧制下每股 ESOP 税后分红为基准 $100\%$（即 $I_{\text{old}} = (1 - 20\%) D_0 = 0.80 D_0$）。
-若设新政下 ESOP 税后保留比例为 $x$，每年新增一批（$0.4$ 份）TUP 带来的税后增量比例为 $y$，由网传测算表给出的两个锚点（第 1 年 $-25.3\% \Rightarrow 0.747$，第 5 年 $+33.5\% \Rightarrow 1.335$）建立联立方程：
-$$\begin{cases} x + 1 \cdot y = 0.747 \\ x + 5 \cdot y = 1.335 \end{cases} \implies \begin{cases} y = \dfrac{1.335 - 0.747}{4} = \mathbf{0.1470} \quad (+14.70\%/\text{年}) \\ x = 0.747 - 0.147 = \mathbf{0.6000} \quad (\text{即 ESOP 直接砍 } 40\%) \end{cases}$$
-
-进一步验证 $y = 0.1470$ 的内部构成（ESOP 股息税 $20\%$，TUP 隐含分红系数 $c = 0.70$，TUP 综合个税率 $\tau_{\text{TUP}}$）：
-$$y = \frac{0.4 \times (c \cdot x \cdot D_0) \times (1 - \tau_{\text{TUP}})}{0.80 D_0} = \frac{0.4 \times 0.70 \times 0.60 \times (1 - \tau_{\text{TUP}})}{0.80} = 0.21 \times (1 - \tau_{\text{TUP}})$$
-令 $0.21 \times (1 - \tau_{\text{TUP}}) = 0.1470$，**唯一精确解为 $\tau_{\text{TUP}} = 30.0\%$**！
-
-由此可 100% 精确复现网传测算表，并横向对比不同个税档位的敏感性：
-
-| 年度（滚动存续 TUP） | 网传表原值（$k=0.60, c=0.70, \tau=30\%$） | 修正税档：35% 综合个税（17–19 级骨干） | 修正税档：45% 顶格个税（20 级+高持股老兵） | 首次认购新人（含 +0.3 TUP，$\tau=30\%$） |
-| :--- | :---: | :---: | :---: | :---: |
-| **第 1 年（0.4 TUP）** | **-25.3%** | -26.4% | -28.4% | **-14.3%**（首年即 0.7 TUP） |
-| **第 2 年（0.8 TUP）** | -10.6% | -12.7% | -16.9% | +0.4%（第 2 年即打平） |
-| **第 3 年（1.2 TUP）** | **+4.1%**（回本拐点） | +1.0% | **-5.4%**（仍亏损） | +15.1% |
-| **第 4 年（1.6 TUP）** | +18.8% | +14.6% | **+6.2%**（推迟至第 4 年回本） | +29.8% |
-| **第 5 年稳态（2.0 TUP）** | **+33.5%** | **+28.2%** | **+17.8%** | **+44.5%**（第 6 年起回归 +33.5%） |
-
-### 2. 网传测算表的 4 大隐蔽漏洞与财务穿透
-
-1. **漏洞一：静态锁死 $k=0.60$，隐含“先克扣、后扩池”的自相矛盾**
-   - 在网传表第 1 年，公司在职员工每股 ESOP+TUP 税前合计仅支付 $0.60 + 0.4 \times 0.7 \times 0.60 = \mathbf{0.768 D_0}$，退休员工支付 $0.60 D_0$，全公司第 1 年总分红支出骤降 **~28%**（若利润池未降，第 1 年 ESOP 根本不会跌 40%）。
-   - 反之，到第 5 年稳态，在职员工每股 ESOP+TUP 税前合计高达 $0.60 + 2.0 \times 0.7 \times 0.60 = \mathbf{1.44 D_0}$。若 $\alpha=0.70$，全公司总分红现金支出为 $0.70 \times 1.44 + 0.30 \times 0.60 = \mathbf{1.188 P_0}$（需扩池 **+18.8%**）；若无退休股（$\alpha=1$），则需扩池 **+44.0%**。**也就是说，网传表隐含了一个未明说的前提：华为未来 5 年分红盘子必须温和扩容，而非零和切蛋糕。**
-2. **漏洞二：个税边际税率错配带来的“税负摩擦（Tax Wedge）”**
-   - ESOP 分红按“利息、股息、红利所得”独立征收 **20%** 比例税；TUP 收益并入“工资、薪金所得”适用 **3%~45% 超额累进税率**。
-   - 华为存量 ESOP 大户集中在 18~22 级，其基本薪资+年终奖已占满低税率档位，新增 TUP 几乎全部落在 **35%~45%** 边际区间。如上表所示，45% 税档下稳态收益从 `+33.5%` 锐减至 `+17.8%`——**若利润池不增长，从退休员工手里“切”出来的利益，很大一部分被税务局以 25 个百分点的税率差抽走了！**
-3. **漏洞三：忽略了极其关键的“企业所得税税盾（Corporate Tax Shield）”**
-   - 这是绝大多数草根测算完全遗漏的企业财务核心差异：
-     - **ESOP 分红**来自**税后净利润**，不可抵扣企业所得税。按华为核心主体约 $\tau_c \approx 15\%$ 高新技术企业有效税率计算，公司每发 1 元 ESOP 税前分红，需消耗 $\frac{1}{1-0.15} = \mathbf{1.1765}$ 元税前利润（EBT）；
-     - **TUP 兑现**在会计与税法上计入**员工薪酬费用**，在税前直接扣除，每发 1 元 TUP 仅消耗 **1.00 元 EBT**（自带 **+17.65% 的资金杠杆效应**）。
-   - **合并“公司+个人”全链路留存率**后，格局截然不同：
-     - **ESOP 链路总留存率** $= (1 - 15\%) \times (1 - 20\%) = \mathbf{68.0\%}$；
-     - **TUP 链路总留存率** $= 1 \times (1 - \tau_{\text{TUP}})$：
-       - 对 30% 税档中基层骨干：留存率 **70.0%**（**反而比 ESOP 的 68.0% 省税 2 个百分点！**）
-       - 对 35% 税档骨干：留存率 **65.0%**（仅微损 3 个百分点）
-       - 对 45% 税档高管：留存率 **55.0%**（确实存在 13 个百分点的综合税损）
-   - **惊人的财务推论**：计入 15% 企业税盾后（$\alpha=0.70$），华为要支撑网传测算表第 5 年的 `k=0.60` 与 `+33.5%` 稳态，全公司 5 年所需的税前利润（EBT）增量并非 +18.8%，而**仅仅只需要 +10.0%**（年化 CAGR 仅 **1.9%**）！同时，TUP 费用化会直接拉低财务报表上的账面净利润和 EPS，成为账面 ESOP 每股分红下行的会计推手。
-4. **漏洞四：忽略了 TUP 的递延节奏与第 5 年净资产增值兑现**
-   - 若新政沿用华为传统 TUP `0, 1/3, 2/3, 1, 1` 递延规则，第 1 年员工拿不到新 TUP 分红，现金流阵痛期比网传表更陡峭，但对 ESOP 的稳态摊薄也更温和；此外，传统 TUP 第 5 年到期时除了年度分红，还兑现 5 年间的**每股净资产增值**（$BV_{t+5} - BV_t$），在华为万亿扩张周期下将构成额外正向期权。
-
----
-
-## 四、 基本面动态耦合：华为 2026 万亿营收 + 昇腾 5 年 10 倍增长的利润传导
-
-结合 2026 全球核心供应伙伴大会披露的官方里程碑：
-- **规模底座**：2026 年华为营收首次突破 **1 万亿元人民币**（刷新 2020 年 8914 亿元历史极值），全面走出制裁紧缩期；
-- **核心引擎**：2026 年昇腾 AI 芯片全年发货量正式**突破 100 万片**，且轮值董事长徐直军判断**未来 5 年有望实现 10 倍增长**（2031 年剑指千万片级，并向超节点及超百万卡智算集群演进）。
-
-**审慎的财务传导映射（切忌将“芯片销量 10 倍”线性等同于“分红 10 倍”）**：
-1. 昇腾从百万片迈向千万片并叠加超节点整机/集群溢价，将带来数千亿级的高毛利新增营收，叠加鸿蒙生态与智能汽车解决方案进入全面收获期，华为税前经营现金流（EBITDA）与税前利润（EBT）中枢必然大幅抬升；
-2. 但同时，先进制程攻坚、国产算力供应链 Capex、每年超 1800 亿~2500 亿级研发投入均具极强刚性，公司必须留存相当比例的利润用于内生投资。
-
-因此，我们在模型中设置未来 5 年（2026–2031）**可分配税前总池子（含 ESOP 税前利润消耗 + TUP 费用池）**的三档情景：
-- **情景一（悲观/零增长，$g = 0\%$，$P_5/P_0 = 1.00\times$）**：高强度 Capex 吞噬全部利润增量，分红池维持现状；
-- **情景二（基准/稳健扩张，$g = 8\%$，$P_5/P_0 = 1.47\times$）**：万亿底座上稳步释放利润，昇腾放量贡献增量但研发维持高位；
-- **情景三（乐观/高增兑现，$g = 15\%$，$P_5/P_0 = 2.01\times$）**：昇腾 10 倍放量叠加集群规模效应全面兑现为高利润率，分红池 5 年翻倍。
-
----
-
-## 五、 在职员工 vs 退休/离职员工：收益结构数学模型与量化矩阵
-
-### 1. 通用动态均衡数学模型（含利润增长率 $g$ 与等效股本扩张）
-设利润池以年复合增速 $g$ 增长（$P_t = P_0 (1+g)^t$），基准在职持股占比 $\alpha = 0.70$，TUP 分红系数 $c = 0.70$（下文同时对比无递延 $\tilde{t}=5$ 与传统递延 $\tilde{t}=3$），且暂按保守口径（**不额外计入 15% 企业税盾红利**，若计入税盾则下表所有正收益还将再上移约 **+6%~+10%**）：
-
-- **ESOP 每股分红动态保留率（亦即退休保留股员工的税后收益比）**：
-  $$R_{\text{retired}}(t) = k_t = \frac{D_t}{D_0} = \frac{(1+g)^t}{1 + 0.4 \cdot \alpha \cdot c \cdot \tilde{t}}$$
-- **在职持股员工综合税后收益比**（以旧制税后 $0.80 D_0$ 为基准 1）：
-  $$R_{\text{active}}(t) = k_t \cdot \left[1 + \frac{0.4 \cdot c \cdot \tilde{t} \cdot (1 - \tau_{\text{TUP}})}{0.80}\right]$$
-
-### 2. 第 5 年滚动稳态全景对比矩阵（$\alpha = 0.70$）
-
-| 经营增长情景（2026→2031） | TUP 归属口径 | **退休保留股员工**（纯 ESOP 税后变化） | **在职员工**（30% 税档） | **在职员工**（35% 税档） | **在职员工**（45% 顶格税档） |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **悲观：零增长**&lt;br&gt;（$g=0\%, P_5=1.00\times$） | 无递延（稳态 2.0 TUP，$c=0.7$） | **-49.5%** | +12.4% | +8.0% | **-0.9%** *(计税盾为 +7.1%)* |
-| | 传统递延（等效 1.2 TUP，$c=0.7$） | **-37.0%** | +9.3% | +6.0% | **-0.7%** |
-| **基准：稳健扩张**&lt;br&gt;（$g=8\%, P_5=1.47\times$） | 无递延（稳态 2.0 TUP，$c=0.7$） | **-25.8%** | **+65.1%** | **+58.6%** | **+45.6%** |
-| | 传统递延（等效 1.2 TUP，$c=0.7$） | **-7.5%** | **+60.5%** | **+55.7%** | **+46.0%** |
-| **乐观：高增兑现**&lt;br&gt;（$g=15\%, P_5=2.01\times$） | 无递延（稳态 2.0 TUP，$c=0.7$） | **+1.6%**（刚刚打平） | **+126.0%** | **+117.1%** | **+99.4%** |
-| | 传统递延（等效 1.2 TUP，$c=0.7$） | **+26.7%** | **+119.8%** | **+113.1%** | **+99.8%** |
-
-### 3. 核心指标：两类群体的“保本增长率阈值 $g^*$”
-
-令 $R(5) = 1$ 反解未来 5 年华为利润池所需的最低增速：
-
-| 测算口径（$\alpha = 0.70$） | **退休员工保本所需 5 年总利润增长（CAGR）** | **在职员工（30% 税档）保本所需增长** | **在职员工（45% 税档）保本所需增长** |
-| :--- | :---: | :---: | :---: |
-| **无递延（稳态 2.0 TUP，$c=0.7$）** | **+98.0%（年化 14.6%）** | **-11.0%（年化 -2.3%）** | +0.9%（年化 +0.2%） |
-| **传统递延（等效 1.2 TUP，$c=1.0$）** | **+84.0%（年化 13.0%）** | **-10.2%（年化 -2.1%）** | +0.8%（年化 +0.2%） |
-| **传统递延（等效 1.2 TUP，$c=0.7$）** | **+58.8%（年化 9.7%）** | **-8.5%（年化 -1.8%）** | +0.7%（年化 +0.1%） |
-
-### 4. 分群体收益结构深度画像
-
-#### A. 在职员工（“拉车人”）：短期阵痛、中期丰收、强锁定分化
-1. **首次认购新人（绝对政策红利受益者）**：
-   - 首年额外获送 $0.3$ 份 TUP（当年即达 $0.7$ 份），叠加 2 年配股额度保留期。即便按最悲观的网传表测算，新人第 2 年即翻正，第 5 年高出老员工 11 个百分点。
-   - **最优财务策略**：充分利用 **2 年保留期**，在观察清楚 2027–2028 年实际每股分红率及昇腾盈利节奏后再决定行权节奏，用零成本期权锁死下行风险。
-2. **中坚骨干（15–18 级，边际个税 25%–35%）**：
-   - 本次改革的**最大结构性赢家**。既享受从退休股转移过来的税前份额，又因个税处于 30% 左右，结合企业税盾后全链路税负效率高于旧制。在基准增长下 5 年稳态税后收益增幅达 **+55% ~ +65%**。
-3. **高持股老员工/高管（19–22+ 级，边际个税 45%）**：
-   - 呈现典型的**“先苦后甜 + 资产降级”**特征：
-     - **收益端**：前 2~3 年承受严重的现金流下行（个税 45% 吞噬大量 TUP 收益），需依赖华为万亿后的利润扩张（CAGR $\ge 8\%$）才能在第 4~5 年获得 +45% 左右的净增长；
-     - **资产属性端（最隐蔽的损失）**：原本属于**“永久性、可带入退休的资本收益”**，有近一半被置换成了**“必须在职、5 年清零的劳动收益”**。这意味着其**“提早退休/躺平”的财务自由底牌被大幅削弱**，必须继续留在牌桌上干满 5 年滚动周期。
-
-#### B. 退休保留股员工与离职员工（“坐车人”与退出者）：刚性稀释与高沉没成本
-1. **退休保留股员工（结构性承压方）**：
-   - 退休后丧失每年 0.4 新增 TUP 资格，成为纯粹的“存量 ESOP 持有者”。
-   - 数学模型揭示了残酷现实：**即便华为在万亿营收与昇腾放量带动下实现年化 8% 的稳健利润增长（5 年涨 47%），退休员工每股分红依然跑不赢 TUP 的等效扩股速度，实际现金流仍将萎缩 -7.5% ~ -25.8%**。唯有昇腾 10 倍增长兑现出 **年化 10%~15% 以上** 的超预期利润爆发，退休员工才能靠“蛋糕翻倍”保住原有的绝对分红金额（但相对蛋糕占比已被永久腰斩）。
-2. **在途离职员工（“金手铐”锁定成本飙升）**：
-   - 离职时 ESOP 按当期每股净资产（如 7.85 元/股）强制回购，而随在职年限滚动累积的最多 **2.0 倍存量 TUP 全部归零作废**。
-   - 相比旧制（离职仅放弃未来分红权，本金退回），新政相当于在离职门槛上额外加挂了相当于 **2~3 年在职分红总额的沉没机会成本**，大幅提高核心骨干跳槽至外部大厂或 AI 竞品公司的挖角成本。
-
----
-
-## 六、 最终结论与研判
-
-1. **“降 1/3”只是表象，5 年稳态重塑分配格局才是核心**：若按存量总量每年 1:0.4 滚动配发 TUP 落地，其对存量 ESOP 权重的稀释是逐年复利叠加的。在零增长假设下，ESOP 权重将被稀释约 **37%~50%**，但这一“失血”几乎全部定向回流给了在职员工（以及部分通过个税流向税务部门）。
-2. **华为选在“营收破万亿 + 昇腾破百万片”的节点酝酿新政，绝非偶然**：
-   - 如果在 2021–2023 年制裁低谷期推此政策，零增长叠加 45% 个税摩擦会引发内部剧烈震荡；
-   - 选在 2026 年营收破万亿、未来 5 年昇腾具备 10 倍成长空间的高景气起点推进，正是为了**用高成长的“增量蛋糕”（CAGR 8%~15%）去对冲退休/老员工的绝对额下滑，把零和博弈转化为“在职大赚、退休微降或打平”的增量改革**。
-3. **最终分化图景**：
-   - **最大赢家**：华为公司本身（获得 15% 企业税盾 + 强化 5 年期“金手铐” + 激活组织）以及 **15–18 级在职骨干与首次认购新人**；
-   - **有条件赢家**：**19 级以上在职高持股老兵**——前提是继续在职奋斗跨越 2~3 年阵痛期，且华为兑现万亿后的利润扩张；
-   - **明确承压方**：**已退休保留股人员、计划 1~3 年内提前退休/离职的老员工**，其单纯依靠存量股权“躺赢高股息”的黄金时代将伴随新政落地正式落幕。
-</pre>
+    <h3 class="block-title">B. 动态均衡模型：零增长 vs 利润 CAGR 10% / 15%（α=0.70, c=0.70, 无递延）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>增长情景与节点</th>
+            <th>动态每股分红 D_t</th>
+            <th>在职税前（较180万）</th>
+            <th>在职税后（较144万）</th>
+            <th>计入15%企业税盾Y5</th>
+            <th>退休纯ESOP税后（较144万）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>零增长 (g=0%) · Y1</strong></td>
+            <td>1.003 元 (k=0.836)</td>
+            <td>192.64万 <span class="pos">(+7.0%)</span></td>
+            <td>143.58万 <span class="neg">(-0.3%)</span></td>
+            <td>—</td>
+            <td>120.40万 <span class="neg">(-16.4%)</span></td>
+          </tr>
+          <tr>
+            <td><strong>零增长 (g=0%) · Y3</strong></td>
+            <td>0.756 元 (k=0.630)</td>
+            <td>208.56万 <span class="pos">(+15.9%)</span></td>
+            <td>143.05万 <span class="neg">(-0.7%)</span></td>
+            <td>—</td>
+            <td>90.68万 <span class="neg">(-37.0%)</span></td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>零增长 (g=0%) · Y5</strong></td>
+            <td>0.606 元 (k=0.505)</td>
+            <td>218.18万 <span class="pos">(+21.2%)</span></td>
+            <td><strong>142.73万</strong> <span class="neg">(-0.9%)</span></td>
+            <td class="pos">154.17万 (+7.1%)</td>
+            <td><strong>72.73万</strong> <span class="neg">(-49.5%)</span></td>
+          </tr>
+          <tr>
+            <td><strong>CAGR 10% · Y1</strong></td>
+            <td>1.104 元 (k=0.920)</td>
+            <td>211.91万 <span class="pos">(+17.7%)</span></td>
+            <td>157.94万 <span class="pos">(+9.7%)</span></td>
+            <td>—</td>
+            <td>132.44万 <span class="neg">(-8.0%)</span></td>
+          </tr>
+          <tr>
+            <td><strong>CAGR 10% · Y3</strong></td>
+            <td>1.006 元 (k=0.838)</td>
+            <td>277.60万 <span class="pos">(+54.2%)</span></td>
+            <td>190.40万 <span class="pos">(+32.2%)</span></td>
+            <td>—</td>
+            <td>120.70万 <span class="neg">(-16.2%)</span></td>
+          </tr>
+          <tr class="focus-row">
+            <td><strong>CAGR 10% · Y5</strong></td>
+            <td>0.976 元 (k=0.813)</td>
+            <td><strong>351.38万</strong> <span class="pos">(+95.2%)</span></td>
+            <td><strong>229.86万</strong> <span class="pos">(+59.6%)</span></td>
+            <td class="pos">248.30万 (+72.4%)</td>
+            <td>117.13万 <span class="neg">(-18.7%)</span></td>
+          </tr>
+          <tr>
+            <td><strong>CAGR 15% · Y1</strong></td>
+            <td>1.154 元 (k=0.962)</td>
+            <td>221.54万 <span class="pos">(+23.1%)</span></td>
+            <td>165.12万 <span class="pos">(+14.7%)</span></td>
+            <td>—</td>
+            <td>138.46万 <span class="neg">(-3.8%)</span></td>
+          </tr>
+          <tr>
+            <td><strong>CAGR 15% · Y3</strong></td>
+            <td>1.149 元 (k=0.958)</td>
+            <td>317.20万 <span class="pos">(+76.2%)</span></td>
+            <td>217.56万 <span class="pos">(+51.1%)</span></td>
+            <td>—</td>
+            <td>137.91万 <span class="neg">(-4.2%)</span></td>
+          </tr>
+          <tr class="focus-row">
+            <td><strong>CAGR 15% · Y5</strong></td>
+            <td>1.219 元 (k=1.016)</td>
+            <td><strong>438.84万</strong> <span class="pos">(+143.8%)</span></td>
+            <td><strong>287.08万</strong> <span class="pos">(+99.4%)</span></td>
+            <td class="pos">310.10万 (+115.3%)</td>
+            <td><strong>146.28万</strong> <span class="pos">(+1.6%)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout info">
+      <strong>150 万股真实盈亏平衡点</strong>：在动态均衡下，即使公司利润<strong>零增长（g=0%）</strong>，因为从退休股东（30% 盘子）转移了大量份额，150 万股在职大户仅微跌 <strong>-0.9%</strong>（保守无税盾）；若算上 15% 企业税盾甚至小赚 <strong>+7.1%</strong>。其第 5 年真实保本线：保守口径需总利润 5 年累计增 <strong>+0.9%（CAGR +0.18%）</strong>；含税盾口径仅需 <strong>CAGR -1.36%</strong>。换言之，<strong>在职 150 万股真正的痛点不在“绝对现金少拿”，而在“资产属性降级”——近一半永久可退休资本收益变成了离职/退休即归零的 5 年期劳动收益！</strong>
+    </div>
   </section>
 
-  <footer>Generated by Tars × Antigravity · 2026-12-12 · 仅供内部研究参考</footer>
+  <!-- 四、10万股 vs 150万股硬核对比 -->
+  <section>
+    <h2>四、10 万股（中坚骨干）vs 150 万股（高持股大户）全面对照 <span class="sec-tag">100K vs 1.5M</span></h2>
+    <div class="grid-2">
+      <div class="subcard">
+        <h3><span>10 万股 · 中坚骨干 (30% TUP 税)</span><span class="pill pos">最大政策红利</span></h3>
+        <ul>
+          <li>旧制基数：税前 12.00 万 → 税后 <strong>9.60 万</strong>。</li>
+          <li><strong>税务占优</strong>：全链路留存率 <code>70.0%</code> &gt; 旧制 ESOP <code>68.0%</code>，享受完整税盾红利。</li>
+          <li><strong>回本极快</strong>：静态表第 3 年当年转正（+4.1%），<strong>第 5 年完成累计填坑（+1.97 万）</strong>。</li>
+          <li><strong>动态稳态</strong>：零增长已赚 +12.4%；CAGR 10% 达 17.37 万（<strong>+81.0%</strong>）；CAGR 15% 达 21.70 万（<strong>+126.0%</strong>）。</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3><span>150 万股 · 高管/老兵 (45% TUP 税)</span><span class="pill purple">高税负 + 强锁定</span></h3>
+        <ul>
+          <li>旧制基数：税前 180.00 万 → 税后 <strong>144.00 万</strong>。</li>
+          <li><strong>税务受损</strong>：全链路留存率跌至 <code>55.0%</code>，较旧制存在 13 个百分点的综合税损。</li>
+          <li><strong>回本漫长</strong>：静态表第 4 年才当年转正（+6.2%），第 3 年累计坑深 <strong>-73.01 万</strong>，<strong>第 7 年才累计填平</strong>。</li>
+          <li><strong>动态依赖成长</strong>：需华为保持 8%~15% 利润扩张才能掩盖税损，CAGR 10% 稳态 229.86 万（<strong>+59.6%</strong>）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 14px;">
+      <table>
+        <thead>
+          <tr>
+            <th>核心对比维度（基准 D0 = 1.20 元/股）</th>
+            <th>10 万股（中坚骨干 · 30% TUP 税）</th>
+            <th>150 万股（高持股大户 · 45% TUP 税）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>改革前年度分红（税前 / 税后）</td>
+            <td>12.00 万 / 9.60 万</td>
+            <td>180.00 万 / 144.00 万</td>
+          </tr>
+          <tr>
+            <td>年度新增 TUP / 5 年稳态总 TUP</td>
+            <td>4 万 / 20 万份</td>
+            <td>60 万 / 300 万份</td>
+          </tr>
+          <tr>
+            <td>静态表 · 第 1 年 / 第 5 年税后增幅</td>
+            <td><span class="neg">-25.3%</span> (7.17万) → <span class="pos">+33.5%</span> (12.82万)</td>
+            <td><span class="neg">-28.4%</span> (103.03万) → <span class="pos">+17.8%</span> (169.56万)</td>
+          </tr>
+          <tr>
+            <td>静态表 · 当年打平 / 累计现金流填坑</td>
+            <td>第 3 年打平 / <strong>第 5 年填坑</strong> (+1.97万)</td>
+            <td>第 4 年打平 / <strong>第 7 年填坑</strong> (+12.60万)</td>
+          </tr>
+          <tr>
+            <td>静态表 · 第 5 年综合有效税率（旧制 20%）</td>
+            <td>25.8%（税负温升 +5.8pct）</td>
+            <td><span class="neg">34.6%</span>（税负骤升 +14.6pct，67.7%增量缴税）</td>
+          </tr>
+          <tr>
+            <td>动态模型 · 零增长 Y5 稳态（无税盾 / 含税盾）</td>
+            <td><span class="pos">+12.4%</span> / <span class="pos">+21.4%</span></td>
+            <td><span class="neg">-0.9%</span> / <span class="pos">+7.1%</span></td>
+          </tr>
+          <tr>
+            <td>动态模型 · CAGR 10% Y5 稳态（无税盾 / 含税盾）</td>
+            <td><span class="pos">+81.0%</span> / <span class="pos">+95.5%</span></td>
+            <td><span class="pos">+59.6%</span> / <span class="pos">+72.4%</span></td>
+          </tr>
+          <tr>
+            <td>动态模型 · CAGR 15% Y5 稳态（无税盾 / 含税盾）</td>
+            <td><span class="pos">+126.0%</span> / <span class="pos">+144.2%</span></td>
+            <td><span class="pos">+99.4%</span> / <span class="pos">+115.3%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 五、万亿营收 + 昇腾 10 倍增长动态修正 -->
+  <section>
+    <h2>五、基本面耦合：2026 万亿营收 + 昇腾 5 年 10 倍的动态修正 <span class="sec-tag">MACRO &amp; BREAKEVEN</span></h2>
+    <p>2026 全球核心供应伙伴大会披露两大硬里程碑：华为全年营收<strong>首次突破 1 万亿元</strong>（刷新 2020 年 8,914 亿峰值），同时<strong>昇腾 AI 芯片年发货量突破 100 万片</strong>，轮值董事长徐直军判断<strong>未来 5 年有望实现 10 倍增长</strong>（2031 年剑指千万片及超百万卡集群）。</p>
+    <ul>
+      <li><strong>为什么“芯片 10 倍 ≠ 分红 10 倍”？</strong>：千万片出货与超节点整机溢价虽能带来数千亿高毛利营收，但先进制程攻坚、国产算力供应链重资产 Capex 及每年 1,800~2,500 亿级刚性研发投入必须消耗大量现金流。因此可分配利润池的合理映射区间是<strong>年化复合增速 CAGR 8%~15%</strong>（5 年总池 <code>1.47× ~ 2.01×</code>）。</li>
+      <li><strong>为什么选在 2026 万亿起点推进？</strong>：若在 2021–2023 低谷期推行，零增长叠加 45% 个税摩擦会引发剧烈震荡；选在昇腾 10 倍周期起点，正是要用<strong>增量蛋糕</strong>把“零和博弈”改造成<strong>“在职大赚、退休微降或勉强打平”</strong>的增量改革。</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>5 年稳态盈亏平衡红线（R_5 = 1.00）</th>
+            <th>在职 10 万股（30%税）</th>
+            <th>在职 150 万股（45%税）</th>
+            <th>退休保留股（无新增 TUP）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>无递延 · 保守无税盾</strong>（S_eff = 1.98×）</td>
+            <td class="pos">0.890×（CAGR -2.31%）</td>
+            <td class="warn-text">1.009×（CAGR +0.18%）</td>
+            <td class="neg">1.980×（CAGR +14.64%）</td>
+          </tr>
+          <tr>
+            <td><strong>无递延 · 含 15% 企业税盾</strong>（EBT_eff = 1.833×）</td>
+            <td class="pos">0.824×（CAGR -3.80%）</td>
+            <td class="pos">0.934×（CAGR -1.36%）</td>
+            <td class="neg">1.833×（CAGR +12.88%）</td>
+          </tr>
+          <tr>
+            <td><strong>传统递延（0,1/3,2/3,1,1）· c = 0.7</strong></td>
+            <td class="pos">0.915×（CAGR -1.76%）</td>
+            <td class="warn-text">1.007×（CAGR +0.14%）</td>
+            <td class="warn-text">1.588×（CAGR +9.69%）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>退休 vs 在职的命运分水岭</strong>：在基准增长（CAGR 10%）下，在职 150 万股税后暴增 <strong>+59.6%~+72.4%</strong>，而同样持有 150 万股的退休员工，其税后分红却缩水 <strong>-12.1%~-18.7%</strong>。只有昇腾 10 倍放量兑现出 <strong>CAGR ≥ 13%~15%</strong> 的超预期利润爆发，退休股才能保住原有绝对分红金额（相对蛋糕占比仍被永久稀释近半）。</p>
+  </section>
+
+  <!-- 六、终局研判与群体应对清单 -->
+  <section>
+    <h2>六、终局分化图景与三类群体策略清单 <span class="sec-tag">PLAYBOOK</span></h2>
+    <div class="grid-3">
+      <div class="subcard">
+        <h3><span>首次认购新人</span><span class="pill pos">直接受益</span></h3>
+        <ul>
+          <li><strong>策略</strong>：用足 <strong>2 年配股额度保留期</strong>，把无成本期权拿满，待 2027–2028 分红率落地后再定行权节奏。</li>
+          <li><strong>收益</strong>：叠加 <code>+0.3</code> TUP 补贴，稳态跑赢老员工 11pct，买股安全垫大幅增厚。</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3><span>15–18 级中坚骨干</span><span class="pill blue">结构最大赢家</span></h3>
+        <ul>
+          <li><strong>策略</strong>：锚定 5 年滚动周期，避免在 TUP 仅 1~2 批时轻易跳槽（离职即作废全部 TUP）。</li>
+          <li><strong>收益</strong>：30% 左右税率叠加企业税盾，在昇腾周期下 5 年稳态税后翻倍概率高（+81%~+144%）。</li>
+        </ul>
+      </div>
+      <div class="subcard">
+        <h3><span>150万股高管 / 退休群体</span><span class="pill warn">重新定价底牌</span></h3>
+        <ul>
+          <li><strong>在职大户</strong>：接受“资产→劳动收益”转换与 35% 综合税率，提前退休财务底牌被削弱，须留在牌桌上打满 5 年周期。</li>
+          <li><strong>退休/离职</strong>：ESOP 单纯“躺赢高股息”时代落幕，需以分红打 6~8 折作为家庭现金流保守底座。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout ok">
+      <strong>终局一句话总结</strong>：网传 0.4 新政绝非简单的“减分红”，而是华为借 2026 年万亿营收与昇腾 10 倍周期窗口，实施的一次高明激励重构——<strong>公司拿走 15% 企业税盾与 5 年强锁定“金手铐”，税务局拿走高管档位增量税，中基层拉车人拿走绝对超额收益，而退休与离职的“坐车人”承担了全盘稀释成本。</strong>
+    </div>
+  </section>
+
+  <footer>
+    华为 ESOP / TUP 2026 深度量化推演 · 单文件独立版（Zero-Dependency）· 仅供内部研究与个人财务推演参考，最终细则以公司正式发文为准
+  </footer>
 </div>
 </body>
 </html>
