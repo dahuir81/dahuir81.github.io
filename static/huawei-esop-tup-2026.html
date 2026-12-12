@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>华为 ESOP / TUP 激励新政测算与逻辑审视（2026）</title>
+  <title>华为 ESOP / TUP 激励新政：测算拆解与动态修正（2026）</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --card: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
-      --border: #e4e4e7;
-      --accent: #b91c1c;
-      --accent-soft: #fef2f2;
-      --ok: #047857;
-      --ok-soft: #ecfdf5;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
+      --bg: #0b0e14;
+      --card: #131822;
+      --card-2: #19202d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --border: #263042;
+      --accent: #f85149;
+      --accent-soft: rgba(248, 81, 73, 0.12);
+      --ok: #3fb950;
+      --ok-soft: rgba(63, 185, 80, 0.12);
+      --warn: #d29922;
+      --warn-soft: rgba(210, 153, 34, 0.12);
+      --blue: #58a6ff;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,12 +26,12 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding: 24px 16px 48px;
+      line-height: 1.7;
+      padding: 28px 16px 56px;
     }
-    .wrap { max-width: 880px; margin: 0 auto; }
+    .wrap { max-width: 820px; margin: 0 auto; }
     header {
-      background: var(--card);
+      background: linear-gradient(145deg, #161c28, #10141d);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
@@ -39,17 +41,18 @@
       display: inline-block;
       font-size: 12px;
       font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 10px;
+      color: var(--blue);
+      background: rgba(88, 166, 255, 0.12);
+      border: 1px solid rgba(88, 166, 255, 0.25);
+      padding: 2px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.35; }
+    h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.35; color: #ffffff; }
     .sub { color: var(--muted); font-size: 14px; margin: 0; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -64,6 +67,7 @@
     .kpi .note { font-size: 12px; color: var(--muted); }
     .neg { color: var(--accent); }
     .pos { color: var(--ok); }
+    .blue { color: var(--blue); }
     section {
       background: var(--card);
       border: 1px solid var(--border);
@@ -71,30 +75,45 @@
       padding: 20px 24px;
       margin-bottom: 16px;
     }
-    h2 { font-size: 17px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: #ffffff;
+    }
     ul { margin: 8px 0 0; padding-left: 20px; }
-    li { margin-bottom: 6px; font-size: 14px; }
+    li { margin-bottom: 8px; font-size: 14px; color: #d0d7de; }
+    strong { color: #ffffff; }
+    code {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: var(--blue);
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
-    th { color: var(--muted); font-weight: 600; background: #fafafa; }
+    th { color: var(--muted); font-weight: 600; background: var(--card-2); }
     .callout {
       border-radius: 10px;
       padding: 12px 14px;
       font-size: 13.5px;
-      margin-top: 12px;
+      margin-top: 14px;
     }
-    .callout.warn { background: var(--warn-soft); color: #78350f; border: 1px solid #fde68a; }
-    .callout.ok { background: var(--ok-soft); color: #064e3b; border: 1px solid #a7f3d0; }
+    .callout.warn { background: var(--warn-soft); color: #f0c674; border: 1px solid rgba(210, 153, 34, 0.3); }
+    .callout.ok { background: var(--ok-soft); color: #7ee787; border: 1px solid rgba(63, 185, 80, 0.3); }
     footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <span class="tag">2026-12-12 深度审视</span>
-    <h1>华为 ESOP / TUP 激励新政：测算拆解与逻辑修正</h1>
-    <p class="sub">基于《华为董事会通知【2026】049 号》网传口径、心声社区测算表及 2026 算力增长周期的交叉核验</p>
+    <span class="tag">2026-12-12 深度审视 · 暗黑版</span>
+    <h1>华为 ESOP / TUP 激励新政：测算拆解与动态修正</h1>
+    <p class="sub">综合《董事会通知【2026】049 号》网传口径、心声社区测算表、社区热议（摊薄 1/3）及徐直军 2026 算力大会最新动态</p>
   </header>
 
   <div class="grid">
@@ -115,15 +134,15 @@
     </div>
     <div class="kpi">
       <div class="label">TUP 隐含分红系数</div>
-      <div class="val">0.70×</div>
+      <div class="val blue">0.70×</div>
       <div class="note">0.504 元/TUP vs 0.72 元/ESOP</div>
     </div>
   </div>
 
   <section>
-    <h2>一、核心结论：为什么测算表说“降 25.3%”？</h2>
+    <h2>一、为什么测算表说“降 25.3%”？三个关键拆解</h2>
     <ul>
-      <li><strong>只算了第 1 年，没算 5 年爬坡期</strong>：第 1 年只有 1 批 TUP（4 万份），而 ESOP 分红从 1.2 元直接降到 0.72 元，导致单年税后看似大降 25.3%。</li>
+      <li><strong>只算了第 1 年，没算 5 年爬坡期</strong>：第 1 年只有 1 批 TUP（4 万份），而 ESOP 分红从 1.2 元降到 0.72 元，导致单年税后看似大降 25.3%。</li>
       <li><strong>隐藏参数“0.7 系数”</strong>：表内第 24 行 <code>20,160 ÷ 40,000 = 0.504</code> 元/TUP，即默认 <strong>TUP 单份分红只有 ESOP（0.72 元）的 70%</strong>，并非 100% 同权。</li>
       <li><strong>个税差异是隐形杀伤</strong>：ESOP 扣 <strong>20% 股息税</strong>，TUP 并入综合所得按 <strong>30%~45% 累进税</strong>。高职级员工（35%~45% 税率）税后缩水更明显。</li>
     </ul>
@@ -156,11 +175,11 @@
   </section>
 
   <section>
-    <h2>三、从“存量缩水”到“增量分配”的逻辑修正</h2>
+    <h2>三、网上热议“ESOP 分红降低 1/3”的依据与动态修正</h2>
     <ul>
-      <li><strong>静态误区</strong>：如果假设利润池不变，TUP 扩容会把 ESOP 每股分红摊薄约 1/3（全盘有效分红权约膨胀 1.5 倍）。</li>
-      <li><strong>动态修正（算力爆发周期）</strong>：徐直军在 2026 全球核心供应伙伴大会披露，华为 2026 年营收<strong>破万亿</strong>、昇腾发货量<strong>破百万</strong>且未来 5 年有望 <strong>10 倍增长</strong>。</li>
-      <li><strong>真实意图</strong>：不是“公司没钱砍分红”，而是<strong>防止算力爆发的增量利润被存量 ESOP 吃掉</strong>——用 TUP 把新增蛋糕优先分给在岗“拉车人”，同时把 ESOP 分红率平滑在合理理财水平（既防躺平，也避免高分红引发社会观感争议）。</li>
+      <li><strong>静态摊薄逻辑（为什么说降 1/3）</strong>：华为利润分配顺序为 <code>工资 → 奖金 → TUP → ESOP 分红</code>。若全盘考虑退休/离职员工（只拿 ESOP）与未满 5 年过渡期，全公司有效分红权约膨胀至 <strong>1.5 倍</strong>；利润池不变时，每股分红 = <code>1 ÷ 1.5 = 2/3</code>，即<strong>降低 1/3</strong>。</li>
+      <li><strong>最新动态修正（算力爆发期）</strong>：徐直军在 2026 全球核心供应伙伴大会披露，华为 2026 年营收<strong>破万亿</strong>、昇腾发货量<strong>破百万</strong>且未来 5 年有望 <strong>10 倍增长</strong>。</li>
+      <li><strong>真实战略意图</strong>：不是“公司没钱砍分红”，而是<strong>防止算力爆发的增量利润被存量 ESOP 吃掉</strong>——用 TUP 把新增蛋糕优先分给在岗“拉车人”，同时把 ESOP 分红率平滑在合理理财水平（既防躺平，也促退休退股、避免高分红引发社会观感争议）。</li>
     </ul>
     <div class="callout ok">
       <strong>一句话总结</strong>：在职持续奋斗者第 3 年即可打平、第 5 年显著反超；纯吃老本的退休/躺平群体因拿不到 TUP，分红将随每股分红率下调而实质缩水。
