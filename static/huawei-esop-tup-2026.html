@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>华为 ESOP / TUP 激励新政测算与逻辑审视（2026）</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; line-height: 1.35; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .val { font-size: 24px; font-weight: 700; margin: 4px 0; }
+    .kpi .note { font-size: 12px; color: var(--muted); }
+    .neg { color: var(--accent); }
+    .pos { color: var(--ok); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    h2 { font-size: 17px; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    ul { margin: 8px 0 0; padding-left: 20px; }
+    li { margin-bottom: 6px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: #fafafa; }
+    .callout {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    .callout.warn { background: var(--warn-soft); color: #78350f; border: 1px solid #fde68a; }
+    .callout.ok { background: var(--ok-soft); color: #064e3b; border: 1px solid #a7f3d0; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">2026-12-12 深度审视</span>
+    <h1>华为 ESOP / TUP 激励新政：测算拆解与逻辑修正</h1>
+    <p class="sub">基于《华为董事会通知【2026】049 号》网传口径、心声社区测算表及 2026 算力增长周期的交叉核验</p>
+  </header>
+
+  <div class="grid">
+    <div class="kpi">
+      <div class="label">第 1 年过渡期（税后）</div>
+      <div class="val neg">-25.3%</div>
+      <div class="note">71,712 vs 原 96,000（按 10 万股测算）</div>
+    </div>
+    <div class="kpi">
+      <div class="label">第 3 年打平反超（税后）</div>
+      <div class="val pos">+4.1%</div>
+      <div class="note">累计 12 万 TUP，税后 99,936</div>
+    </div>
+    <div class="kpi">
+      <div class="label">第 5 年稳态上限（税后）</div>
+      <div class="val pos">+33.5%</div>
+      <div class="note">累计 20 万 TUP，税后 128,160</div>
+    </div>
+    <div class="kpi">
+      <div class="label">TUP 隐含分红系数</div>
+      <div class="val">0.70×</div>
+      <div class="note">0.504 元/TUP vs 0.72 元/ESOP</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一、核心结论：为什么测算表说“降 25.3%”？</h2>
+    <ul>
+      <li><strong>只算了第 1 年，没算 5 年爬坡期</strong>：第 1 年只有 1 批 TUP（4 万份），而 ESOP 分红从 1.2 元直接降到 0.72 元，导致单年税后看似大降 25.3%。</li>
+      <li><strong>隐藏参数“0.7 系数”</strong>：表内第 24 行 <code>20,160 ÷ 40,000 = 0.504</code> 元/TUP，即默认 <strong>TUP 单份分红只有 ESOP（0.72 元）的 70%</strong>，并非 100% 同权。</li>
+      <li><strong>个税差异是隐形杀伤</strong>：ESOP 扣 <strong>20% 股息税</strong>，TUP 并入综合所得按 <strong>30%~45% 累进税</strong>。高职级员工（35%~45% 税率）税后缩水更明显。</li>
+    </ul>
+    <div class="callout warn">
+      <strong>事实边界</strong>：目前唯一硬依据是<strong>董事会【2026】049 号通知</strong>（2027-01-01 生效，每年每股配 0.4 TUP、新人 +0.3 且延期 2 年）；“ESOP 降到 0.72 元 / 5 年有效期 / 0.7 分红系数”均属心声社区推测。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、1~5 年滚动爬坡推演（以 10 万股 ESOP 为例）</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>年度</th>
+          <th>有效 TUP 持有量</th>
+          <th>ESOP 税后 (20%)</th>
+          <th>TUP 税后 (30%)</th>
+          <th>税后合计</th>
+          <th>较改革前 (96,000)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>第 1 年</td><td>40,000</td><td>57,600</td><td>14,112</td><td>71,712</td><td class="neg">-25.3%</td></tr>
+        <tr><td>第 2 年</td><td>80,000</td><td>57,600</td><td>28,224</td><td>85,824</td><td class="neg">-10.6%</td></tr>
+        <tr><td>第 3 年</td><td>120,000</td><td>57,600</td><td>42,336</td><td>99,936</td><td class="pos">+4.1%</td></tr>
+        <tr><td>第 4 年</td><td>160,000</td><td>57,600</td><td>56,448</td><td>114,048</td><td class="pos">+18.8%</td></tr>
+        <tr><td>第 5 年（稳态）</td><td>200,000</td><td>57,600</td><td>70,560</td><td>128,160</td><td class="pos">+33.5%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>三、从“存量缩水”到“增量分配”的逻辑修正</h2>
+    <ul>
+      <li><strong>静态误区</strong>：如果假设利润池不变，TUP 扩容会把 ESOP 每股分红摊薄约 1/3（全盘有效分红权约膨胀 1.5 倍）。</li>
+      <li><strong>动态修正（算力爆发周期）</strong>：徐直军在 2026 全球核心供应伙伴大会披露，华为 2026 年营收<strong>破万亿</strong>、昇腾发货量<strong>破百万</strong>且未来 5 年有望 <strong>10 倍增长</strong>。</li>
+      <li><strong>真实意图</strong>：不是“公司没钱砍分红”，而是<strong>防止算力爆发的增量利润被存量 ESOP 吃掉</strong>——用 TUP 把新增蛋糕优先分给在岗“拉车人”，同时把 ESOP 分红率平滑在合理理财水平（既防躺平，也避免高分红引发社会观感争议）。</li>
+    </ul>
+    <div class="callout ok">
+      <strong>一句话总结</strong>：在职持续奋斗者第 3 年即可打平、第 5 年显著反超；纯吃老本的退休/躺平群体因拿不到 TUP，分红将随每股分红率下调而实质缩水。
+    </div>
+  </section>
+
+  <footer>Generated by Tars · 2026-12-12 · 仅供内部研究参考</footer>
+</div>
+</body>
+</html>
