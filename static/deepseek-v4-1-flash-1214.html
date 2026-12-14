@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek V4.1-Flash-1214：官方发布、成绩单与 X / Reddit / HN 第一波评论</title>
+<meta name="description" content="2026-12-14 DeepSeek V4.1-Flash-1214 发布：官方要点、基准成绩，以及 Hacker News、Reddit、X 的评论汇总。">
+<style>
+:root {
+  --bg: #0a0e15;
+  --bg-elev: #0e141f;
+  --card: #111824;
+  --card2: #151e2d;
+  --card3: #0c121c;
+  --border: #223044;
+  --border-soft: #1a2434;
+  --fg: #e8eef6;
+  --fg2: #c2cfdf;
+  --mut: #8b9cb3;
+  --dim: #6b7d93;
+  --blue: #6aafff;
+  --blue-bg: rgba(106, 175, 255, .13);
+  --green: #6ee7a0;
+  --green-bg: rgba(110, 231, 160, .12);
+  --amber: #e8b65a;
+  --amber-bg: rgba(232, 182, 90, .13);
+  --red: #ff8a84;
+  --red-bg: rgba(255, 138, 132, .12);
+  --violet: #b89cff;
+  --violet-bg: rgba(184, 156, 255, .12);
+  --cyan: #5bd6d3;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+html[data-theme="light"] {
+  --bg: #f1f4f9;
+  --bg-elev: #ffffff;
+  --card: #ffffff;
+  --card2: #f5f8fc;
+  --card3: #edf2fa;
+  --border: #d3deeb;
+  --border-soft: #e3ebf4;
+  --fg: #152235;
+  --fg2: #33455d;
+  --mut: #5c6f88;
+  --dim: #8798ad;
+  --blue: #1a66c2;
+  --blue-bg: #e6f0fc;
+  --green: #147a49;
+  --green-bg: #e5f5ec;
+  --amber: #8a5b07;
+  --amber-bg: #fcf1da;
+  --red: #b3261e;
+  --red-bg: #fdecea;
+  --violet: #5a3cb8;
+  --violet-bg: #efeafc;
+  --cyan: #0f6f6e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 12% 0%, var(--blue-bg), transparent 40%),
+    radial-gradient(circle at 88% 6%, var(--violet-bg), transparent 34%);
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+::selection { background: var(--blue-bg); }
+[hidden] { display: none !important; }
+
+#readingProgress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--green));
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-soft);
+}
+.topbar-inner {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--fg);
+  white-space: nowrap;
+}
+.brand-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-bg);
+}
+.navlinks {
+  display: flex; gap: 14px;
+  font-size: 12.5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.navlinks::-webkit-scrollbar { display: none; }
+.navlinks a { color: var(--mut); white-space: nowrap; }
+.navlinks a:hover { color: var(--fg); text-decoration: none; }
+.theme-btn {
+  margin-left: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg2);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--sans);
+}
+.theme-btn:hover { border-color: var(--blue); color: var(--fg); }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 22px 16px 60px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, var(--card2) 0%, var(--card3) 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 38px 36px 30px;
+  margin-bottom: 16px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--violet), var(--green));
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(28px, 4.8vw, 40px);
+  line-height: 1.24;
+  letter-spacing: -.5px;
+  color: #fff;
+}
+html[data-theme="light"] .hero h1 { color: var(--fg); }
+.grad {
+  background: linear-gradient(90deg, var(--blue), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero .lead {
+  margin: 0 0 12px;
+  font-size: 15.2px;
+  color: var(--fg2);
+}
+.hero .lead strong { color: var(--fg); }
+code {
+  font-family: var(--mono);
+  font-size: .9em;
+  background: var(--card3);
+  border: 1px solid var(--border-soft);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.meta-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.mini {
+  color: var(--mut);
+  border: 1px solid var(--border-soft);
+  background: var(--card3);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* Stats */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 16px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px 13px;
+}
+.stat .label {
+  font-size: 11.5px;
+  color: var(--mut);
+  letter-spacing: .2px;
+}
+.stat .value {
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 3px 0 4px;
+  color: var(--fg);
+}
+.stat .value em { font-style: normal; font-size: 14px; font-weight: 400; color: var(--mut); margin-left: 3px; }
+.stat .note { font-size: 11.5px; color: var(--mut); line-height: 1.5; }
+.stat .note b { color: var(--fg2); font-weight: 600; }
+
+.verdict {
+  display: flex;
+  gap: 14px;
+  background: var(--blue-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--blue);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.verdict .tag {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue);
+  letter-spacing: .6px;
+  padding-top: 3px;
+}
+.verdict p { margin: 0; font-size: 14px; color: var(--fg2); }
+.verdict strong { color: var(--fg); }
+
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px 26px;
+  margin-bottom: 16px;
+}
+.sec-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+.sec-num {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 4px 8px;
+  margin-top: 5px;
+  background: var(--card3);
+}
+.sec-kicker {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 1.2px;
+  color: var(--dim);
+  margin-bottom: 2px;
+}
+h2 { margin: 0; font-size: 22px; line-height: 1.4; letter-spacing: -.2px; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+.sec-lead { color: var(--fg2); font-size: 14.5px; }
+
+.timeline {
+  margin: 18px 0 22px;
+  border-left: 1px solid var(--border);
+  padding-left: 18px;
+}
+.tl { position: relative; padding-bottom: 13px; }
+.tl:last-child { padding-bottom: 0; }
+.tl::before {
+  content: "";
+  position: absolute;
+  left: -23px; top: 7px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--blue);
+}
+.tl time {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--blue);
+}
+.tl p { margin: 1px 0 0; font-size: 13.5px; color: var(--fg2); }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 16px 0 22px;
+}
+.feature {
+  background: var(--card2);
+  border: 1px solid var(--border-soft);
+  border-radius: 13px;
+  padding: 14px 15px 12px;
+}
+.feature h3 { font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+.feature .ficon { font-family: var(--mono); font-size: 11px; color: var(--blue); background: var(--blue-bg); padding: 1px 6px; border-radius: 5px; }
+.feature p { font-size: 12.8px; color: var(--fg2); margin: 0; }
+.feature .src { display: block; margin-top: 7px; font-family: var(--mono); font-size: 10.5px; color: var(--dim); }
+
+.table-wrap { overflow-x: auto; margin: 12px 0 8px; border: 1px solid var(--border-soft); border-radius: 11px; }
+table.bench { width: 100%; border-collapse: collapse; font-size: 12.8px; min-width: 660px; }
+table.bench th, table.bench td { padding: 8px 9px; text-align: right; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+table.bench th:first-child, table.bench td:first-child { text-align: left; white-space: normal; }
+table.bench thead th { font-size: 11.5px; color: var(--mut); font-weight: 600; background: var(--card3); }
+table.bench tbody tr:last-child td { border-bottom: none; }
+table.bench td { font-family: var(--mono); color: var(--fg2); }
+table.bench td.hl { color: var(--fg); background: var(--blue-bg); font-weight: 700; }
+table.bench th.hl { color: var(--blue); background: var(--blue-bg); }
+table.bench td.win { color: var(--green); }
+.caption { font-size: 11.5px; color: var(--dim); line-height: 1.7; }
+.caption strong { color: var(--mut); }
+
+.two-note { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.note-card { background: var(--card2); border: 1px solid var(--border-soft); border-radius: 11px; padding: 12px 14px; font-size: 12.6px; color: var(--fg2); }
+.note-card b { color: var(--fg); }
+
+/* Heat */
+.heat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; margin: 16px 0 14px; }
+.heat {
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px 15px 13px;
+  background: var(--card2);
+}
+.heat.hn { border-top: 2px solid var(--amber); }
+.heat.rd { border-top: 2px solid var(--red); }
+.heat.x { border-top: 2px solid var(--blue); }
+.heat .platform { font-family: var(--mono); font-size: 12px; letter-spacing: .4px; color: var(--mut); }
+.heat .fig { font-family: var(--mono); font-size: 28px; font-weight: 700; line-height: 1.25; margin-top: 4px; }
+.heat .fig small { font-size: 12px; font-weight: 400; color: var(--mut); }
+.heat .sub { font-size: 12px; color: var(--mut); margin-bottom: 8px; }
+.heat p { font-size: 12.3px; color: var(--fg2); margin: 0; }
+.heat .muted { color: var(--dim); }
+.heat-totals { font-size: 12.5px; color: var(--mut); margin-bottom: 18px; }
+.heat-totals b { color: var(--fg2); }
+.theme-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 4px; }
+.chip { font-size: 12px; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; color: var(--fg2); background: var(--card3); }
+.chip .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; background: var(--blue); }
+
+/* Voices */
+.filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 17px; }
+.filter-btn {
+  font-family: var(--sans);
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--card2);
+  color: var(--fg2);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+.filter-btn:hover { border-color: var(--blue); }
+.filter-btn.active { color: var(--bg); background: var(--blue); border-color: var(--blue); font-weight: 600; }
+.group-label { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--mut); margin: 18px 0 8px; letter-spacing: .5px; }
+.group-label::after { content: ""; flex: 1; height: 1px; background: var(--border-soft); }
+
+.quote {
+  background: var(--card2);
+  border: 1px solid var(--border-soft);
+  border-left: 2px solid var(--blue);
+  border-radius: 11px;
+  padding: 12px 15px 11px;
+  margin-bottom: 9px;
+}
+.quote[data-platform="hn"] { border-left-color: var(--amber); }
+.quote[data-platform="reddit"] { border-left-color: var(--red); }
+.quote[data-platform="x"] { border-left-color: var(--blue); }
+.qhead { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 11.5px; color: var(--mut); margin-bottom: 5px; }
+.plat { font-family: var(--mono); font-size: 10.5px; font-weight: 700; border-radius: 5px; padding: 1px 6px; }
+.plat-hn { color: var(--amber); background: var(--amber-bg); }
+.plat-reddit { color: var(--red); background: var(--red-bg); }
+.plat-x { color: var(--blue); background: var(--blue-bg); }
+.who { color: var(--fg2); font-weight: 600; }
+.score { color: var(--mut); font-family: var(--mono); }
+.kind { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--mut); }
+.kind.pos { color: var(--green); border-color: var(--green); background: var(--green-bg); }
+.kind.crit { color: var(--red); border-color: var(--red); background: var(--red-bg); }
+.qlink { margin-left: auto; font-size: 11px; }
+.qorig { margin: 0 0 4px; font-size: 13px; color: var(--fg); }
+.qzh { margin: 0; font-size: 12.5px; color: var(--mut); }
+.short-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 6px; }
+.short-quote { background: var(--card3); border: 1px solid var(--border-soft); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--fg2); }
+.short-quote .sqen { color: var(--mut); font-size: 11.5px; margin-bottom: 3px; }
+.short-quote a { display: block; font-size: 10.5px; margin-top: 5px; }
+.plat-block { margin-bottom: 20px; }
+.plat-block:last-child { margin-bottom: 0; }
+.plat-title { display: flex; align-items: baseline; gap: 9px; margin: 0 0 10px; font-size: 16px; }
+.plat-title .tagline { font-size: 11.5px; color: var(--mut); font-weight: 400; }
+
+/* Debate */
+.debate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.debate-card { border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; background: var(--card2); }
+.debate-card h3 { font-size: 14.5px; margin-bottom: 7px; }
+.debate-card ul { margin: 0; padding-left: 17px; }
+.debate-card li { font-size: 12.7px; color: var(--fg2); margin-bottom: 7px; }
+.debate-card li:last-child { margin-bottom: 0; }
+.debate-card.pro { border-top: 2px solid var(--green); }
+.debate-card.con { border-top: 2px solid var(--red); }
+.callout { background: var(--amber-bg); border: 1px solid var(--border); border-radius: 11px; padding: 12px 15px; font-size: 13px; color: var(--fg2); }
+.callout strong { color: var(--fg); }
+
+.watch-list { display: grid; gap: 9px; margin-top: 14px; }
+.watch-item { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--border-soft); border-radius: 11px; padding: 11px 13px; background: var(--card3); }
+.wnum { flex: none; font-family: var(--mono); font-size: 11px; color: var(--violet); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; margin-top: 2px; }
+.watch-item h4 { margin: 0 0 2px; font-size: 13.5px; }
+.watch-item p { margin: 0; font-size: 12.5px; color: var(--fg2); }
+.disclaimer { margin: 14px 0 0; font-size: 11.5px; color: var(--dim); }
+
+/* Sources */
+.source-list { margin: 8px 0 0; padding-left: 20px; }
+.source-list li { font-size: 12.3px; color: var(--fg2); margin-bottom: 6px; }
+.source-list .stitle { color: var(--fg); }
+.method { font-size: 12.3px; color: var(--mut); border-top: 1px solid var(--border-soft); margin-top: 16px; padding-top: 14px; }
+.method strong { color: var(--fg2); }
+
+footer.pagefoot { text-align: center; color: var(--dim); font-size: 11.5px; margin-top: 18px; line-height: 1.9; }
+.totop { display: inline-block; margin-top: 6px; font-family: var(--mono); }
+
+@media (max-width: 700px) {
+  .hero { padding: 26px 20px 22px; }
+  section { padding: 22px 18px 20px; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .heat-grid { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .debate-grid { grid-template-columns: 1fr; }
+  .two-note { grid-template-columns: 1fr; }
+  .short-quotes { grid-template-columns: 1fr; }
+  .navlinks { display: none; }
+  h2 { font-size: 19px; }
+}
+@media (max-width: 440px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .stat .value { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div id="readingProgress" aria-hidden="true"></div>
+
+<nav class="topbar" aria-label="页面导航">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>DS · 1214</a>
+    <div class="navlinks">
+      <a href="#news">发布</a>
+      <a href="#heat">热度</a>
+      <a href="#voices">评论</a>
+      <a href="#debate">争议</a>
+      <a href="#watch">观察</a>
+      <a href="#sources">来源</a>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="切换亮色或暗色主题">☀ 亮色</button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div class="eyebrow">2026.12.14 · DEEPSEEK 发布 · 社区评论速览</div>
+    <h1>DeepSeek V4.1-Flash-1214：<br><span class="grad">更快的 Flash</span>，<br>把「开源 + 便宜」卷进 Agent 战场</h1>
+    <p class="lead">12 月 14 日，DeepSeek 把 V4.1 Flash 更新为 <strong>V4.1-Flash-1214</strong>：网页、App、API 同步换新，调用名 <code>deepseek-flash</code> 和价格都没变，权重照旧开源。官方主推三件事——<strong>并行工具调用压缩端到端耗时</strong>、<strong>Computer Use 接管长程任务</strong>、<strong>模型开始给自己写训练基建</strong>。</p>
+    <p class="lead">下面汇总 Hacker News、Reddit 与 X 上截至当晚的第一波讨论：夸的、骂的、算账的、质疑刷榜的，都放进来了。</p>
+    <div class="meta-row">
+      <span class="mini">数据快照：2026-12-15 00:05 CST</span>
+      <span class="mini">HN 3 帖 · Reddit 2 帖</span>
+      <span class="mini">X 官方 5 连推 + 独立评论</span>
+    </div>
+  </header>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="label">SWE-sweep</div>
+      <div class="value">13.1</div>
+      <div class="note">1017 → <b>4.9</b> · GPT 6.2 Sol → <b>11.6</b><br>官方对比表六家里排第一</div>
+    </div>
+    <div class="stat">
+      <div class="label">Terminal-Bench 4.1</div>
+      <div class="value">61.1</div>
+      <div class="note">1017 → <b>38.9</b> · Opus 5.5 → <b>66.4</b><br>已追到 GPT 6.2 Sol 的 61.5 附近</div>
+    </div>
+    <div class="stat">
+      <div class="label">OSWorld V2.1</div>
+      <div class="value">83.3</div>
+      <div class="note">1017 → <b>74.9</b> · Opus 5.5 → <b>87.2</b><br>桌面操作能力最强的一项</div>
+    </div>
+    <div class="stat">
+      <div class="label">THU-ResearchMath</div>
+      <div class="value">65.7</div>
+      <div class="note">1017 → <b>42.7</b> · GPT 6.2 Sol → <b>86.2</b><br>研究级数学仍是明显短板</div>
+    </div>
+    <div class="stat">
+      <div class="label">参数量（HF safetensors）</div>
+      <div class="value">763B</div>
+      <div class="note">权重照旧开源：<b>Hugging Face / ModelScope</b><br>MIT 许可 · 快照时 1,307 like</div>
+    </div>
+    <div class="stat">
+      <div class="label">官方 X 首帖浏览</div>
+      <div class="value">1.98M</div>
+      <div class="note">30,759 赞 · 3,620 转发 · <b>1,783 回复</b><br>发布约 3 小时后的快照</div>
+    </div>
+  </div>
+
+  <aside class="verdict">
+    <span class="tag">一句话</span>
+    <p>这版最硬的升级是<strong>「用时」而不是「智商」</strong>：并行工具调用 + CUA 让 Flash 更像个能干活的 Agent。社区愿意为<strong>开源、便宜、可本地</strong>买单；质疑集中在<strong>自测基准</strong>与<strong>写作体验、部署门槛</strong>。</p>
+  </aside>
+
+  <!-- ===================== 01 新闻 ===================== -->
+  <section id="news">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <div>
+        <div class="sec-kicker">WHAT SHIPPED</div>
+        <h2>官方发布：全渠道换上 1214，价格不变</h2>
+      </div>
+    </div>
+    <p class="sec-lead">官方公告写得很直接：V4.1 Flash 已迭代至最新版本 V4.1-Flash-1214。它由 <strong>NVIDIA GPU 和昇腾 950DT 联合训练</strong>，网页端、App 与 API 已同步切换；<strong>调用方式与价格不变</strong>，继续用 <code>deepseek-flash</code> 即可。权重已在 Hugging Face 与 ModelScope 开放——HF 页面显示总参数约 <strong>763B</strong>、MIT 许可。</p>
+
+    <div class="timeline">
+      <div class="tl"><time>12-14 晚间</time><p>官方公众号发《DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位》；API Changelog 同日更新；Hugging Face / ModelScope 上架新权重。</p></div>
+      <div class="tl"><time>19:46 CST</time><p>Reddit <strong>r/LocalLLaMA</strong> 出现帖子：‘DeepSeek-V4.1-Flash-1214 have been released.’</p></div>
+      <div class="tl"><time>19:56 CST</time><p>Reddit <strong>r/singularity</strong> 跟进：‘DeepSeek-V4.1-Flash-1214 Update’。</p></div>
+      <div class="tl"><time>20:28 CST</time><p><strong>@deepseek_ai</strong> 发布 5 条连推：核心升级 + Computer Use + Vibe coding + 递归自我改进 + 开源权重。</p></div>
+      <div class="tl"><time>20:40 CST</time><p>Hacker News 主帖出现；到 <strong>00:02 CST</strong> 已是 872 分、436 条评论。</p></div>
+    </div>
+
+    <h3>官方点名的六件事</h3>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3><span class="ficon">01</span>性能—耗时 Pareto 改进</h3>
+        <p>官方：总输出长度接近的前提下，靠<strong>并行工具调用</strong>显著压缩等待工具返回的次数与时间。第三方转引的图：DeepSWE v1.1 的 Low 档不到 15 分钟冲过 80% 解决率，接近 1017 的 Max 档跑近 50 分钟的水平；Terminal-Bench 4.1 Low 档约 40 分钟，已甩开 1017 Max 的近 1.5 小时。</p>
+        <span class="src">API Changelog · Nodejs技术栈</span>
+      </div>
+      <div class="feature">
+        <h3><span class="ficon">02</span>Computer Use Agent</h3>
+        <p>拿到权限和明确指令后，可以<strong>在后台读屏、操作电脑</strong>，完成多步长程任务。支持 DeepSeek Harness（需 0.3.0-rc2）、Codex、Claude Code、OpenCode；兼容 DSH CUA、Trycua、Codex CUA 后端。官方演示：比价加购、投简历、Blender 建模 + PS 做海报、给 PPT 换主题加动效。</p>
+        <span class="src">官方公众号 · 官方 X</span>
+      </div>
+      <div class="feature">
+        <h3><span class="ficon">03</span>许愿式编程继续加码</h3>
+        <p>给一张室内照 → 在 Blender 还原 3D 场景并渲染；给一段视频 → 用代码建模复刻机械手解魔方；只用 three.js + 自定义 GLSL shader，做出 <strong>21 万+ 面、实时 59 FPS</strong> 的「金属鹈鹕骑钻石自行车」。</p>
+        <span class="src">官方公众号 · Nodejs技术栈</span>
+      </div>
+      <div class="feature">
+        <h3><span class="ficon">04</span>模型递归自我改进</h3>
+        <p>两个内部评测：<strong>Internal-RSI-Infra-Bench</strong> 解决率 28.8% → 41.5% → 48.1%（V4-Pro → 1017 → 1214）；<strong>Internal-Ascend-Kernel-Bench</strong> 6.7% → 50.0% → 65.3%；昇腾算子效率是 1017 的 <strong>3.57 倍</strong>。</p>
+        <span class="src">官方图表（由 Nodejs技术栈转引）</span>
+      </div>
+      <div class="feature">
+        <h3><span class="ficon">05</span>开源权重</h3>
+        <p>Hugging Face / ModelScope 当天可下。HF 的 safetensors 参数总量 763,205,315,794，MIT 许可；快照时 1,307 个 like。Reddit 高赞在喊「weights are out」，UnslothAI 已表态要做 GGUF。</p>
+        <span class="src">Hugging Face API · X</span>
+      </div>
+      <div class="feature">
+        <h3><span class="ficon">06</span>API 名称、价格都不变</h3>
+        <p>公告：<strong>API calling method and pricing remain unchanged</strong>，仍用 <code>deepseek-flash</code> 访问最新模型。HN 上问价的评论很快收到确认：「Same pricing」。</p>
+        <span class="src">DeepSeek API Docs · HN</span>
+      </div>
+    </div>
+
+    <h3>官方成绩单：coding 大跃升，数学仍是短板</h3>
+    <div class="table-wrap">
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th class="hl">V4.1-Flash<br>1214</th>
+            <th>V4.1-Flash<br>1017</th>
+            <th>MiniMax<br>M4</th>
+            <th>Kimi<br>K3.1 Pro</th>
+            <th>GPT<br>6.2 Sol</th>
+            <th>Claude<br>Opus 5.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Terminal-Bench 4.1</td>
+            <td class="hl">61.1</td>
+            <td>38.9</td>
+            <td>56.6</td>
+            <td>68.2</td>
+            <td>61.5</td>
+            <td>66.4</td>
+          </tr>
+          <tr>
+            <td>Terminal-Bench Science 0.1</td>
+            <td class="hl">46.5</td>
+            <td>11.3</td>
+            <td>42.9</td>
+            <td>38.1</td>
+            <td>67.1</td>
+            <td>63.3</td>
+          </tr>
+          <tr>
+            <td>SWE-sweep</td>
+            <td class="hl">13.1</td>
+            <td>4.9</td>
+            <td>3.9</td>
+            <td>2.9</td>
+            <td>11.6</td>
+            <td>10.1</td>
+          </tr>
+          <tr>
+            <td>OSWorld V2.1</td>
+            <td class="hl">83.3</td>
+            <td>74.9</td>
+            <td>80.0</td>
+            <td>79.6</td>
+            <td>75.5</td>
+            <td>87.2</td>
+          </tr>
+          <tr>
+            <td>THU-ResearchMath</td>
+            <td class="hl">65.7</td>
+            <td>42.7</td>
+            <td>44.3</td>
+            <td>53.9</td>
+            <td>86.2</td>
+            <td>81.3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption"><strong>怎么读：</strong>1214 在 SWE-sweep 上排第一，OSWorld 第二；Terminal-Bench 4.1 排第四，THU-ResearchMath 也只有第三。官方自己也说：整体性能已媲美参数规模数倍于它的开源模型，但仍与海外顶尖模型有差距。<br><strong>口径：</strong>V4.1-Flash-1214 的 coding agent 成绩在 <strong>Claude Code 框架</strong>下测得；THU-ResearchMath 是清华的 <strong>65 道研究级数学私有题</strong>。表格取自 Nodejs技术栈转引的官方图，数字与 API 文档一致。</p>
+
+    <div class="two-note">
+      <div class="note-card"><b>「更快」怎么来的？</b> 总输出长度相近，靠并行工具调用（parallel tool calls）减少「等工具返回」的来回次数；这是官方对端到端耗时下降的解释。</div>
+      <div class="note-card"><b>「自我改进」指什么？</b> 不是模型自己改自己，而是增强了写算子、设计训练框架等能力；官方为此新建了两个内部评测集。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 热度 ===================== -->
+  <section id="heat">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <div>
+        <div class="sec-kicker">BUZZ MAP</div>
+        <h2>三平台热度：HN 论战、Reddit 刷榜、X 围观</h2>
+      </div>
+    </div>
+    <p class="sec-lead">截至 2026-12-15 00:05 CST 的快照：HN 三帖合计 <strong>952 分 / 453 条评论</strong>；Reddit 两帖合计 <strong>1,231 分 / 328 条评论</strong>；X 官方帖 <strong>1.98M 浏览</strong>。三平台的计分口径不同，不能直接比大小。</p>
+
+    <div class="heat-grid">
+      <div class="heat hn">
+        <div class="platform">HACKER NEWS</div>
+        <div class="fig">872<small> 分</small></div>
+        <div class="sub">主帖 436 条评论 · 3 帖合计 952 分</div>
+        <p>主帖《DeepSeek-v4.1-Flash-1214》（api-docs 链接）——作者 dares2573。<br><span class="muted">另有 ‘weights are out’ 67 分 / 14 评论；‘reddit 链接帖’ 13 分 / 3 评论。</span></p>
+      </div>
+      <div class="heat rd">
+        <div class="platform">REDDIT</div>
+        <div class="fig">1,015<small> 赞</small></div>
+        <div class="sub">r/LocalLLaMA · 273 评论 · 98.2% 好评</div>
+        <p>《DeepSeek-V4.1-Flash-1214 have been released.》楼主 MagicZhang。<br><span class="muted">r/singularity 同题帖：216 分 · 55 评论 · 97.0%。</span></p>
+      </div>
+      <div class="heat x">
+        <div class="platform">X</div>
+        <div class="fig">1.98M<small> 浏览</small></div>
+        <div class="sub">30,759 赞 · 3,620 转发 · 1,783 回复</div>
+        <p>@deepseek_ai 官方 5 连推是绝对主角。<br><span class="muted">独立评论：Kai L. 实测、Milan Ramanayake 评测建议、UnslothAI 要做 GGUF、CyberTechAjju 速报。</span></p>
+      </div>
+    </div>
+    <p class="heat-totals">讨论最密的地方在 <b>HN 主帖</b>（436 条）和 <b>r/LocalLLaMA</b>（273 条）。X 的数字主要是官方帖传播量，不等于独立讨论量——检索到的独立评论明显更少。</p>
+
+    <div class="theme-chips">
+      <span class="chip"><span class="dot"></span>开源权重</span>
+      <span class="chip"><span class="dot"></span>便宜 / 性价比</span>
+      <span class="chip"><span class="dot"></span>benchmark 是否被针对优化</span>
+      <span class="chip"><span class="dot"></span>本地部署门槛</span>
+      <span class="chip"><span class="dot"></span>CUA / 3D 演示</span>
+      <span class="chip"><span class="dot"></span>文风与写作</span>
+    </div>
+  </section>
+
+  <!-- ===================== 03 评论 ===================== -->
+  <section id="voices">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <div>
+        <div class="sec-kicker">VOICES</div>
+        <h2>评论精选：英文原文 + 中文意译</h2>
+      </div>
+    </div>
+    <p class="sec-lead">按平台筛选。每条都带原帖链接；Reddit 的数字是该评论当时的赞数，HN 评论不显示分数。</p>
+
+    <div class="filters" role="group" aria-label="按平台筛选评论">
+      <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="filter-btn" type="button" data-filter="hn" aria-pressed="false">Hacker News</button>
+      <button class="filter-btn" type="button" data-filter="reddit" aria-pressed="false">Reddit</button>
+      <button class="filter-btn" type="button" data-filter="x" aria-pressed="false">X</button>
+    </div>
+
+    <!-- HN -->
+    <div class="plat-block">
+      <h3 class="plat-title">Hacker News <span class="tagline">872 分的主帖里，争论最扎实</span></h3>
+
+      <article class="quote" data-platform="hn">
+        <div class="qhead">
+          <span class="plat plat-hn">HN</span>
+          <span class="who">abybaddi009</span>
+          <span class="kind pos">叫好</span>
+          <a class="qlink" href="https://news.ycombinator.com/item?id=50889145" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Amazing! This is Dario's nightmare coming to fruition. Deepseek should keep releasing models like this. It has been nothing short of amazing to use Deepseek Flash V4.1 1017 since it launched.</p>
+        <p class="qzh">太震撼了，简直是 Dario（Anthropic CEO）的噩梦成真。DeepSeek 就该继续这样发模型——从 1017 发布起，V4.1 Flash 一直好用得惊人。</p>
+      </article>
+
+      <article class="quote" data-platform="hn">
+        <div class="qhead">
+          <span class="plat plat-hn">HN</span>
+          <span class="who">NitpickLawyer</span>
+          <span class="kind crit">质疑 benchmark</span>
+          <a class="qlink" href="https://news.ycombinator.com/item?id=50889316" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">There's another table someone shared w/ comparisons between the previous version of flash. On some benchmarks it gained 30+pp. That's a strong indication of benchmaxxing. … when on new (to the model) benchmarks with different task types come out, and these models that score “close to sota” are nowhere to be seen.</p>
+        <p class="qzh">有人贴了一张和上代 Flash 的对比表：有些基准涨了 30 多个百分点，这很像在针对 benchmark 优化（benchmaxxing）……一旦换成模型没见过的任务类型，那些号称「接近 SOTA」的分数就找不到影子了。</p>
+      </article>
+
+      <article class="quote" data-platform="hn">
+        <div class="qhead">
+          <span class="plat plat-hn">HN</span>
+          <span class="who">sharperguy</span>
+          <span class="kind crit">体验短板</span>
+          <a class="qlink" href="https://news.ycombinator.com/item?id=50890150" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">I find deepseek to be extremely capable of solving problems and implementing solutions… The biggest downside is that its textual output … seems to be quite terrible. It overexplains, writes winding explanations, using notation form, throwing in irrelevant details into the middle of sentences, and generally producing massive unreadable walls of text.</p>
+        <p class="qzh">DeepSeek 解题和落地实现非常强……最大缺点是文字输出……相当糟糕：过度解释、绕来绕去、爱用记号式表达、句子里塞无关细节，经常写出一大坨读不下去的长文。</p>
+      </article>
+
+      <article class="quote" data-platform="hn">
+        <div class="qhead">
+          <span class="plat plat-hn">HN</span>
+          <span class="who">neuronexmachina</span>
+          <span class="kind">成本提醒</span>
+          <a class="qlink" href="https://news.ycombinator.com/item?id=50891589" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">…Claude Code is kind of cost-ineffective for Deepseek Flash due to a mismatch between Claude Code's breakpoint-based caching and Deepseek's prefix-caching. … its cache hits are 50x cheaper than cache misses. Pi or Deepseek's own dsh will generally get much better cache hit-rates -- I often see &gt;99% hit rates.</p>
+        <p class="qzh">……用 Claude Code 跑 DeepSeek Flash 其实不划算：Claude Code 的断点缓存和 DeepSeek 的前缀缓存对不上。DeepSeek Flash 的缓存命中比未命中便宜 50 倍……Pi 或 DeepSeek 自家的 DSH 通常命中率高得多，我经常看到 &gt;99%。</p>
+      </article>
+
+      <article class="quote" data-platform="hn">
+        <div class="qhead">
+          <span class="plat plat-hn">HN</span>
+          <span class="who">entrope</span>
+          <span class="kind">本地部署</span>
+          <a class="qlink" href="https://news.ycombinator.com/item?id=50890047" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">I run a heavily quantized version of the 1017 checkpoint on a Threadripper 3960X with 256 GB RAM and a Radeon R9700. It gets about 30 tps decode… The unquantized version of 1214 is 510 GB on Huggingface… It definitely doesn't need 650 GB VRAM.</p>
+        <p class="qzh">我在 Threadripper 3960X + 256GB 内存 + Radeon R9700 上跑高度量化的 1017，解码约 30 tps……HF 上 1214 的未量化版是 510GB……它确实不需要 650GB 显存。</p>
+      </article>
+
+      <article class="quote" data-platform="hn">
+        <div class="qhead">
+          <span class="plat plat-hn">HN</span>
+          <span class="who">svcrunch</span>
+          <span class="kind pos">第三方实测</span>
+          <a class="qlink" href="https://news.ycombinator.com/item?id=50890327" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">In testing on a vision benchmark I maintain, there was a significant performance increase compared to Flash 1017. F1 went from 0.43 to 0.61. … Flash 1214 … rank 37 … Flash 1017 … rank 63</p>
+        <p class="qzh">我在自己维护的一个视觉 benchmark 上测了：比 Flash 1017 提升明显，F1 从 0.43 升到 0.61，排名从 63 升到 37。</p>
+      </article>
+
+      <div class="short-quotes" data-platform="hn">
+        <div class="short-quote">
+          <div class="sqen">“If these benchmarks are accurate, hot damn.”</div>
+          如果这些基准是真的，那可太猛了。
+          <a href="https://news.ycombinator.com/item?id=50889226" target="_blank" rel="noopener">1612elphi ↗</a>
+        </div>
+        <div class="short-quote">
+          <div class="sqen">“I created a TUI … with V4.1 1017 last night. I think it cost me about a nickel.”</div>
+          昨晚用 1017 给旧库做了个 TUI，大约花了五分钱。
+          <a href="https://news.ycombinator.com/item?id=50890344" target="_blank" rel="noopener">MSFT_Edging ↗</a>
+        </div>
+        <div class="short-quote">
+          <div class="sqen">“Amazing to see the sentiment across HN Twitter and Reddit for DeepSeek and open source models in general. The future is bright.”</div>
+          HN、X、Reddit 对 DeepSeek 和开源模型的情绪真好。未来可期。
+          <a href="https://news.ycombinator.com/item?id=50889763" target="_blank" rel="noopener">prtmnth ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reddit -->
+    <div class="plat-block">
+      <h3 class="plat-title">Reddit <span class="tagline">r/LocalLLaMA 1,015 赞 · r/singularity 216 分</span></h3>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/LocalLLaMA</span>
+          <span class="who">Versalkul</span>
+          <span class="score">↑ 71</span>
+          <span class="kind">催权重</span>
+          <a class="qlink" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/19u3xg9owa4td/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Do we have weights? Let's hope we get them soon. I would hate for deepseek to be the same as GLM 5.4, step 5 and minimax 4 that say open weight, but delay releasing them</p>
+        <p class="qzh">权重出了吗？希望快点放出来。可别像 GLM 5.4、Step 5、MiniMax 4 那样，嘴上说开源，权重却迟迟不发。（注：发帖时还在催，当天权重已上线）</p>
+      </article>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/LocalLLaMA</span>
+          <span class="who">Jona1109</span>
+          <span class="score">↑ 35</span>
+          <span class="kind pos">开源 / 本地</span>
+          <a class="qlink" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/19u3yoqcxecbp/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Today is a good day, same size, same parameter count, no disclaimer about cybersecurity. Should be a direct drop-in replacement in the Maya engine as well.</p>
+        <p class="qzh">今天是个好日子：同尺寸、同参数量，也没多出个网络安全免责声明。对 Maya 引擎来说应该也能直接无缝替换。</p>
+      </article>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/LocalLLaMA</span>
+          <span class="who">Lo_Ti_Lurker</span>
+          <span class="score">↑ 17</span>
+          <span class="kind">格局 / 质疑</span>
+          <a class="qlink" href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/19u41if5jrnj5/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">A near Opus 5.5 open source model!!!! Assuming this isn't benchmaxxed, this is great news. Not only do we get a damn good open-source model, it also means all the anti-distillation measures couldn't create any meaningful moat for the frontier labs.</p>
+        <p class="qzh">一个接近 Opus 5.5 的开源模型！！！！前提是这不是刷榜。若真如此就是大好事：我们得到一个很强的开源模型，也说明各种反蒸馏措施并没给前沿实验室建立起真正的护城河。</p>
+      </article>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/singularity</span>
+          <span class="who">elemental-mind</span>
+          <span class="score">↑ 63</span>
+          <span class="kind">吐槽命名</span>
+          <a class="qlink" href="https://www.reddit.com/r/singularity/comments/1ykl6mq/deepseekv41flash1214_update/19u3yawif71qb/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Man, just increase the version number every release. What is it with these date codes? Flash 4.1, 4.2 and 4.3 would have been totally fine...</p>
+        <p class="qzh">大哥，每次发新版就升个版本号吧。搞这些日期编号干嘛？叫 Flash 4.1、4.2、4.3 不也挺好……</p>
+      </article>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/singularity</span>
+          <span class="who">ParfaitEvery9622</span>
+          <span class="score">↑ 37</span>
+          <span class="kind pos">认真对表</span>
+          <a class="qlink" href="https://www.reddit.com/r/singularity/comments/1ykl6mq/deepseekv41flash1214_update/19u3yux220j9d/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Benchmarks are actually very good, here are some comparisons I made: …</p>
+        <p class="qzh">基准其实很好，以下是我做的一些对比：……（他在评论里自己排了一张 6 个模型 × 5 项基准的表，提到 1214 的 SWE-sweep 与 OSWorld 很靠前，数学和科学类仍落后）</p>
+      </article>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/singularity</span>
+          <span class="who">Steinheausser</span>
+          <span class="score">↑ 11</span>
+          <span class="kind">纠结后转好</span>
+          <a class="qlink" href="https://www.reddit.com/r/singularity/comments/1ykl6mq/deepseekv41flash1214_update/19u3ydhhndsao/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Looks great. … The science benchmarks seem to be a bit lacking so may be not so great for researchers / frontier STEM, but for coding, looks appetising... Scratch that, saw the benchmarks on hugging face, looks actually really good.</p>
+        <p class="qzh">看着很好……科学类基准好像一般，对科研 / 前沿 STEM 可能不太行，但做 coding 看起来很有吸引力……收回前面的话，在 HF 上看了基准，其实相当不错。</p>
+      </article>
+
+      <article class="quote" data-platform="reddit">
+        <div class="qhead">
+          <span class="plat plat-reddit">REDDIT · r/singularity</span>
+          <span class="who">Antique-Cheesecake63</span>
+          <span class="score">↑ -1</span>
+          <span class="kind crit">负评</span>
+          <a class="qlink" href="https://www.reddit.com/r/singularity/comments/1ykl6mq/deepseekv41flash1214_update/19u3ys7m53xxd/" target="_blank" rel="noopener">原评论 ↗</a>
+        </div>
+        <p class="qorig">Its throwing out crazy hallucinations. Not a fan so far...</p>
+        <p class="qzh">它在疯狂幻觉，目前不太喜欢……</p>
+      </article>
+
+      <div class="short-quotes" data-platform="reddit">
+        <div class="short-quote">
+          <div class="sqen">最高赞：MagicZhang 的基准对照表（245 赞）</div>
+          楼主 MagicZhang 的顶帖是把 1214 / 1017 / M4 / K3.1 Pro 在 4 个基准上的分数叠在一起——也是当天 r/LocalLLaMA 的最高赞。
+          <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/19u3xlzieu7dt/" target="_blank" rel="noopener">MagicZhang 的对比帖 ↗</a>
+        </div>
+        <div class="short-quote">
+          <div class="sqen">“still a bit dubious about the benchmarks”</div>
+          仍然有点怀疑基准——先给「应该很能打」的预期打了折。
+          <a href="https://www.reddit.com/r/singularity/comments/1ykl6mq/deepseekv41flash1214_update/19u41yqbk111h/" target="_blank" rel="noopener">Gotisdabest ↗</a>
+        </div>
+        <div class="short-quote">
+          <div class="sqen">“Why don't they call it 4.2 etc? Why keeping it 4.1?”</div>
+          为什么不叫 4.2？一直守着 4.1 这个号——和 r/singularity 的吐槽同款。
+          <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/19u3ytb05pk2s/" target="_blank" rel="noopener">kwokhou ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- X -->
+    <div class="plat-block">
+      <h3 class="plat-title">X <span class="tagline">官方帖 1.98M 浏览；独立评论少而精</span></h3>
+
+      <article class="quote" data-platform="x">
+        <div class="qhead">
+          <span class="plat plat-x">X</span>
+          <span class="who">@UnslothAI</span>
+          <span class="kind pos">本地生态</span>
+          <a class="qlink" href="https://x.com/UnslothAI/status/2132457042409607363" target="_blank" rel="noopener">原帖 ↗</a>
+        </div>
+        <p class="qorig">Congrats DeepSeek on another amazing model release! We can't wait to make GGUFs so people can run it locally. 🙏🐋</p>
+        <p class="qzh">恭喜 DeepSeek 又发了一个惊艳的模型！等不及做 GGUF 让大家本地跑了。</p>
+      </article>
+
+      <article class="quote" data-platform="x">
+        <div class="qhead">
+          <span class="plat plat-x">X</span>
+          <span class="who">Kai L. @shippedbykai</span>
+          <span class="kind pos">实测</span>
+          <a class="qlink" href="https://x.com/shippedbykai/status/2132490300002287715" target="_blank" rel="noopener">原帖 ↗</a>
+        </div>
+        <p class="qorig">I ran it on the boring queue: test fixes, a small refactor, stale docs. Three diffs back in about five minutes. My review still took 34, and caught one quiet bug. Cheap generation keeps getting cheaper. The seat that stays expensive is the one reading the diff.</p>
+        <p class="qzh">我在最日常的活儿上试了：修测试、小重构、过时文档。5 分钟给了三个 diff。但我审还是花了 34 分钟，还抓出一个隐蔽的 bug。生成越来越便宜，最贵的始终是读 diff 的那个人。</p>
+      </article>
+
+      <article class="quote" data-platform="x">
+        <div class="qhead">
+          <span class="plat plat-x">X</span>
+          <span class="who">Milan Ramanayake @milaniqlab</span>
+          <span class="kind">评测建议</span>
+          <a class="qlink" href="https://x.com/milaniqlab/status/2132473991331746252" target="_blank" rel="noopener">原帖 ↗</a>
+        </div>
+        <p class="qorig">Five steps to test a model upgrade without fooling yourself. … rerun one task you know well, compare task time at a similar output length, check the agentic steps and not just the final answer, and note where it still trails top proprietary models by DeepSeek its own admission. Which task is your honest benchmark when a model claims it got faster?</p>
+        <p class="qzh">五步检验一次模型升级，不骗自己：……拿一个你熟悉的任务重跑，在相近输出长度下比较耗时，看 agent 的步骤而不只是最终答案，还要记住 DeepSeek 自己承认离顶尖闭源模型还有差距。模型说它更快时，哪个任务是你诚实的基准？</p>
+      </article>
+
+      <article class="quote" data-platform="x">
+        <div class="qhead">
+          <span class="plat plat-x">X</span>
+          <span class="who">CyberTechAjju @cybertechajju</span>
+          <span class="kind">速报</span>
+          <a class="qlink" href="https://x.com/cybertechajju/status/2132473196951843198" target="_blank" rel="noopener">原帖 ↗</a>
+        </div>
+        <p class="qorig">Introducing DeepSeek-V4.1-Flash-1214 🐋 Our latest checkpoint brings major leaps in autonomous computer use, terminal coding, and parallel tool execution—at the same ultra-low API pricing.</p>
+        <p class="qzh">Introducing DeepSeek-V4.1-Flash-1214 🐋：这次 checkpoint 在自主电脑操作、终端编程和并行工具调用上有大提升——API 还是超低价。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 04 共识与争议 ===================== -->
+  <section id="debate">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <div>
+        <div class="sec-kicker">CONSENSUS &amp; CONTENTION</div>
+        <h2>评论区里的共识、争议和没答案的问题</h2>
+      </div>
+    </div>
+
+    <div class="debate-grid">
+      <div class="debate-card pro">
+        <h3>共识：开源 + 便宜 + 更快</h3>
+        <ul>
+          <li><strong>权重当天上线</strong> —— HF / ModelScope 可下，763B、MIT；Reddit 高赞：反蒸馏措施也没能挡住开源。</li>
+          <li><strong>价格没动</strong> —— API 名与价格不变；HN 有人举例「五分钱做完一个小 TUI」，X 上的实测说 5 分钟出 3 个 diff。</li>
+          <li><strong>Agent 更强</strong> —— 官方主打 CUA、3D 建模、并行工具调用；SWE-sweep 13.1 在官方表里拿了第一。</li>
+        </ul>
+      </div>
+      <div class="debate-card con">
+        <h3>争议：自测成绩与体验短板</h3>
+        <ul>
+          <li><strong>benchmaxxing 质疑</strong> —— HN 高赞：有些基准 +30pp，但新基准上上代 Flash 差得远；也有人反驳「发布才 1 小时，下结论太早」。</li>
+          <li><strong>文风与长文</strong> —— 最高赞 HN 吐槽之一：能力强，但总结和 commit message 写得像「读不完的长墙」。</li>
+          <li><strong>本地门槛不低</strong> —— 763B / 未量化 510GB；量化后仍需大内存 + 强 GPU，「云上便宜，本地不便宜」。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>两个实用提醒：</strong>① 用 Claude Code 跑 Flash 可能不省——它的断点缓存与 DeepSeek 前缀缓存不匹配，命中和不命中差 50 倍；② 官方表里数学仍是明显短板（THU-ResearchMath 65.7 vs GPT 6.2 Sol 86.2），且 coding agent 分数是在 Claude Code 框架下测的。
+    </div>
+
+    <div class="watch-list">
+      <div class="watch-item">
+        <span class="wnum">A</span>
+        <div><h4>国产算力的「自证」</h4><p>NVIDIA GPU + 昇腾 950DT 联合训练，内部 Ascend-Kernel-Bench 65.3%、算子效率 3.57×——国产卡进入训练与算子自写的闭环。下一步看有没有更大规模、外部可复现的证据。</p></div>
+      </div>
+      <div class="watch-item">
+        <span class="wnum">B</span>
+        <div><h4>价格战与模型分层</h4><p>能力提升、API 价格不变——「足够好」的小快模型继续逼近旗舰。闭源旗舰的定价权，以及 MiniMax 那种「大模型 + Flash 做基础执行」的组合故事，都会先被这套价格锚冲击。</p></div>
+      </div>
+      <div class="watch-item">
+        <span class="wnum">C</span>
+        <div><h4>本地推理生态的下一步</h4><p>763B 权重 + 开源，话题会落到 GGUF / 量化：UnslothAI 已表态要做 GGUF，Reddit 在等 abliterated 版。门槛降不降，决定它能否变成真正的「个人可跑」。</p></div>
+      </div>
+    </div>
+    <p class="disclaimer">以上为基于公开讨论的编辑观察，不构成投资建议。</p>
+  </section>
+
+  <!-- ===================== 05 观察 ===================== -->
+  <section id="watch">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <div>
+        <div class="sec-kicker">WHAT TO WATCH</div>
+        <h2>接下来看什么</h2>
+      </div>
+    </div>
+    <ul>
+      <li><strong>独立复测</strong>：目前几乎所有数字都是官方自测。HN 已有人甩出「+30pp」与「上代差得远」的对照；接下来看 Artificial Analysis 等第三方榜单和更多独立 harness 的结果。</li>
+      <li><strong>真实 CUA 可靠性</strong>：官方演示很炸（购物、投简历、Blender/PS、PPT），但评论区还没有长程 CUA 的独立实测。任务完成率、耗时、是否要人盯，是下一波值得看的。</li>
+      <li><strong>价格与缓存</strong>：官方说价格不变。真正的账单取决于缓存命中、harness、peak / off-peak——用 Claude Code、Pi、DSH 的成本可能差一个档。</li>
+      <li><strong>本地量化进度</strong>：UnslothAI 的 GGUF 承诺、Reddit 的 abliterated 版本需求，都会决定 1214 在本地推理社区的实际寿命。</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 来源 ===================== -->
+  <section id="sources">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <div>
+        <div class="sec-kicker">SOURCES &amp; METHOD</div>
+        <h2>来源与方法</h2>
+      </div>
+    </div>
+    <ol class="source-list">
+      <li><span class="stitle">DeepSeek 官方公众号《DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位》</span>（2026-12-14） — <a href="https://mp.weixin.qq.com/s/kp59x8zx02tD3MjdFRezfw" target="_blank" rel="noopener">原文链接</a></li>
+      <li><span class="stitle">DeepSeek API Docs · Change Log（2026-12-14）</span> — <a href="https://api-docs.deepseek.com/updates/" target="_blank" rel="noopener">api-docs.deepseek.com/updates</a></li>
+      <li><span class="stitle">Hugging Face · DeepSeek-V4.1-Flash-1214</span>（763B、MIT、1,307 like） — <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">huggingface.co</a></li>
+      <li><span class="stitle">DeepSeek 官方 X 5 连推</span>（12:28 PM UTC） — <a href="https://x.com/deepseek_ai/status/2132452693746864478" target="_blank" rel="noopener">x.com/deepseek_ai</a></li>
+      <li><span class="stitle">Hacker News</span> — 主帖 <a href="https://news.ycombinator.com/item?id=50889013" target="_blank" rel="noopener">50889013</a>（872 分 / 436 评论）；<a href="https://news.ycombinator.com/item?id=50888693" target="_blank" rel="noopener">weights are out</a>（67 / 14）；<a href="https://news.ycombinator.com/item?id=50888718" target="_blank" rel="noopener">reddit 链接帖</a>（13 / 3）</li>
+      <li><span class="stitle">Reddit · r/LocalLLaMA</span> — <a href="https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 have been released.</a>（1,015 赞 / 273 评论 / 98.2%）</li>
+      <li><span class="stitle">Reddit · r/singularity</span> — <a href="https://www.reddit.com/r/singularity/comments/1ykl6mq/deepseekv41flash1214_update/" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 Update</a>（216 分 / 55 评论 / 97.0%）</li>
+      <li><span class="stitle">X 独立评论</span> — <a href="https://x.com/shippedbykai/status/2132490300002287715" target="_blank" rel="noopener">Kai L.</a> · <a href="https://x.com/milaniqlab/status/2132473991331746252" target="_blank" rel="noopener">Milan Ramanayake</a> · <a href="https://x.com/UnslothAI/status/2132457042409607363" target="_blank" rel="noopener">UnslothAI</a> · <a href="https://x.com/cybertechajju/status/2132473196951843198" target="_blank" rel="noopener">CyberTechAjju</a></li>
+      <li><span class="stitle">Nodejs技术栈《刚刚！DeepSeek 深夜开源王炸…》</span>（2026-12-14 21:24） — <a href="https://mp.weixin.qq.com/s/Ba-XSdVhH0L7nnjc0PCGYQ" target="_blank" rel="noopener">原文链接</a>（官方基准图与 RSI 图表的转引）</li>
+      <li><span class="stitle">AGI Hunt《DeepSeek V4.1-Flash-1214 发布，最尴尬的大概就是 MiniMax M4…了…》</span>（2026-12-14 23:02） — <a href="https://mp.weixin.qq.com/s/gJlPbt5yrs6VP9SWyUlVOA" target="_blank" rel="noopener">原文链接</a></li>
+    </ol>
+
+    <p class="method"><strong>方法说明：</strong>官方事实取自 DeepSeek 公众号、API 文档与 Hugging Face 模型页；HN 数据来自 Algolia 的 Hacker News API（2026-12-15 00:02 CST 快照，主帖 872 分 / 436 条评论，三帖合计 453 条）；Reddit 通过公共归档 Arctic Shift 读取（LocalLLaMA 归档到 69 条、r/singularity 16 条，非 273 / 55 的全量）；X 通过公开镜像读取官方 5 连推及可检索到的独立评论。评论的英文原文按原样引用（个别处以省略号截断），中文为意译。所有数字与热度均为当晚快照，会继续变动。</p>
+    <p class="method"><strong>读评论时请记住：</strong>这些是公开发言者的个人观点，不是实测报告；「benchmark 刷榜」是社区质疑，不是已证实的结论。</p>
+  </section>
+
+  <footer class="pagefoot">
+    DeepSeek V4.1-Flash-1214 · 新闻 + X / Reddit / HN 评论速览<br>
+    2026-12-14 整理 · 数据快照 2026-12-15 00:05 CST<br>
+    <a class="totop" href="#top">↑ 回到顶部</a>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var bar = document.getElementById('readingProgress');
+  var store = null;
+  try { store = window.localStorage; } catch (e) { store = null; }
+
+  if (store) {
+    var saved = store.getItem('ds1214-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  }
+
+  function syncThemeBtn() {
+    var light = root.dataset.theme === 'light';
+    themeBtn.textContent = light ? '☾ 暗色' : '☀ 亮色';
+    themeBtn.setAttribute('aria-label', light ? '切换到暗色主题' : '切换到亮色主题');
+  }
+  syncThemeBtn();
+
+  themeBtn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    if (store) store.setItem('ds1214-theme', root.dataset.theme);
+    syncThemeBtn();
+  });
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.quote'));
+  var shorts = Array.prototype.slice.call(document.querySelectorAll('.short-quotes'));
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.dataset.filter;
+      btns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach(function (c) {
+        c.hidden = !(f === 'all' || c.dataset.platform === f);
+      });
+      shorts.forEach(function (c) {
+        c.hidden = !(f === 'all' || c.dataset.platform === f);
+      });
+    });
+  });
+
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) * 100 : 0;
+    bar.style.width = p + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
