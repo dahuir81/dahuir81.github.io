@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>为什么会有白天、黑夜和四季？</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #0d111a);
+    color: var(--foreground, #eef2ff);
+    font: 400 15px/1.55 var(--font-sans, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding: 16px max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left));
+  }
+  #vl-app {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    --vl-panel: var(--card, #151b28);
+    --vl-panel-fg: var(--card-foreground, #eef2ff);
+    --vl-muted-bg: var(--secondary, #1d2536);
+    --vl-muted-fg: var(--muted-foreground, #9aa6c2);
+    --vl-line: var(--border, rgba(255, 255, 255, 0.12));
+    --vl-btn-bg: var(--accent, #26314a);
+    --vl-btn-fg: var(--accent-foreground, #eef2ff);
+    --vl-r: var(--radius, 12px);
+    --vl-space: #090e1c;
+    --vl-sun: #f59e0b;
+    --vl-sun-glow: #fcd34d;
+    --vl-earth: #38bdf8;
+    --vl-land: #34d399;
+    --vl-night: #0b1224;
+    --vl-hz: #fb7185;
+    --vl-axis: #c4b5fd;
+    --vl-hl: #fbbf24;
+    --vl-good: #34d399;
+    --vl-warn: #fb923c;
+  }
+  .vl-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .vl-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--foreground, #eef2ff);
+  }
+  .vl-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--vl-muted-fg);
+  }
+  .vl-tabs {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    border-radius: var(--vl-r);
+    background: var(--vl-muted-bg);
+    border: 1px solid var(--vl-line);
+  }
+  .vl-tab {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: calc(var(--vl-r) - 4px);
+    padding: 7px 14px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--vl-muted-fg);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .vl-tab:hover { color: var(--foreground, #eef2ff); }
+  .vl-tab.active {
+    background: var(--vl-panel);
+    color: var(--vl-panel-fg);
+    border-color: var(--vl-line);
+  }
+  .vl-stage {
+    background: var(--vl-panel);
+    color: var(--vl-panel-fg);
+    border: 1px solid var(--vl-line);
+    border-radius: var(--vl-r);
+    overflow: hidden;
+  }
+  .vl-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--vl-space);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .vl-svg text {
+    font-family: inherit;
+    pointer-events: none;
+  }
+  .vl-svg [data-tip] { cursor: pointer; }
+  .vl-svg .hit { pointer-events: all; }
+  .vl-cap {
+    padding: 16px;
+    border-top: 1px solid var(--vl-line);
+    background: var(--vl-panel);
+  }
+  .vl-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--vl-muted-bg);
+    color: var(--vl-muted-fg);
+    border: 1px solid var(--vl-line);
+  }
+  .vl-cap-text {
+    margin: 8px 0 4px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--vl-panel-fg);
+  }
+  .vl-cap-hint {
+    font-size: 13px;
+    color: var(--vl-hl);
+    min-height: 18px;
+  }
+  .vl-scrub {
+    position: relative;
+    height: 30px;
+    margin: 12px 16px 4px;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .vl-scrub-track, .vl-scrub-fill {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    height: 6px;
+    border-radius: 999px;
+  }
+  .vl-scrub-track { right: 0; background: rgba(148, 163, 184, 0.28); }
+  .vl-scrub-fill { background: var(--vl-sun); }
+  .vl-scrub-tick {
+    position: absolute;
+    top: 9px;
+    width: 2px;
+    height: 12px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 1px;
+  }
+  .vl-scrub-knob {
+    position: absolute;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    background: #fef3c7;
+    border: 2px solid var(--vl-sun);
+  }
+  .vl-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px 14px;
+  }
+  .vl-btn, .vl-select {
+    appearance: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--vl-line);
+    background: var(--vl-muted-bg);
+    color: var(--vl-panel-fg);
+    cursor: pointer;
+  }
+  .vl-btn:hover, .vl-select:hover {
+    background: var(--vl-btn-bg);
+    color: var(--vl-btn-fg);
+  }
+  .vl-btn.primary {
+    background: var(--vl-sun);
+    color: #111827;
+    border-color: transparent;
+  }
+  .vl-btn.primary:hover {
+    background: var(--vl-sun-glow);
+    color: #111827;
+  }
+  .vl-btn.chip-on {
+    background: var(--vl-btn-bg);
+    color: var(--vl-btn-fg);
+    border-color: var(--vl-sun);
+  }
+  .vl-time {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--vl-muted-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .vl-chapters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 16px;
+  }
+  .vl-readouts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--vl-line);
+    background: var(--vl-panel);
+  }
+  .vl-stat {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--vl-muted-bg);
+    border: 1px solid var(--vl-line);
+  }
+  .vl-stat-k {
+    font-size: 12px;
+    color: var(--vl-muted-fg);
+  }
+  .vl-stat-v {
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--vl-panel-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .vl-ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--vl-line);
+  }
+  .vl-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+    min-width: 210px;
+  }
+  .vl-slider-wrap label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vl-muted-fg);
+    white-space: nowrap;
+  }
+  .vl-slider-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--vl-sun);
+    height: 28px;
+    cursor: pointer;
+  }
+  .vl-view-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--vl-line);
+    background: var(--vl-panel);
+  }
+  .vl-hidden { display: none !important; }
+  .vl-note {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: var(--vl-r);
+    background: var(--vl-panel);
+    color: var(--vl-muted-fg);
+    border: 1px solid var(--vl-line);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .vl-note b { color: var(--vl-panel-fg); }
+  .vl-note ul { margin: 6px 0 0; padding-left: 18px; }
+  .vl-note a { color: var(--primary, #7dd3fc); text-decoration: underline; text-underline-offset: 3px; }
+  #vl-tip {
+    position: absolute;
+    display: none;
+    z-index: 30;
+    max-width: 260px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    font-size: 13px;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+  .vl-jump {
+    margin-top: 8px;
+  }
+  .vl-t-lg { font-size: 15px; font-weight: 700; fill: #f8fafc; }
+  .vl-t-md { font-size: 13px; font-weight: 600; fill: #e2e8f0; }
+  .vl-t-sm { font-size: 12px; fill: #cbd5e1; }
+  .vl-t-sun { font-size: 13px; font-weight: 700; fill: #fde68a; }
+  .vl-t-hz { font-size: 12px; font-weight: 700; fill: #fda4af; }
+  .vl-t-ax { font-size: 12px; font-weight: 600; fill: #ddd6fe; }
+</style>
+</head>
+<body>
+<div id="vl-app">
+  <div class="vl-header">
+    <div>
+      <h1 class="vl-title">为什么会有白天、黑夜和四季？</h1>
+      <p class="vl-sub">给 Noah 的暗色互动小课堂 · 先看小剧场，再去实验室亲手调一调（点带标签的地方可看小贴士）</p>
+    </div>
+    <div class="vl-tabs" role="tablist" aria-label="学习模式">
+      <button class="vl-tab active" id="tab-walk" role="tab" aria-selected="true">① 分步小剧场</button>
+      <button class="vl-tab" id="tab-exp" role="tab" aria-selected="false">② 动手实验室</button>
+    </div>
+  </div>
+
+  <!-- MODE 1: GUIDED WALKTHROUGH -->
+  <section class="vl-stage" id="panel-walk">
+    <svg class="vl-svg" id="walk-svg" viewBox="0 0 680 370" role="img" aria-label="白天黑夜与四季分步动画">
+      <defs>
+        <marker id="vl-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+        </marker>
+        <marker id="vl-ah-sun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#fcd34d" stroke-width="1.6"/>
+        </marker>
+      </defs>
+      <g id="walk-stars"></g>
+      <g id="walk-dyn"></g>
+    </svg>
+    <div class="vl-cap" aria-live="polite">
+      <span class="vl-badge" id="walk-ch"></span>
+      <p class="vl-cap-text" id="walk-text"></p>
+      <div class="vl-cap-hint" id="walk-hint"></div>
+      <div class="vl-jump vl-hidden" id="walk-jump">
+        <button class="vl-btn primary" id="btn-to-exp">去动手实验室亲自试试 →</button>
+      </div>
+    </div>
+    <div class="vl-scrub" id="walk-scrub" role="slider" tabindex="0" aria-label="动画进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-tip="拖动进度条可以随时前后看。小白线标出每一章的开头。">
+      <div class="vl-scrub-track"></div>
+      <div class="vl-scrub-fill" id="walk-fill"></div>
+      <div id="walk-ticks"></div>
+      <div class="vl-scrub-knob" id="walk-knob"></div>
+    </div>
+    <div class="vl-controls">
+      <button class="vl-btn primary" id="w-play">▶ 播放</button>
+      <button class="vl-btn" id="w-replay">↺ 重播本步</button>
+      <button class="vl-btn" id="w-next">下一步 ▸</button>
+      <select class="vl-select" id="w-speed" aria-label="播放速度">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+      <span class="vl-time" id="w-time">0:00 / 0:00</span>
+    </div>
+    <div class="vl-chapters" id="walk-chips"></div>
+  </section>
+
+  <!-- MODE 2: INTERACTIVE EXPLORER -->
+  <section class="vl-stage vl-hidden" id="panel-exp">
+    <div class="vl-view-bar" role="tablist" aria-label="实验视角">
+      <button class="vl-btn chip-on" id="exp-tab-orbit" data-tip="一边绕太阳转，一边看地轴倾角怎么改变杭州的昼长和季节。">视角 A · 四季公转与倾角台</button>
+      <button class="vl-btn" id="exp-tab-beam" data-tip="用手电筒模拟太阳光，看直射和斜射的光斑有多大差别。">视角 B · 手电筒直射 vs 斜射</button>
+      <button class="vl-btn" id="exp-back-walk" style="margin-left:auto" data-tip="回到分步小剧场重看原理。">← 回看小剧场</button>
+    </div>
+
+    <!-- Explorer View A: Orbit + Tilt -->
+    <div id="exp-orbit-pane">
+      <svg class="vl-svg" id="orbit-svg" viewBox="0 0 680 350" role="img" aria-label="地球公转与地轴倾角交互模拟">
+        <defs>
+          <marker id="vl-ah-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#fcd34d" stroke-width="1.6"/>
+          </marker>
+        </defs>
+        <g id="exp-stars-a"></g>
+        <g id="exp-orbit-static"></g>
+        <g id="exp-orbit-dyn"></g>
+      </svg>
+      <div class="vl-readouts" id="orbit-readouts">
+        <div class="vl-stat" data-tip="北半球（杭州所在）这时候的大致季节。南半球刚好相反。">
+          <div class="vl-stat-k">杭州季节（北半球）</div>
+          <div class="vl-stat-v" id="ro-season">—</div>
+        </div>
+        <div class="vl-stat" data-tip="太阳光线正对着地球的哪一条纬度。正数在北半球，负数在南半球。">
+          <div class="vl-stat-k">太阳直射纬度</div>
+          <div class="vl-stat-v" id="ro-dec">—</div>
+        </div>
+        <div class="vl-stat" data-tip="中午时太阳离地平线有多高。90° 是正头顶，数字越大越热。">
+          <div class="vl-stat-k">杭州正午太阳高度</div>
+          <div class="vl-stat-v" id="ro-alt">—</div>
+        </div>
+        <div class="vl-stat" data-tip="按简化天文公式算出的杭州白天时长（不计大气折射）。">
+          <div class="vl-stat-k">杭州白天时长（估算）</div>
+          <div class="vl-stat-v" id="ro-day">—</div>
+        </div>
+      </div>
+      <div class="vl-ctrl-row">
+        <div class="vl-slider-wrap">
+          <label for="m-slider">月份：<span id="m-val">6 月</span></label>
+          <input type="range" id="m-slider" min="1" max="12" step="1" value="6" data-tip="拖动切换 1 月到 12 月，看地球位置和杭州昼长怎么变。">
+        </div>
+        <button class="vl-btn primary" id="m-play" data-tip="自动按月份公转，再点一下暂停。">▶ 自动公转</button>
+        <button class="vl-btn" id="m-step" data-tip="每次往前走一个月。">+1 月</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <span style="font-size:13px;color:var(--vl-muted-fg);font-weight:600">地轴倾角：</span>
+          <button class="vl-btn" data-tilt="0" data-tip="假设地球笔直站着（0°）。试试看还有没有四季变化？">0° 竖直</button>
+          <button class="vl-btn chip-on" data-tilt="23.4" data-tip="真实地球的倾角是 23.4°，这就是我们有四季的原因。">23.4° 真实地球</button>
+          <button class="vl-btn" data-tilt="45" data-tip="如果地球歪得更厉害（45°），夏天会更长更晒，冬天会更短更冷。">45° 超歪</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Explorer View B: Flashlight Angle -->
+    <div id="exp-beam-pane" class="vl-hidden">
+      <svg class="vl-svg" id="beam-svg" viewBox="0 0 680 340" role="img" aria-label="手电筒直射与斜射光斑对比">
+        <g id="exp-beam-dyn"></g>
+      </svg>
+      <div class="vl-readouts">
+        <div class="vl-stat" data-tip="光线和地面的夹角。90° 是垂直头顶直射，数字越小越斜。">
+          <div class="vl-stat-k">光线照射角度</div>
+          <div class="vl-stat-v" id="br-angle">—</div>
+        </div>
+        <div class="vl-stat" data-tip="同样的光束斜着照时，光斑会被拉长这么多倍。">
+          <div class="vl-stat-k">光斑拉长倍数</div>
+          <div class="vl-stat-v" id="br-width">—</div>
+        </div>
+        <div class="vl-stat" data-tip="同样多的热量分散到更大地面上，每小块地面分到的相对阳光强度。">
+          <div class="vl-stat-k">每小块地面热量</div>
+          <div class="vl-stat-v" id="br-int">—</div>
+        </div>
+      </div>
+      <div class="vl-ctrl-row">
+        <div class="vl-slider-wrap">
+          <label for="b-slider">照射角：<span id="b-val">83°</span></label>
+          <input type="range" id="b-slider" min="25" max="90" step="1" value="83" data-tip="拖动改变手电筒角度，看 5 束光铺在地面上变宽还是变集中。">
+        </div>
+        <button class="vl-btn chip-on" data-bpreset="83" data-tip="杭州夏至（6 月）正午太阳高度约 83.4°，几乎在头顶直射。">夏至 ≈ 83°</button>
+        <button class="vl-btn" data-bpreset="60" data-tip="杭州春分和秋分（3 月、9 月）正午太阳高度约 60°。">春秋分 ≈ 60°</button>
+        <button class="vl-btn" data-bpreset="37" data-tip="杭州冬至（12 月）正午太阳高度约 36.6°，阳光很斜。">冬至 ≈ 37°</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-note">
+    <p style="margin:0"><b>简化说明：</b>为了看得清楚，地球与太阳的大小和距离没有按真实比例画；公转轨道的椭圆形偏心率在示意图中明显放大（真实地球轨道只是轻微有点扁）。杭州昼长按北纬 30° 简化天文公式估算，未计入大气折射和公转速度的微小变化。严格来说，地球相对遥远恒星自转一圈约 23.9 小时（恒星日），因为地球同时在绕太阳走，每天从正午到下一个正午是 24 小时。「忒伊亚撞歪地球」属于科学家目前的主流推测。</p>
+    <p style="margin:8px 0 0"><b>核实来源（NASA 官方科普与数据）：</b></p>
+    <ul>
+      <li><a href="https://spaceplace.nasa.gov/seasons/en/" target="_blank" rel="noopener">NASA Space Place: What Causes the Seasons?</a>（地轴倾斜导致四季、近日点在 1 月 9,140 万英里 / 远日点在 7 月 9,450 万英里、Theia 推测）</li>
+      <li><a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">NASA Science: Earth Facts</a>（自转周期 23.9 小时、公转周期 365.25 天、地轴倾角 23.4°）</li>
+      <li><a href="https://spaceplace.nasa.gov/all-about-earth/en/" target="_blank" rel="noopener">NASA Space Place: All About Earth</a>（一天约 24 小时、一年 365.25 天与闰年闰日）</li>
+    </ul>
+  </section>
+  <div id="vl-tip" role="tooltip"></div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const E = u => { u = clamp(u); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+  const seg = (u, a, b) => clamp((u - a) / (b - a));
+  const rad = d => d * Math.PI / 180;
+  const r1 = n => (Math.round(n * 10) / 10).toFixed(1);
+  const r0 = n => String(Math.round(n));
+
+  /* Deterministic starfield (no Math.random inside frames) */
+  function starMarkup(seed, w, h, count) {
+    let out = '', s = seed;
+    for (let i = 0; i < count; i++) {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      const x = (s % w);
+      s = (s * 1664525 + 1013904223) >>> 0;
+      const y = (s % h);
+      const r = (i % 7 === 0) ? 1.5 : 0.9;
+      const op = (0.18 + (i % 5) * 0.1).toFixed(2);
+      out += `<circle cx="${x}" cy="${y}" r="${r}" fill="#e2e8f0" opacity="${op}"/>`;
+    }
+    return out;
+  }
+  $('walk-stars').innerHTML = starMarkup(42, 680, 370, 52);
+  $('exp-stars-a').innerHTML = starMarkup(99, 680, 350, 48);
+
+  /* Shared astronomical model (Hangzhou ~ 30°N) */
+  const HZ_LAT = 30;
+  function earthMetrics(month, tiltDeg) {
+    const phi = ((month - 6) / 12) * 2 * Math.PI;
+    const decDeg = tiltDeg * Math.cos(phi);
+    const noonAlt = 90 - Math.abs(HZ_LAT - decDeg);
+    const cosH = clamp(-Math.tan(rad(HZ_LAT)) * Math.tan(rad(decDeg)), -1, 1);
+    const dayHours = (2 * Math.acos(cosH) * 180 / Math.PI) / 15;
+    let season;
+    if (tiltDeg < 1) {
+      season = '全年一样（无四季）';
+    } else if (month === 6 || month === 7 || month === 8) {
+      season = '夏天';
+    } else if (month === 12 || month === 1 || month === 2) {
+      season = '冬天';
+    } else if (month >= 3 && month <= 5) {
+      season = '春天';
+    } else {
+      season = '秋天';
+    }
+    return { decDeg, noonAlt, dayHours, season, sunNorth: decDeg > HZ_LAT };
+  }
+
+  /* ---------- TOOLTIP (hover + iPad tap) ---------- */
+  const appEl = $('vl-app');
+  const tipEl = $('vl-tip');
+  let tipPinned = false;
+  function showTip(el, clientX, clientY) {
+    const txt = el && el.dataset && el.dataset.tip;
+    if (!txt) { tipEl.style.display = 'none'; return; }
+    tipEl.textContent = txt;
+    tipEl.style.display = 'block';
+    const rect = appEl.getBoundingClientRect();
+    const tw = tipEl.offsetWidth || 220;
+    const th = tipEl.offsetHeight || 60;
+    let left = clientX - rect.left + 12;
+    let top = clientY - rect.top + 14;
+    if (left + tw > rect.width - 8) left = rect.width - tw - 8;
+    if (left < 8) left = 8;
+    if (top + th > rect.height - 8) top = clientY - rect.top - th - 12;
+    if (top < 8) top = 8;
+    tipEl.style.left = Math.round(left) + 'px';
+    tipEl.style.top = Math.round(top) + 'px';
+  }
+  appEl.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || wDrag) return;
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (!el) { if (!tipPinned) tipEl.style.display = 'none'; return; }
+    showTip(el, e.clientX, e.clientY);
+  });
+  appEl.addEventListener('pointerleave', () => { if (!tipPinned) tipEl.style.display = 'none'; });
+  appEl.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el && !el.closest('button, input, select, .vl-scrub')) {
+      tipPinned = true;
+      showTip(el, e.clientX, e.clientY);
+      return;
+    }
+    tipPinned = false;
+    tipEl.style.display = 'none';
+  });
+
+  /* ---------- MODE SWITCH ---------- */
+  let mode = 'walk';
+  function setMode(m) {
+    mode = m;
+    const isWalk = m === 'walk';
+    $('panel-walk').classList.toggle('vl-hidden', !isWalk);
+    $('panel-exp').classList.toggle('vl-hidden', isWalk);
+    $('tab-walk').classList.toggle('active', isWalk);
+    $('tab-exp').classList.toggle('active', !isWalk);
+    $('tab-walk').setAttribute('aria-selected', String(isWalk));
+    $('tab-exp').setAttribute('aria-selected', String(!isWalk));
+    tipEl.style.display = 'none';
+    tipPinned = false;
+    if (isWalk) {
+      orbitPlaying = false;
+      $('m-play').textContent = '▶ 自动公转';
+    } else {
+      setWPlaying(false);
+      renderOrbit();
+      renderBeam();
+    }
+  }
+  $('tab-walk').onclick = () => setMode('walk');
+  $('tab-exp').onclick = () => setMode('exp');
+  $('btn-to-exp').onclick = () => setMode('exp');
+  $('exp-back-walk').onclick = () => setMode('walk');
+
+  /* ---------- MODE 1: WALKTHROUGH ENGINE (pure replay) ---------- */
+  const CH = [], BEATS = [];
+  const chapter = name => CH.push({ name, beat: BEATS.length });
+  const step = (dur, cap, fn, pause = true) => BEATS.push({ dur, cap, fn, pause, ch: CH.length - 1 });
+
+  function addItem(S, u, id, item) {
+    if (u <= 0) return;
+    S[id] = Object.assign({}, item, { op: (item.op === undefined ? 1 : item.op) * E(u) });
+  }
+  function delItem(S, u, id) {
+    if (!S[id]) return;
+    if (u >= 1) delete S[id];
+    else S[id].op *= (1 - E(u));
+  }
+  function hl(S, u, ...ids) {
+    if (u > 0) ids.forEach(id => { if (S[id]) S[id].hl = true; });
+  }
+  function textEl(x, y, s, cls = 'vl-t-md', anchor = 'middle', tip = '') {
+    return { type: 'text', x, y, s, cls, anchor, tip };
+  }
+  function pillEl(x, y, w, h, s, fill = '#1e293b', stroke = '#475569', fg = '#f8fafc', tip = '') {
+    return { type: 'pill', x, y, w, h, s, fill, stroke, fg, tip };
+  }
+  function sunEl(cx, cy, r, tip) {
+    return { type: 'sun', cx, cy, r, tip };
+  }
+  function earthEl(cx, cy, r, opts) {
+    return Object.assign({ type: 'earth', cx, cy, r, tilt: 0, spin: 0, showHz: false, showAxis: false, tip: '' }, opts);
+  }
+  function rayEl(x1, y1, x2, y2, tip) {
+    return { type: 'ray', x1, y1, x2, y2, tip };
+  }
+  function cardEl(x, y, w, h, title, line1, line2, stroke, tip) {
+    return { type: 'card', x, y, w, h, title, line1, line2, stroke, tip };
+  }
+
+  /* Chapter 1: Day & Night */
+  chapter('1 · 白天和黑夜');
+  step(5.5, '太阳像一盏超级大灯，把地球面向它的一半照亮（白天），背向它的一半藏在影子里（黑夜）。地球每 23.9 小时自转一圈。', (S, u) => {
+    addItem(S, seg(u, 0, 0.3), 'day_sun', sunEl(115, 190, 56, '太阳：地球上的光和热都来自它。'));
+    addItem(S, seg(u, 0.1, 0.35), 'day_sun_lbl', textEl(115, 272, '太阳', 'vl-t-sun'));
+    for (let i = 0; i < 4; i++) {
+      addItem(S, seg(u, 0.25 + i * 0.08, 0.45 + i * 0.08), 'day_ray' + i, rayEl(185, 130 + i * 40, 345, 130 + i * 40, '太阳光线：从左边平行射向地球。'));
+    }
+    const spin = seg(u, 0.2, 1) * 2 * Math.PI;
+    addItem(S, seg(u, 0.15, 0.4), 'day_earth', earthEl(445, 190, 82, {
+      tilt: 0, spin, showAxis: false, showHz: false,
+      tip: '地球每 23.9 小时自转一圈。面向太阳是白天，背向太阳是黑夜。'
+    }));
+    addItem(S, seg(u, 0.45, 0.75), 'day_lbl_l', pillEl(365, 62, 66, 26, '白天', '#78350f', '#f59e0b', '#fef3c7', '朝向太阳的一半被照亮，就是白天。'));
+    addItem(S, seg(u, 0.55, 0.85), 'day_lbl_r', pillEl(462, 62, 66, 26, '黑夜', '#0f172a', '#64748b', '#cbd5e1', '背向太阳的一半照不到阳光，就是黑夜。'));
+    addItem(S, seg(u, 0.65, 0.9), 'day_note', textEl(445, 312, '自转一圈约 23.9 小时', 'vl-t-md'));
+    hl(S, seg(u, 0.35, 1), 'day_earth');
+  });
+
+  step(5.5, '把粉红色小点当作我们住的「杭州」。地球转呀转，杭州转到亮面就起床吃早饭，转到暗面就拉窗帘睡觉！', (S, u) => {
+    const spin = seg(u, 0.05, 0.95) * 0.75 * 2 * Math.PI;
+    S['day_earth'] = earthEl(445, 190, 82, {
+      tilt: 0, spin, showAxis: false, showHz: true,
+      tip: '粉红点代表杭州（北纬 30°）。它跟着地球一起转进白天和黑夜。'
+    });
+    const inDay = Math.sin(spin) < 0;
+    addItem(S, seg(u, 0.05, 0.25), 'day_hz_lbl', pillEl(370, 326, 150, 26, inDay ? '杭州现在：白天 ☀' : '杭州现在：黑夜 ☾', inDay ? '#881337' : '#1e293b', '#fb7185', '#ffe4e6', '跟着粉红点看杭州是在亮面还是暗面。'));
+    hl(S, seg(u, 0.1, 1), 'day_hz_lbl');
+  });
+
+  /* Chapter 2: Tilted & Orbiting */
+  chapter('2 · 歪着头绕太阳');
+  step(6, '但是地球并不是直直站着的！科学家推测，很久以前有颗叫「忒伊亚」的大天体撞了地球一下，把地轴撞歪了 23.4°（飞出去的碎块后来组成了月球）。', (S, u) => {
+    delItem(S, seg(u, 0, 0.25), 'day_hz_lbl');
+    delItem(S, seg(u, 0, 0.25), 'day_note');
+    delItem(S, seg(u, 0, 0.25), 'day_lbl_l');
+    delItem(S, seg(u, 0, 0.25), 'day_lbl_r');
+    const tilt = E(seg(u, 0.2, 0.75)) * 23.4;
+    S['day_earth'] = earthEl(445, 190, 82, {
+      tilt: -tilt, spin: 1.5 * Math.PI, showAxis: true, showHz: true,
+      tip: '地轴是一根假想穿过南北极的转轴。它倾斜了 23.4°，并不是垂直的。'
+    });
+    addItem(S, seg(u, 0.35, 0.7), 'axis_ref', { type: 'vline', x: 445, y1: 72, y2: 308, tip: '白色虚线代表“直直站着”的 0° 方向。' });
+    addItem(S, seg(u, 0.55, 0.85), 'axis_tag', pillEl(496, 58, 144, 28, '地轴歪了 23.4°', '#2e1065', '#a78bfa', '#ede9fe', 'NASA 资料显示地球自转轴倾角为 23.4°。'));
+    addItem(S, seg(u, 0.65, 0.95), 'axis_sub', textEl(445, 326, '科学家推测：撞击让地球歪了，也诞生了月球', 'vl-t-sm', 'middle', '这是 NASA Space Place 提到的主流假说（Theia 撞击）。'));
+    hl(S, seg(u, 0.45, 1), 'axis_tag');
+  });
+
+  step(6, '地球绕太阳转一圈叫「一年」，需要 365.25 天（所以每 4 年要多加 1 天，叫闰日）。绕太阳跑一整圈时，歪歪的地轴永远指向同一个方向！', (S, u) => {
+    Object.keys(S).forEach(k => delete S[k]);
+    addItem(S, seg(u, 0, 0.2), 'orb_ring', { type: 'orbit_demo', prog: seg(u, 0.15, 0.95), tip: '地球公转一圈要 365.25 天。注意 4 个位置上紫色地轴都平行指向同一个方向！' });
+    addItem(S, seg(u, 0.3, 0.6), 'orb_title', pillEl(196, 12, 288, 28, '一年 = 365.25 天（地轴方向不变）', '#1e293b', '#c4b5fd', '#ede9fe', '不管地球跑到哪里，地轴都保持同一倾斜方向。'));
+    addItem(S, seg(u, 0.6, 0.95), 'orb_leap', textEl(340, 346, '多出来的 0.25 天 × 4 年 = 1 个闰日（2 月 29 日）', 'vl-t-sm'));
+    hl(S, seg(u, 0.2, 1), 'orb_title');
+  });
+
+  /* Chapter 3: Bust the myth & real cause */
+  chapter('3 · 拆穿误区·为什么有四季');
+  step(6.5, '先拆穿一个大误区！很多人以为“夏天离太阳近，冬天离太阳远”。其实刚好反过来：地球 1 月离太阳最近，7 月离太阳最远！所以远近不是四季的原因。', (S, u) => {
+    Object.keys(S).forEach(k => delete S[k]);
+    addItem(S, seg(u, 0, 0.3), 'myth_bad', cardEl(30, 56, 290, 240, '✗ 常见误区', '以为夏天离太阳近', '冬天离太阳远', '#f43f5e', '很多人猜四季来自距离远近，但事实正好相反。'));
+    addItem(S, seg(u, 0.25, 0.6), 'myth_ok', cardEl(360, 56, 290, 240, '✓ NASA 实测数据', '1 月最近 · 北半球冬天', '7 月最远 · 北半球夏天', '#34d399', '1 月近日点约 9,140 万英里（≈1.47 亿公里）；7 月远日点约 9,450 万英里（≈1.52 亿公里）。'));
+    addItem(S, seg(u, 0.45, 0.75), 'myth_d1', textEl(505, 224, '1 月最近 ≈ 1.47 亿公里（9,140 万英里）', 'vl-t-sm', 'middle', '近日点在 1 月。'));
+    addItem(S, seg(u, 0.55, 0.85), 'myth_d2', textEl(505, 250, '7 月最远 ≈ 1.52 亿公里（9,450 万英里）', 'vl-t-sm', 'middle', '远日点在 7 月。'));
+    addItem(S, seg(u, 0.6, 0.95), 'myth_sum', pillEl(155, 316, 370, 28, '结论：离太阳远一点或近一点，差得不够让季节翻转', '#450a0a', '#fb7185', '#ffe4e6', '轨道只是稍微有点扁，距离变化相对总距离很小。'));
+    hl(S, seg(u, 0.35, 1), 'myth_ok');
+  });
+
+  step(7, '真正的原因是「歪着头」！小黄点是太阳直射点，粉红点是杭州。6 月北极倾向太阳，阳光更直射、白天更长 → 夏天；12 月北极背向太阳，阳光变斜、白天更短 → 冬天（南半球相反）。', (S, u) => {
+    Object.keys(S).forEach(k => delete S[k]);
+    addItem(S, seg(u, 0, 0.35), 'real_jun', { type: 'pair_card', x: 18, y: 24, w: 310, h: 288, title: '6 月 · 北极倾向太阳', tilt: -23.4, sub: '杭州阳光更直射 · 白天约 13.9 小时 → 夏天', badge: '北半球夏天 / 南半球冬天', color: '#f59e0b', tip: '北极面向太阳，北半球阳光照得更直、更久。' });
+    addItem(S, seg(u, 0.25, 0.65), 'real_dec', { type: 'pair_card', x: 352, y: 24, w: 310, h: 288, title: '12 月 · 北极背向太阳', tilt: 23.4, sub: '杭州阳光斜着照 · 白天约 10.1 小时 → 冬天', badge: '北半球冬天 / 南半球夏天', color: '#38bdf8', tip: '北极背向太阳，北半球阳光变斜、白天变短。' });
+    addItem(S, seg(u, 0.55, 0.9), 'real_foot', pillEl(152, 328, 376, 28, '一句话记住：四季靠的是「歪着头」，不是「走远近」', '#064e3b', '#34d399', '#d1fae5', '地轴倾角 23.4° 决定哪里直射、哪里斜射。'));
+    hl(S, seg(u, 0.4, 1), 'real_foot');
+  });
+
+  step(5, '小总结！① 自转 23.9 小时带来白天黑夜；② 公转 365.25 天 + 地轴歪 23.4° 带来四季；③ 1 月其实离太阳更近。现在点下面的按钮去实验室亲手调！', (S, u) => {
+    Object.keys(S).forEach(k => delete S[k]);
+    addItem(S, seg(u, 0, 0.3), 'sum_1', cardEl(28, 86, 194, 170, '① 白天和黑夜', '地球自转一圈', '约 23.9 小时', '#38bdf8', '面向太阳亮，背向太阳暗。'));
+    addItem(S, seg(u, 0.2, 0.5), 'sum_2', cardEl(243, 86, 194, 170, '② 为什么有四季', '地轴歪了 23.4°', '直射热 · 斜射冷', '#c4b5fd', '公转时地轴方向始终不变。'));
+    addItem(S, seg(u, 0.4, 0.7), 'sum_3', cardEl(458, 86, 194, 170, '③ 破除大误区', '1 月最近（冬天）', '7 月最远（夏天）', '#34d399', '距离远近不是四季原因。'));
+    addItem(S, seg(u, 0.65, 1), 'sum_cta', textEl(340, 294, '快点下方「去动手实验室亲自试试 →」把倾角改成 0° 看看！', 'vl-t-sun'));
+    hl(S, seg(u, 0.2, 1), 'sum_2');
+  });
+
+  function drawSun(cx, cy, r, tip) {
+    const tp = tip ? ` class="hit" data-tip="${esc(tip)}"` : '';
+    let rays = '';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      rays += `<line x1="${(cx + Math.cos(a) * (r + 5)).toFixed(1)}" y1="${(cy + Math.sin(a) * (r + 5)).toFixed(1)}" x2="${(cx + Math.cos(a) * (r + 14)).toFixed(1)}" y2="${(cy + Math.sin(a) * (r + 14)).toFixed(1)}" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>`;
+    }
+    return `<g${tp}><circle cx="${cx}" cy="${cy}" r="${r + 10}" fill="#f59e0b" opacity="0.16"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f59e0b" stroke="#fde68a" stroke-width="2"/>${rays}</g>`;
+  }
+
+  let earthUid = 0;
+  function drawEarthExact(cx, cy, r, opts) {
+    const cid = 'wclip_' + (++earthUid);
+    const tilt = opts.tilt || 0; // degrees clockwise; negative = top (N pole) tilts LEFT
+    const spin = opts.spin || 0;
+    const tRad = rad(tilt);
+    const tp = opts.tip ? ` class="hit" data-tip="${esc(opts.tip)}"` : '';
+    const nPoleX = cx + Math.sin(tRad) * (r + 22);
+    const nPoleY = cy - Math.cos(tRad) * (r + 22);
+    const sPoleX = cx - Math.sin(tRad) * (r + 22);
+    const sPoleY = cy + Math.cos(tRad) * (r + 22);
+    // Hangzhou dot on 30°N latitude ring
+    const hzLocalY = -Math.sin(rad(HZ_LAT)) * r;
+    const hzRingRx = Math.cos(rad(HZ_LAT)) * r;
+    const hzLocalX = opts.hzFixedLeft !== undefined ? opts.hzFixedLeft : Math.sin(spin) * hzRingRx;
+    const hzSX = cx + hzLocalX * Math.cos(tRad) - hzLocalY * Math.sin(tRad);
+    const hzSY = cy + hzLocalX * Math.sin(tRad) + hzLocalY * Math.cos(tRad);
+    const hzFront = opts.hzFixedLeft !== undefined ? true : Math.cos(spin) >= 0;
+
+    let s = `<g${tp}>`;
+    s += `<defs><clipPath id="${cid}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1d4ed8"/>`;
+    s += `<g clip-path="url(#${cid})">`;
+    s += `<g transform="translate(${cx},${cy}) rotate(${tilt.toFixed(2)})">`;
+    const shift = ((spin / (2 * Math.PI)) % 1 + 1) % 1;
+    for (let k = -1; k <= 1; k++) {
+      const gx = (shift + k) * r * 2.1 - r * 0.65;
+      s += `<ellipse cx="${gx.toFixed(1)}" cy="${(-r * 0.25).toFixed(1)}" rx="${(r * 0.34).toFixed(1)}" ry="${(r * 0.21).toFixed(1)}" fill="#34d399" opacity="0.68"/>`;
+      s += `<ellipse cx="${(gx + r * 0.55).toFixed(1)}" cy="${(r * 0.28).toFixed(1)}" rx="${(r * 0.22).toFixed(1)}" ry="${(r * 0.26).toFixed(1)}" fill="#10b981" opacity="0.58"/>`;
+    }
+    s += `<line x1="${-r}" y1="0" x2="${r}" y2="0" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.72"/>`;
+    if (opts.showHz) {
+      s += `<line x1="${-hzRingRx.toFixed(1)}" y1="${hzLocalY.toFixed(1)}" x2="${hzRingRx.toFixed(1)}" y2="${hzLocalY.toFixed(1)}" stroke="#fda4af" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>`;
+    }
+    s += `</g>`;
+    // Night half (right side dark, left side sunlit)
+    s += `<rect x="${cx}" y="${cy - r}" width="${r}" height="${r * 2}" fill="#050814" opacity="0.72"/>`;
+    s += `</g>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#60a5fa" stroke-width="1.6"/>`;
+    if (opts.showSubsolar) {
+      s += `<circle cx="${cx - r}" cy="${cy}" r="5.5" fill="#fde047" stroke="#78350f" stroke-width="1.5" class="hit" data-tip="小黄点：太阳直射点（阳光此刻正对着的纬度）。"/>`;
+    }
+    if (opts.showAxis) {
+      s += `<line x1="${sPoleX.toFixed(1)}" y1="${sPoleY.toFixed(1)}" x2="${nPoleX.toFixed(1)}" y2="${nPoleY.toFixed(1)}" stroke="#c4b5fd" stroke-width="2.4" stroke-linecap="round"/>`;
+      s += `<text class="vl-t-ax" x="${(nPoleX + Math.sin(tRad) * 14).toFixed(1)}" y="${(nPoleY - Math.cos(tRad) * 12).toFixed(1)}" text-anchor="middle" dominant-baseline="central">北极</text>`;
+      s += `<text class="vl-t-ax" x="${(sPoleX - Math.sin(tRad) * 14).toFixed(1)}" y="${(sPoleY + Math.cos(tRad) * 12).toFixed(1)}" text-anchor="middle" dominant-baseline="central">南极</text>`;
+    }
+    if (opts.showHz) {
+      s += `<circle cx="${hzSX.toFixed(1)}" cy="${hzSY.toFixed(1)}" r="${hzFront ? 6 : 4.5}" fill="#fb7185" stroke="#fff1f2" stroke-width="1.5" opacity="${hzFront ? 1 : 0.65}"/>`;
+    }
+    s += `</g>`;
+    return s;
+  }
+
+  function drawOrbitDemo(prog, tip) {
+    const cx = 340, cy = 188, rx = 210, ry = 88;
+    const tp = tip ? ` class="hit" data-tip="${esc(tip)}"` : '';
+    let s = `<g${tp}>`;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 5"/>`;
+    s += drawSun(cx - 24, cy, 32, '太阳在轨道中间偏左一点（1 月最近，7 月最远）。');
+    const spots = [
+      { m: '7 月', a: 0, dx: 0, dy: 38 },
+      { m: '10 月', a: Math.PI / 2, dx: 0, dy: -34 },
+      { m: '1 月', a: Math.PI, dx: 0, dy: 38 },
+      { m: '4 月', a: Math.PI * 1.5, dx: 0, dy: 38 },
+    ];
+    spots.forEach(pt => {
+      const ex = cx + rx * Math.cos(pt.a);
+      const ey = cy - ry * Math.sin(pt.a);
+      // Fixed axis ALWAYS tilted upper-left (parallel rods at all 4 positions)
+      s += `<line x1="${(ex + 9).toFixed(1)}" y1="${(ey + 22).toFixed(1)}" x2="${(ex - 9).toFixed(1)}" y2="${(ey - 22).toFixed(1)}" stroke="#c4b5fd" stroke-width="2.2" stroke-linecap="round"/>`;
+      s += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="14" fill="#2563eb" stroke="#93c5fd" stroke-width="1.4"/>`;
+      s += `<text class="vl-t-sm" x="${(ex + pt.dx).toFixed(1)}" y="${(ey + pt.dy).toFixed(1)}" text-anchor="middle">${pt.m}</text>`;
+    });
+    // Moving highlight ring: starts at 1 月 (π) and orbits CCW (1→4→7→10→1), matching Explorer View A
+    const ma = Math.PI + prog * Math.PI * 2;
+    const mx = cx + rx * Math.cos(ma);
+    const my = cy - ry * Math.sin(ma);
+    s += `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="19" fill="none" stroke="#fbbf24" stroke-width="2.2"/>`;
+    s += `</g>`;
+    return s;
+  }
+
+  function drawWalkItem(it, now) {
+    const op = clamp(it.op === undefined ? 1 : it.op);
+    if (op < 0.01) return '';
+    const o = ` opacity="${op.toFixed(3)}"`;
+    const tp = it.tip ? ` data-tip="${esc(it.tip)}"` : '';
+    let s = '';
+    if (it.type === 'sun') {
+      s = `<g${o}>${drawSun(it.cx, it.cy, it.r, it.tip)}</g>`;
+    } else if (it.type === 'earth') {
+      s = `<g${o}>${drawEarthExact(it.cx, it.cy, it.r, it)}</g>`;
+      if (it.hl) s += `<circle cx="${it.cx}" cy="${it.cy}" r="${it.r + 6}" fill="none" stroke="#fbbf24" stroke-width="2.2" opacity="${(op * (0.55 + 0.45 * Math.sin(now / 260))).toFixed(3)}"/>`;
+    } else if (it.type === 'ray') {
+      s = `<g${o}><line x1="${it.x1}" y1="${it.y1}" x2="${it.x2}" y2="${it.y2}" stroke="#fcd34d" stroke-width="2.4" marker-end="url(#vl-ah-sun)" class="hit"${tp}/></g>`;
+    } else if (it.type === 'vline') {
+      s = `<g${o}><line x1="${it.x}" y1="${it.y1}" x2="${it.x}" y2="${it.y2}" stroke="#e2e8f0" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.65"${tp}/></g>`;
+    } else if (it.type === 'text') {
+      s = `<g${o}${tp}><text class="${it.cls}" x="${it.x}" y="${it.y}" text-anchor="${it.anchor}" dominant-baseline="central">${esc(it.s)}</text></g>`;
+    } else if (it.type === 'pill') {
+      s = `<g${o} class="hit"${tp}><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="13" fill="${it.fill}" stroke="${it.stroke}" stroke-width="1.4"/><text x="${it.x + it.w / 2}" y="${it.y + it.h / 2}" font-size="12.5" font-weight="700" fill="${it.fg}" text-anchor="middle" dominant-baseline="central">${esc(it.s)}</text></g>`;
+      if (it.hl) s += `<rect x="${it.x - 3}" y="${it.y - 3}" width="${it.w + 6}" height="${it.h + 6}" rx="15" fill="none" stroke="#fbbf24" stroke-width="2" opacity="${(op * (0.5 + 0.45 * Math.sin(now / 260))).toFixed(3)}"/>`;
+    } else if (it.type === 'card') {
+      s = `<g${o} class="hit"${tp}><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="14" fill="#111827" stroke="${it.stroke}" stroke-width="2"/>`;
+      s += `<text x="${it.x + it.w / 2}" y="${it.y + 42}" font-size="17" font-weight="700" fill="${it.stroke}" text-anchor="middle">${esc(it.title)}</text>`;
+      s += `<text x="${it.x + it.w / 2}" y="${it.y + 92}" font-size="15" font-weight="600" fill="#f8fafc" text-anchor="middle">${esc(it.line1)}</text>`;
+      s += `<text x="${it.x + it.w / 2}" y="${it.y + 122}" font-size="14" fill="#cbd5e1" text-anchor="middle">${esc(it.line2)}</text></g>`;
+      if (it.hl) s += `<rect x="${it.x - 3}" y="${it.y - 3}" width="${it.w + 6}" height="${it.h + 6}" rx="16" fill="none" stroke="#fbbf24" stroke-width="2.2" opacity="${(op * (0.5 + 0.45 * Math.sin(now / 260))).toFixed(3)}"/>`;
+    } else if (it.type === 'orbit_demo') {
+      s = `<g${o}>${drawOrbitDemo(it.prog, it.tip)}</g>`;
+    } else if (it.type === 'pair_card') {
+      s = `<g${o} class="hit"${tp}><rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" rx="14" fill="#111827" stroke="${it.color}" stroke-width="1.8"/>`;
+      s += `<text x="${it.x + it.w / 2}" y="${it.y + 30}" font-size="15" font-weight="700" fill="${it.color}" text-anchor="middle">${esc(it.title)}</text>`;
+      // rays from left inside card
+      for (let i = 0; i < 3; i++) {
+        const ry = it.y + 92 + i * 28;
+        s += `<line x1="${it.x + 22}" y1="${ry}" x2="${it.x + 116}" y2="${ry}" stroke="#fcd34d" stroke-width="2" marker-end="url(#vl-ah-sun)"/>`;
+      }
+      s += drawEarthExact(it.x + 190, it.y + 120, 42, { tilt: it.tilt, spin: 0.1, showAxis: true, showHz: true, hzFixedLeft: -31, showSubsolar: true, tip: it.tip });
+      s += `<text x="${it.x + it.w / 2}" y="${it.y + 228}" font-size="12.5" font-weight="600" fill="#e2e8f0" text-anchor="middle">${esc(it.sub)}</text>`;
+      s += `<rect x="${it.x + 34}" y="${it.y + 246}" width="${it.w - 68}" height="24" rx="12" fill="#1e293b" stroke="${it.color}" stroke-width="1"/>`;
+      s += `<text x="${it.x + it.w / 2}" y="${it.y + 258}" font-size="12" font-weight="700" fill="#f8fafc" text-anchor="middle" dominant-baseline="central">${esc(it.badge)}</text></g>`;
+    }
+    return s;
+  }
+
+  /* Walkthrough timeline */
+  const SETTLE = 0.5, EPS = 0.001;
+  let acc = 0;
+  BEATS.forEach(b => { b.t0 = acc; b.t1 = acc + b.dur + SETTLE; acc = b.t1; });
+  const TOTAL = acc;
+  CH.forEach(c => c.t0 = BEATS[c.beat].t0);
+
+  function stateAt(t) {
+    earthUid = 0;
+    const S = {};
+    let i = 0;
+    for (; i < BEATS.length && t >= BEATS[i].t1; i++) BEATS[i].fn(S, 1);
+    Object.values(S).forEach(it => it.hl = false);
+    if (i >= BEATS.length) i = BEATS.length - 1;
+    else BEATS[i].fn(S, clamp((t - BEATS[i].t0) / BEATS[i].dur));
+    return { S, i };
+  }
+
+  let wt = 0, wPlaying = false, wSpeed = 1, wLast = null, skipPause = -1, capKey = '', wDrag = false;
+  const beatAt = tt => { let i = 0; while (i < BEATS.length - 1 && tt >= BEATS[i].t1) i++; return i; };
+  function setWPlaying(p) {
+    wPlaying = p;
+    if (p) {
+      if (wt >= TOTAL - 2 * EPS) wt = 0;
+      const i = beatAt(wt);
+      if (wt >= BEATS[i].t1 - 2 * EPS) skipPause = i;
+    }
+    $('w-play').textContent = p ? '❚❚ 暂停' : '▶ 播放';
+  }
+  function seekW(tt, play) {
+    wt = Math.max(0, Math.min(TOTAL - EPS, tt));
+    skipPause = -1;
+    setWPlaying(!!play);
+  }
+  function fmtTime(s) {
+    return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  }
+
+  $('walk-ticks').innerHTML = CH.map(c => `<div class="vl-scrub-tick" style="left:${(c.t0 / TOTAL * 100).toFixed(2)}%"></div>`).join('');
+  $('walk-chips').innerHTML = CH.map((c, k) => `<button class="vl-btn" data-ch="${k}">${esc(c.name)}</button>`).join('');
+  $('walk-chips').onclick = e => {
+    const b = e.target.closest('[data-ch]');
+    if (b) seekW(CH[+b.dataset.ch].t0, true);
+  };
+  $('w-play').onclick = () => setWPlaying(!wPlaying);
+  $('w-replay').onclick = () => seekW(BEATS[beatAt(wt)].t0, true);
+  $('w-next').onclick = () => {
+    const i = beatAt(wt);
+    if (i < BEATS.length - 1) seekW(BEATS[i + 1].t0, true);
+  };
+  $('w-speed').onchange = e => { wSpeed = +e.target.value; };
+  const scEl = $('walk-scrub');
+  const posToT = x => {
+    const r = scEl.getBoundingClientRect();
+    return clamp((x - r.left) / r.width) * TOTAL;
+  };
+  scEl.onpointerdown = e => { wDrag = true; scEl.setPointerCapture(e.pointerId); seekW(posToT(e.clientX), false); };
+  scEl.onpointermove = e => { if (wDrag) seekW(posToT(e.clientX), false); };
+  scEl.onpointerup = () => { wDrag = false; };
+  scEl.onpointercancel = () => { wDrag = false; };
+
+  document.addEventListener('keydown', e => {
+    if (mode !== 'walk') return;
+    if (e.target && e.target.closest('button, select, input')) return;
+    if (e.key === ' ') { e.preventDefault(); setWPlaying(!wPlaying); }
+    else if (e.key === 'ArrowRight') $('w-next').click();
+    else if (e.key === 'ArrowLeft') $('w-replay').click();
+  });
+
+  /* ---------- MODE 2A: ORBIT & TILT EXPLORER ---------- */
+  const EXP = { month: 6, tilt: 23.4, beamAngle: 83 };
+  let orbitPlaying = false, orbitAccum = 0;
+
+  function renderOrbitStatic() {
+    const cx = 188, cy = 175, rx = 148, ry = 104, sunX = 166, sunY = 175;
+    let s = '';
+    s += `<text class="vl-t-sm" x="188" y="24" text-anchor="middle">公转轨道（俯视示意 · 偏心率已放大）</text>`;
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="6 5"/>`;
+    s += drawSun(sunX, sunY, 26, '太阳：1 月地球在左边（近日点，约 1.47 亿公里）；7 月在右边（远日点，约 1.52 亿公里）。');
+    s += `<text class="vl-t-sun" x="${sunX}" y="${sunY + 42}" text-anchor="middle">太阳</text>`;
+    s += `<text class="vl-t-sm" x="${cx - rx + 12}" y="${cy + 36}" text-anchor="middle" fill="#7dd3fc">1月·最近</text>`;
+    s += `<text class="vl-t-sm" x="${cx + rx - 12}" y="${cy + 36}" text-anchor="middle" fill="#fde68a">7月·最远</text>`;
+    s += `<text class="vl-t-sm" x="${cx}" y="${cy - ry - 26}" text-anchor="middle">10月</text>`;
+    s += `<text class="vl-t-sm" x="${cx}" y="${cy + ry + 28}" text-anchor="middle">4月</text>`;
+    // Divider
+    s += `<line x1="368" y1="24" x2="368" y2="326" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>`;
+    // Right zoomed view title + parallel sunlight rays
+    s += `<text class="vl-t-sm" x="526" y="24" text-anchor="middle">放大侧视图 · 粉红点=杭州 · 小黄点=直射点</text>`;
+    for (let i = 0; i < 5; i++) {
+      const ry2 = 107 + i * 34;
+      s += `<line x1="386" y1="${ry2}" x2="444" y2="${ry2}" stroke="#fcd34d" stroke-width="2.2" marker-end="url(#vl-ah-gold)" class="hit" data-tip="来自太阳的平行光线。因为太阳离我们很远，照到地球上几乎是平行的。"/>`;
+    }
+    $('exp-orbit-static').innerHTML = s;
+  }
+  renderOrbitStatic();
+
+  function renderOrbit() {
+    const { month, tilt } = EXP;
+    const m = earthMetrics(month, tilt);
+    // Orbit dot position (Jan = left = closest, Jul = right = farthest)
+    const cx = 188, cy = 175, rx = 148, ry = 104;
+    const orbPhi = ((month - 7) / 12) * 2 * Math.PI;
+    const ex = cx + rx * Math.cos(orbPhi);
+    const ey = cy - ry * Math.sin(orbPhi);
+    // Side view tilt angle: -decDeg! (positive dec = June -> North Pole leans LEFT toward sun)
+    const sideTilt = -m.decDeg;
+
+    let d = '';
+    const lblDy = (month >= 8 && month <= 12) ? 26 : -22;
+    d += `<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="13" fill="#2563eb" stroke="#fbbf24" stroke-width="2.4" class="hit" data-tip="${month} 月地球在这里。注意 1 月离太阳比 7 月近。"/>`;
+    d += `<text class="vl-t-md" x="${ex.toFixed(1)}" y="${(ey + lblDy).toFixed(1)}" text-anchor="middle">${month} 月</text>`;
+    d += drawEarthExact(535, 175, 78, {
+      tilt: sideTilt,
+      spin: 0,
+      showAxis: true,
+      showHz: true,
+      hzFixedLeft: -52,
+      showSubsolar: true,
+      tip: `当前地轴倾角 ${r1(tilt)}°。${month} 月太阳直射纬度为 ${Math.abs(m.decDeg) < 0.05 ? '赤道 0.0°' : (m.decDeg > 0 ? '北纬 ' + r1(m.decDeg) + '°' : '南纬 ' + r1(-m.decDeg) + '°')}。`
+    });
+    d += `<text class="vl-t-sm" x="535" y="318" text-anchor="middle">${tilt < 1 ? '地轴竖直 0°：太阳永远直射赤道，昼夜永远一样长' : (m.decDeg > 1 ? '北极倾向太阳 → 阳光更直射北半球' : (m.decDeg < -1 ? '北极背向太阳 → 阳光斜射北半球' : '南北半球受光差不多 → 春分 / 秋分'))}</text>`;
+    $('exp-orbit-dyn').innerHTML = d;
+
+    // Update readouts
+    $('m-val').textContent = `${month} 月`;
+    $('m-slider').value = String(month);
+    $('ro-season').textContent = m.season;
+    const decStr = Math.abs(m.decDeg) < 0.05 ? '赤道 0.0°' : (m.decDeg > 0 ? `北纬 ${r1(m.decDeg)}°` : `南纬 ${r1(-m.decDeg)}°`);
+    $('ro-dec').textContent = decStr;
+    $('ro-alt').textContent = `${r1(m.noonAlt)}°${m.sunNorth ? '（偏北）' : ''}`;
+    $('ro-day').textContent = `${r1(m.dayHours)} 小时`;
+    document.querySelectorAll('[data-tilt]').forEach(btn => {
+      btn.classList.toggle('chip-on', Math.abs(parseFloat(btn.dataset.tilt) - tilt) < 0.1);
+    });
+  }
+
+  $('m-slider').oninput = e => {
+    EXP.month = +e.target.value;
+    orbitPlaying = false;
+    $('m-play').textContent = '▶ 自动公转';
+    renderOrbit();
+  };
+  $('m-play').onclick = () => {
+    orbitPlaying = !orbitPlaying;
+    $('m-play').textContent = orbitPlaying ? '❚❚ 暂停公转' : '▶ 自动公转';
+  };
+  $('m-step').onclick = () => {
+    EXP.month = (EXP.month % 12) + 1;
+    renderOrbit();
+  };
+  document.querySelectorAll('[data-tilt]').forEach(btn => {
+    btn.onclick = () => {
+      EXP.tilt = parseFloat(btn.dataset.tilt);
+      renderOrbit();
+    };
+  });
+
+  /* ---------- MODE 2B: FLASHLIGHT BEAM EXPLORER ---------- */
+  function renderBeam() {
+    const theta = EXP.beamAngle;
+    const th = rad(theta);
+    const sinT = Math.sin(th);
+    const cosT = Math.cos(th);
+    const W0 = 100; // beam perpendicular width (constant energy = 100%)
+    const groundY = 258;
+    const centerX = 340;
+    const footHalf = (W0 / 2) / sinT; // exact 1/sin(theta) spread!
+    const spreadRatio = 1 / sinT;
+    const relInt = sinT * 100;
+    const L = 175; // distance from flashlight lens to ground center along ray
+
+    // Direction vector pointing down-right along rays
+    const ux = cosT;
+    const uy = sinT;
+    // Perpendicular unit vector pointing up-right (constant cross-section)
+    const px = sinT;
+    const py = -cosT;
+
+    const pLeftG = [centerX - footHalf, groundY];
+    const pRightG = [centerX + footHalf, groundY];
+    const flX = centerX - ux * L;
+    const flY = groundY - uy * L;
+
+    // Beam top edge perpendicular to rays (exact width W0 at every angle)
+    const tLeftX = flX - (W0 / 2) * px;
+    const tLeftY = flY - (W0 / 2) * py;
+    const tRightX = flX + (W0 / 2) * px;
+    const tRightY = flY + (W0 / 2) * py;
+
+    // 5 evenly spaced parallel rays starting on the perpendicular lamp face
+    let rays = '';
+    for (let i = 0; i < 5; i++) {
+      const off = ((i / 4) - 0.5) * W0;
+      const sx = flX + off * px;
+      const sy = flY + off * py;
+      const tHit = (groundY - sy) / uy;
+      const gx = sx + tHit * ux;
+      rays += `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${gx.toFixed(1)}" y2="${groundY}" stroke="#fde047" stroke-width="2.2" opacity="0.9"/>`;
+      rays += `<circle cx="${gx.toFixed(1)}" cy="${groundY}" r="3.5" fill="#fbbf24"/>`;
+    }
+
+    // Interior angle arc at left edge of ground patch showing elevation angle θ
+    const arcR = 28;
+    const arcX1 = pLeftG[0] - arcR;
+    const arcY1 = groundY;
+    const arcX2 = pLeftG[0] - arcR * cosT;
+    const arcY2 = groundY - arcR * sinT;
+    const midA = th / 2;
+    const lblAX = pLeftG[0] - (arcR + 18) * Math.cos(midA);
+    const lblAY = groundY - (arcR + 14) * Math.sin(midA);
+
+    let s = '';
+    s += `<text class="vl-t-sm" x="340" y="24" text-anchor="middle">同样的 5 束阳光（总能量都是 100%）· 越斜光斑越宽，每小块地面越凉</text>`;
+    const coneOp = clamp(0.14 + sinT * 0.24, 0.14, 0.38);
+    s += `<polygon points="${tLeftX.toFixed(1)},${tLeftY.toFixed(1)} ${tRightX.toFixed(1)},${tRightY.toFixed(1)} ${pRightG[0].toFixed(1)},${groundY} ${pLeftG[0].toFixed(1)},${groundY}" fill="#fbbf24" opacity="${coneOp.toFixed(2)}" class="hit" data-tip="同样的 5 束光能量总量不变。角度越低，它们在地面摊得越开。"/>`;
+    s += rays;
+    // Ground line & lit patch
+    s += `<line x1="60" y1="${groundY}" x2="620" y2="${groundY}" stroke="#475569" stroke-width="3" stroke-linecap="round"/>`;
+    s += `<rect x="${pLeftG[0].toFixed(1)}" y="${groundY - 5}" width="${(footHalf * 2).toFixed(1)}" height="12" rx="6" fill="#f59e0b" opacity="${clamp(0.32 + sinT * 0.65, 0.32, 0.98).toFixed(2)}" class="hit" data-tip="光斑长度是垂直时的 ${r1(spreadRatio)} 倍，所以每小块地面只分到 ${r0(relInt)}% 的相对光照强度。"/>`;
+    // Angle arc indicator
+    s += `<path d="M ${arcX1.toFixed(1)} ${arcY1} A ${arcR} ${arcR} 0 0 1 ${arcX2.toFixed(1)} ${arcY2.toFixed(1)}" fill="none" stroke="#c4b5fd" stroke-width="2" class="hit" data-tip="光线和地面的夹角是 ${theta}°。"/>`;
+    s += `<text class="vl-t-ax" x="${lblAX.toFixed(1)}" y="${lblAY.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${theta}°</text>`;
+    // Wide flashlight lamp head matching W0 cross-section
+    const lensH = W0 + 12;
+    s += `<g transform="translate(${flX.toFixed(1)},${flY.toFixed(1)}) rotate(${theta.toFixed(1)})">`;
+    s += `<rect x="-32" y="-22" width="28" height="44" rx="8" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>`;
+    s += `<rect x="-6" y="${(-lensH / 2).toFixed(1)}" width="12" height="${lensH}" rx="4" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>`;
+    s += `</g>`;
+    s += `<text class="vl-t-sun" x="340" y="296" text-anchor="middle">光斑宽度 = ${r1(spreadRatio)} 倍 · 每小块强度 = ${r0(relInt)}%</text>`;
+    s += `<text class="vl-t-sm" x="340" y="320" text-anchor="middle">${theta >= 72 ? '阳光几乎直射 → 热量集中（像杭州夏天）' : (theta >= 48 ? '阳光中等斜射 → 不冷不热（像春分、秋分）' : '阳光很斜 → 热量被摊薄（像杭州冬天）')}</text>`;
+    $('exp-beam-dyn').innerHTML = s;
+
+    $('b-val').textContent = `${theta}°`;
+    $('b-slider').value = String(theta);
+    $('br-angle').textContent = `${theta}°`;
+    $('br-width').textContent = `${r1(spreadRatio)} 倍`;
+    $('br-int').textContent = `${r0(relInt)}%`;
+    document.querySelectorAll('[data-bpreset]').forEach(btn => {
+      btn.classList.toggle('chip-on', +btn.dataset.bpreset === theta);
+    });
+  }
+
+  $('b-slider').oninput = e => { EXP.beamAngle = +e.target.value; renderBeam(); };
+  document.querySelectorAll('[data-bpreset]').forEach(btn => {
+    btn.onclick = () => { EXP.beamAngle = +btn.dataset.bpreset; renderBeam(); };
+  });
+
+  /* Explorer sub-tabs */
+  function setExpView(v) {
+    const isOrb = v === 'orbit';
+    $('exp-orbit-pane').classList.toggle('vl-hidden', !isOrb);
+    $('exp-beam-pane').classList.toggle('vl-hidden', isOrb);
+    $('exp-tab-orbit').classList.toggle('chip-on', isOrb);
+    $('exp-tab-beam').classList.toggle('chip-on', !isOrb);
+    if (isOrb) renderOrbit(); else renderBeam();
+  }
+  $('exp-tab-orbit').onclick = () => setExpView('orbit');
+  $('exp-tab-beam').onclick = () => setExpView('beam');
+
+  /* ---------- MAIN ANIMATION LOOP ---------- */
+  function tick(now) {
+    const dt = wLast == null ? 0 : Math.min(0.1, (now - wLast) / 1000);
+    wLast = now;
+    if (mode === 'walk') {
+      if (wPlaying) {
+        const i = beatAt(wt), b = BEATS[i];
+        let nt = wt + dt * wSpeed;
+        if (i !== skipPause && b.pause && nt >= b.t1 - EPS) {
+          nt = b.t1 - EPS;
+          setWPlaying(false);
+        }
+        if (nt >= TOTAL - EPS) {
+          nt = TOTAL - EPS;
+          setWPlaying(false);
+        }
+        if (beatAt(nt) !== i) skipPause = -1;
+        wt = nt;
+      }
+      const { S, i } = stateAt(wt);
+      $('walk-dyn').innerHTML = Object.values(S).map(it => drawWalkItem(it, now)).join('');
+      const b = BEATS[i];
+      const atEnd = wt >= b.t1 - 0.03;
+      const isLast = i === BEATS.length - 1;
+      const key = `${i}|${wPlaying}|${atEnd}`;
+      if (key !== capKey) {
+        capKey = key;
+        $('walk-ch').textContent = `第 ${b.ch + 1} 章 · ${CH[b.ch].name.replace(/^\d+\s*·\s*/, '')} · 第 ${i + 1} / ${BEATS.length} 步`;
+        $('walk-text').textContent = b.cap;
+        $('walk-hint').textContent = wPlaying ? '' : (atEnd && isLast ? '全看完啦！快点下面按钮去实验室动手玩一玩。' : (atEnd ? '已暂停，点「播放」或按空格键继续看下一步。' : '已暂停。'));
+        $('walk-jump').classList.toggle('vl-hidden', !isLast);
+        [...$('walk-chips').children].forEach((c, k) => c.classList.toggle('chip-on', k === b.ch));
+      }
+      const pctNum = Math.round(wt / TOTAL * 100);
+      const pct = (wt / TOTAL * 100).toFixed(2) + '%';
+      $('walk-fill').style.width = pct;
+      $('walk-knob').style.left = pct;
+      scEl.setAttribute('aria-valuenow', String(pctNum));
+      $('w-time').textContent = `${fmtTime(wt)} / ${fmtTime(TOTAL)}`;
+    } else if (orbitPlaying && !$('exp-orbit-pane').classList.contains('vl-hidden')) {
+      orbitAccum += dt;
+      if (orbitAccum >= 0.85) {
+        orbitAccum = 0;
+        EXP.month = (EXP.month % 12) + 1;
+        renderOrbit();
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* Expose lightweight self-test hook on window for offline verification */
+  window.__VL_TEST__ = { stateAt, BEATS, TOTAL, earthMetrics };
+
+  seekW(0, false);
+  renderOrbit();
+  renderBeam();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
