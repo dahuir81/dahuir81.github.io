@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>第 20 题互动讲解：神箭图与魔法假设法</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--background, #0d111a);
+    color: var(--foreground, #eef2ff);
+    font: 400 15px/1.55 var(--font-sans, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    padding: 16px max(16px, env(safe-area-inset-right)) 28px max(16px, env(safe-area-inset-left));
+  }
+  #mw-app {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    --mw-panel: var(--card, #151b28);
+    --mw-panel-fg: var(--card-foreground, #eef2ff);
+    --mw-muted-bg: var(--secondary, #1d2536);
+    --mw-muted-fg: var(--muted-foreground, #9aa6c2);
+    --mw-line: var(--border, rgba(255, 255, 255, 0.12));
+    --mw-btn-bg: var(--accent, #26314a);
+    --mw-btn-fg: var(--accent-foreground, #eef2ff);
+    --mw-r: var(--radius, 12px);
+    --mw-board: #0b1120;
+    --mw-jun: #38bdf8;
+    --mw-hong: #fb7185;
+    --mw-dong: #f59e0b;
+    --mw-diff: #34d399;
+    --mw-hl: #fbbf24;
+  }
+  .mw-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .mw-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--foreground, #eef2ff);
+  }
+  .mw-qbox {
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--mw-muted-bg);
+    border: 1px solid var(--mw-line);
+    color: var(--mw-panel-fg);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .mw-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mw-tab {
+    appearance: none;
+    border: 1px solid var(--mw-line);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    background: var(--mw-muted-bg);
+    color: var(--mw-muted-fg);
+    cursor: pointer;
+    text-align: center;
+  }
+  .mw-tab:hover { background: var(--mw-btn-bg); color: var(--mw-btn-fg); }
+  .mw-tab.active {
+    background: #1e293b;
+    color: #fef3c7;
+    border-color: var(--mw-dong);
+  }
+  .mw-stage {
+    background: var(--mw-panel);
+    color: var(--mw-panel-fg);
+    border: 1px solid var(--mw-line);
+    border-radius: var(--mw-r);
+    overflow: hidden;
+  }
+  .mw-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--mw-board);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .mw-svg text { font-family: inherit; pointer-events: none; }
+  .mw-svg .hit { pointer-events: all; cursor: pointer; }
+  .mw-svg .hit text { pointer-events: all; }
+  @keyframes mw-pulse { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.48; } }
+  .mw-pulse { animation: mw-pulse 1.6s ease-in-out infinite; }
+  .mw-cap {
+    padding: 14px 16px;
+    border-top: 1px solid var(--mw-line);
+    background: var(--mw-panel);
+  }
+  .mw-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--mw-muted-bg);
+    color: var(--mw-muted-fg);
+    border: 1px solid var(--mw-line);
+  }
+  .mw-cap-text {
+    margin: 8px 0 4px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--mw-panel-fg);
+  }
+  .mw-cap-hint {
+    font-size: 13px;
+    color: var(--mw-hl);
+    min-height: 18px;
+  }
+  .mw-scrub {
+    position: relative;
+    height: 30px;
+    margin: 10px 16px 2px;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .mw-scrub-track, .mw-scrub-fill {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    height: 6px;
+    border-radius: 999px;
+  }
+  .mw-scrub-track { right: 0; background: rgba(148, 163, 184, 0.28); }
+  .mw-scrub-fill { background: var(--mw-dong); }
+  .mw-scrub-tick {
+    position: absolute;
+    top: 9px;
+    width: 2px;
+    height: 12px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 1px;
+  }
+  .mw-scrub-knob {
+    position: absolute;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    margin-left: -9px;
+    border-radius: 50%;
+    background: #fef3c7;
+    border: 2px solid var(--mw-dong);
+  }
+  .mw-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px 14px;
+  }
+  .mw-btn, .mw-select {
+    appearance: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--mw-line);
+    background: var(--mw-muted-bg);
+    color: var(--mw-panel-fg);
+    cursor: pointer;
+  }
+  .mw-btn:hover, .mw-select:hover {
+    background: var(--mw-btn-bg);
+    color: var(--mw-btn-fg);
+  }
+  .mw-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .mw-btn:disabled:hover {
+    background: var(--mw-muted-bg);
+    color: var(--mw-panel-fg);
+  }
+  .mw-btn.primary {
+    background: var(--mw-dong);
+    color: #111827;
+    border-color: transparent;
+  }
+  .mw-btn.primary:hover { background: #fcd34d; color: #111827; }
+  .mw-btn.chip-on {
+    background: #1e293b;
+    color: #fef3c7;
+    border-color: var(--mw-dong);
+  }
+  .mw-btn.ok {
+    background: #064e3b;
+    color: #d1fae5;
+    border-color: var(--mw-diff);
+  }
+  .mw-btn.bad {
+    background: #4c0519;
+    color: #ffe4e6;
+    border-color: var(--mw-hong);
+  }
+  .mw-time {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--mw-muted-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .mw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 16px 14px;
+  }
+  .mw-hidden { display: none !important; }
+  .mw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--mw-line);
+  }
+  .mw-stat {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--mw-muted-bg);
+    border: 1px solid var(--mw-line);
+  }
+  .mw-stat.hi {
+    border-color: var(--mw-diff);
+    background: #052e23;
+  }
+  .mw-stat-k { font-size: 12px; color: var(--mw-muted-fg); }
+  .mw-stat.hi .mw-stat-k { color: #a7f3d0; }
+  .mw-stat-v {
+    margin-top: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--mw-panel-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .mw-stat.hi .mw-stat-v { color: #6ee7b7; }
+  .mw-slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+    min-width: 210px;
+  }
+  .mw-slider-wrap label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--mw-muted-fg);
+    white-space: nowrap;
+  }
+  .mw-slider-wrap input[type="range"] {
+    flex: 1;
+    accent-color: var(--mw-jun);
+    height: 28px;
+    cursor: pointer;
+  }
+  .mw-rule {
+    margin: 0 16px 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--mw-muted-bg);
+    border: 1px solid var(--mw-line);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .mw-rule b { color: #fef3c7; }
+  .mw-quiz-body { padding: 14px 16px 16px; border-top: 1px solid var(--mw-line); }
+  .mw-quiz-q {
+    margin: 6px 0 10px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--mw-panel-fg);
+  }
+  .mw-quiz-step {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--mw-muted-bg);
+    border: 1px solid var(--mw-line);
+  }
+  .mw-quiz-prompt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--mw-panel-fg);
+    margin-bottom: 8px;
+  }
+  .mw-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mw-fb {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    min-height: 20px;
+  }
+  .mw-fb.ok { color: #6ee7b7; }
+  .mw-fb.bad { color: #fda4af; }
+  .mw-win {
+    padding: 16px;
+    border-radius: 12px;
+    background: #052e23;
+    border: 1px solid var(--mw-diff);
+    color: #d1fae5;
+    text-align: center;
+  }
+  .mw-note {
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: var(--mw-r);
+    background: var(--mw-panel);
+    border: 1px solid var(--mw-line);
+    color: var(--mw-muted-fg);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .mw-note b { color: var(--mw-panel-fg); }
+  #mw-tip {
+    position: absolute;
+    display: none;
+    z-index: 40;
+    max-width: 260px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    font-size: 13px;
+    line-height: 1.45;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="mw-app">
+  <div class="mw-head">
+    <div style="flex:1 1 100%">
+      <h1 class="mw-title">第 20 题互动讲解：神箭图与魔法假设法</h1>
+      <div class="mw-qbox">
+        <b>原题（第 20 题）：</b>小东比小军高 <b style="color:#f59e0b">25 厘米</b>，小红比小军高 <b style="color:#fb7185">12 厘米</b>，小东比小红高 <b style="color:#34d399">（ 13 ）</b> 厘米。
+      </div>
+    </div>
+  </div>
+
+  <div class="mw-tabs" role="tablist" aria-label="学习页签">
+    <button class="mw-tab active" id="tab-walk" role="tab" aria-selected="true">① 分步听懂（神箭图）</button>
+    <button class="mw-tab" id="tab-elev" role="tab" aria-selected="false">② 魔法假设法（电梯）</button>
+    <button class="mw-tab" id="tab-cmp" role="tab" aria-selected="false">③ 加法 vs 减法大比拼</button>
+    <button class="mw-tab" id="tab-quiz" role="tab" aria-selected="false">④ Noah 闯关（3 题）</button>
+  </div>
+
+  <!-- TAB 1: GUIDED WALKTHROUGH -->
+  <section class="mw-stage" id="pane-walk">
+    <svg class="mw-svg" id="walk-svg" viewBox="0 0 680 390" role="img" aria-label="神箭图分步动画讲解">
+      <defs>
+        <marker id="mw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </marker>
+        <marker id="mw-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <g id="walk-dyn"></g>
+    </svg>
+    <div class="mw-cap" aria-live="polite">
+      <span class="mw-badge" id="walk-badge"></span>
+      <p class="mw-cap-text" id="walk-text"></p>
+      <div class="mw-cap-hint" id="walk-hint"></div>
+      <div id="walk-jump" class="mw-hidden" style="margin-top:8px">
+        <button class="mw-btn primary" id="btn-to-elev">去玩魔法假设法 →</button>
+      </div>
+    </div>
+    <div class="mw-scrub" id="walk-scrub" role="slider" tabindex="0" aria-label="动画进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-tip="拖动进度条可前后回看，小白线标出每一步开头。">
+      <div class="mw-scrub-track"></div>
+      <div class="mw-scrub-fill" id="walk-fill"></div>
+      <div id="walk-ticks"></div>
+      <div class="mw-scrub-knob" id="walk-knob"></div>
+    </div>
+    <div class="mw-row">
+      <button class="mw-btn primary" id="w-play">▶ 播放</button>
+      <button class="mw-btn" id="w-replay">↺ 重播本步</button>
+      <button class="mw-btn" id="w-next">下一步 ▸</button>
+      <select class="mw-select" id="w-speed" aria-label="播放速度">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+      <span class="mw-time" id="w-time">0:00 / 0:00</span>
+    </div>
+    <div class="mw-chips" id="walk-chips"></div>
+  </section>
+
+  <!-- TAB 2: ASSUMPTION ELEVATOR -->
+  <section class="mw-stage mw-hidden" id="pane-elev">
+    <svg class="mw-svg" id="elev-svg" viewBox="0 0 680 340" role="img" aria-label="假设法身高电梯交互模拟">
+      <g id="elev-dyn"></g>
+    </svg>
+    <div class="mw-grid">
+      <div class="mw-stat" data-tip="这是你随便假设的小军身高，改多少都可以。">
+        <div class="mw-stat-k">假设小军身高</div>
+        <div class="mw-stat-v" id="el-jun">100 厘米</div>
+      </div>
+      <div class="mw-stat" data-tip="小红永远比小军高 12 厘米。">
+        <div class="mw-stat-k">小红 = 小军 + 12</div>
+        <div class="mw-stat-v" id="el-hong">112 厘米</div>
+      </div>
+      <div class="mw-stat" data-tip="小东永远比小军高 25 厘米。">
+        <div class="mw-stat-k">小东 = 小军 + 25</div>
+        <div class="mw-stat-v" id="el-dong">125 厘米</div>
+      </div>
+      <div class="mw-stat hi" data-tip="不管小军坐电梯升到多高，小东和小红的差永远是 13 厘米！">
+        <div class="mw-stat-k">小东 − 小红（永远不变）</div>
+        <div class="mw-stat-v" id="el-diff">13 厘米</div>
+      </div>
+    </div>
+    <div class="mw-row" style="border-top:1px solid var(--mw-line)">
+      <div class="mw-slider-wrap">
+        <label for="el-slider">小军身高：<span id="el-val">100 厘米</span></label>
+        <input type="range" id="el-slider" min="0" max="140" step="1" value="100" data-tip="拖动试试：三人一起坐电梯上下动，绿色差值 13 动不动？">
+      </div>
+      <button class="mw-btn" data-preset="0" data-tip="最偷懒！假设小军是 0 厘米，小红就是 12，小东就是 25。">0（最偷懒）</button>
+      <button class="mw-btn chip-on" data-preset="100" data-tip="整百最好算！125 − 112 = 13。">100（最好算）</button>
+      <button class="mw-btn" data-preset="110">110</button>
+      <button class="mw-btn" data-preset="123" data-tip="随便挑个怪数 123，减出来照样是 13！">123（怪数）</button>
+    </div>
+    <div class="mw-rule" id="el-formula"></div>
+  </section>
+
+  <!-- TAB 3: ADD vs SUBTRACT COMPARE -->
+  <section class="mw-stage mw-hidden" id="pane-cmp">
+    <div class="mw-row" style="border-bottom:1px solid var(--mw-line)">
+      <button class="mw-btn chip-on" id="cmp-relay" data-tip="学而思课堂上的篮球例题，一棒接一棒，用加法。">模式 A · 接力跑型（课堂例题 → +）</button>
+      <button class="mw-btn" id="cmp-same" data-tip="今天作业第 20 题，大家都跟小军比，同起点大段减小段。">模式 B · 同起点型（第 20 题 → −）</button>
+      <button class="mw-btn" id="cmp-arc" style="margin-left:auto" data-tip="画弧线看清每一句话到底在跟谁比。">显示“谁跟谁比”</button>
+    </div>
+    <svg class="mw-svg" id="cmp-svg" viewBox="0 0 680 342" role="img" aria-label="接力型与同起点型神箭图对比">
+      <defs>
+        <marker id="mw-c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </marker>
+        <marker id="mw-c-arc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <g id="cmp-dyn"></g>
+    </svg>
+    <div class="mw-rule" id="cmp-text" style="margin-top:12px"></div>
+    <div class="mw-rule">
+      <b>一秒判断口诀（两句话方向相同时适用）：</b><br>
+      · 两句话都是<b>“谁比同一个人”</b>或<b>“同一个人比别人”</b>（同一边重复）→ 大段包小段，<b>用减法（−）</b>；<br>
+      · 第 1 句里<b>高 / 多的那个人</b>，在第 2 句变成<b>被比的人</b>（一棒接一棒）→ 首尾接龙，<b>用加法（+）</b>。<br>
+      <span style="color:var(--mw-muted-fg);font-size:12.5px">小提醒：只有两句话方向一样（都说“多/高”，或都说“少/矮”）才可以直接套口诀；如果一句“多/高”、一句“少/矮”，先画神箭图站位最保险！</span>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUIZ (3 QUESTIONS) -->
+  <section class="mw-stage mw-hidden" id="pane-quiz">
+    <div class="mw-row" style="border-bottom:1px solid var(--mw-line);justify-content:space-between">
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="quiz-nav"></div>
+      <button class="mw-btn" id="quiz-reset">↺ 重新闯关</button>
+    </div>
+    <svg class="mw-svg" id="quiz-svg" viewBox="0 0 680 250" role="img" aria-label="闯关神箭图动态演示">
+      <defs>
+        <marker id="mw-q-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <g id="quiz-dyn"></g>
+    </svg>
+    <div class="mw-quiz-body" id="quiz-body"></div>
+  </section>
+
+  <section class="mw-note">
+    <b>课堂参考来源：</b>源自 Noah 练习册第 20 题、学而思一秋 13《比较型应用_S挑战 · 疯狂大脑 2》（篮球得分例题，原板书方法为“神箭图 / 数轴图”），以及徐娜老师的讲解要点（神箭图与假设法）。画面为暗色护眼设计，可离线在 iPad Safari 打开使用；所有线段比例已按真实数值对齐。
+  </section>
+  <div id="mw-tip" role="tooltip"></div>
+</div>
+
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
+  const E = u => { u = clamp(u); return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+  const seg = (u, a, b) => clamp((u - a) / (b - a));
+
+  /* ---------- SHARED SVG HELPERS ---------- */
+  function drawBrace(x1, x2, y, dir, label, color, tip) {
+    // dir = -1 (above line, arching up), +1 (below line, arching down)
+    const h = 11 * dir;
+    const mid = (x1 + x2) / 2;
+    const d = `M ${x1.toFixed(1)} ${y} C ${x1.toFixed(1)} ${(y + h).toFixed(1)}, ${mid.toFixed(1)} ${(y + h * 0.4).toFixed(1)}, ${mid.toFixed(1)} ${(y + h * 1.45).toFixed(1)} C ${mid.toFixed(1)} ${(y + h * 0.4).toFixed(1)}, ${x2.toFixed(1)} ${(y + h).toFixed(1)}, ${x2.toFixed(1)} ${y}`;
+    const ly = y + h * 1.45 + (dir < 0 ? -12 : 16);
+    const tp = tip ? ` class="hit" data-tip="${esc(tip)}"` : '';
+    const hitPath = tip ? `<path d="${d}" fill="none" stroke="transparent" stroke-width="18" stroke-linecap="round"/>` : '';
+    return `<g${tp}>${hitPath}<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/><text x="${mid.toFixed(1)}" y="${ly.toFixed(1)}" font-size="13.5" font-weight="700" fill="${color}" text-anchor="middle" dominant-baseline="central">${esc(label)}</text></g>`;
+  }
+
+  function drawPersonBar(x, floorY, baseH, extraH, w, color, name, valLabel, dimBase, tip) {
+    const totalH = baseH + extraH;
+    const topY = floorY - totalH;
+    const tp = tip ? ` class="hit" data-tip="${esc(tip)}"` : '';
+    let s = `<g${tp}>`;
+    // Base matching 小军 height
+    if (baseH > 0) {
+      s += `<rect x="${(x - w / 2).toFixed(1)}" y="${(floorY - baseH).toFixed(1)}" width="${w}" height="${baseH.toFixed(1)}" rx="6" fill="${dimBase ? '#1e293b' : color}" opacity="${dimBase ? 0.55 : 0.35}" stroke="${dimBase ? '#475569' : color}" stroke-width="1.5"/>`;
+    }
+    // Extra height above 小军
+    if (extraH > 0) {
+      s += `<rect x="${(x - w / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${w}" height="${extraH.toFixed(1)}" rx="6" fill="${color}" opacity="0.92" stroke="#f8fafc" stroke-width="1.2"/>`;
+    }
+    // Cute round head marker on top
+    s += `<circle cx="${x.toFixed(1)}" cy="${(topY - 10).toFixed(1)}" r="8" fill="${color}" stroke="#f8fafc" stroke-width="1.4"/>`;
+    // Value label above head
+    if (valLabel) {
+      s += `<text x="${x.toFixed(1)}" y="${(topY - 28).toFixed(1)}" font-size="13" font-weight="700" fill="${color}" text-anchor="middle">${esc(valLabel)}</text>`;
+    }
+    // Name under floor
+    s += `<text x="${x.toFixed(1)}" y="${(floorY + 22).toFixed(1)}" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">${esc(name)}</text>`;
+    s += `</g>`;
+    return s;
+  }
+
+  function drawArrowAxis(xL, xR, y, leftLbl, rightLbl, markerId) {
+    return `<line x1="${xL}" y1="${y}" x2="${xR}" y2="${y}" stroke="#fbbf24" stroke-width="2.6" marker-end="url(#${markerId})"/>` +
+           `<text x="${xL - 12}" y="${y}" font-size="14" font-weight="700" fill="#fde68a" text-anchor="end" dominant-baseline="central">${esc(leftLbl)}</text>` +
+           `<text x="${xR + 12}" y="${y}" font-size="14" font-weight="700" fill="#fde68a" text-anchor="start" dominant-baseline="central">${esc(rightLbl)}</text>`;
+  }
+
+  function drawTickPoint(x, y, name, color, tip) {
+    const tp = tip ? ` class="hit" data-tip="${esc(tip)}"` : '';
+    return `<g${tp}><line x1="${x.toFixed(1)}" y1="${y - 9}" x2="${x.toFixed(1)}" y2="${y + 9}" stroke="${color}" stroke-width="3" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${y}" r="5.5" fill="${color}" stroke="#0b1120" stroke-width="1.6"/><text x="${x.toFixed(1)}" y="${y + 24}" font-size="14" font-weight="700" fill="${color}" text-anchor="middle">${esc(name)}</text></g>`;
+  }
+
+  /* ---------- TOOLTIP (hover + iPad tap) ---------- */
+  const appEl = $('mw-app');
+  const tipEl = $('mw-tip');
+  let tipPinned = false;
+  function showTip(el, clientX, clientY) {
+    const txt = el && el.dataset && el.dataset.tip;
+    if (!txt) { tipEl.style.display = 'none'; return; }
+    tipEl.textContent = txt;
+    tipEl.style.display = 'block';
+    const rect = appEl.getBoundingClientRect();
+    const tw = tipEl.offsetWidth || 220;
+    const th = tipEl.offsetHeight || 56;
+    let left = clientX - rect.left + 12;
+    let top = clientY - rect.top + 14;
+    if (left + tw > rect.width - 8) left = rect.width - tw - 8;
+    if (left < 8) left = 8;
+    if (top + th > rect.height - 8) top = clientY - rect.top - th - 12;
+    if (top < 8) top = 8;
+    tipEl.style.left = Math.round(left) + 'px';
+    tipEl.style.top = Math.round(top) + 'px';
+  }
+  appEl.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || wDrag) return;
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (!el) { if (!tipPinned) tipEl.style.display = 'none'; return; }
+    showTip(el, e.clientX, e.clientY);
+  });
+  appEl.addEventListener('pointerleave', () => { if (!tipPinned) tipEl.style.display = 'none'; });
+  appEl.addEventListener('click', e => {
+    const el = e.target.closest && e.target.closest('[data-tip]');
+    if (el && !el.closest('button, input, select, .mw-scrub')) {
+      tipPinned = true;
+      showTip(el, e.clientX, e.clientY);
+      return;
+    }
+    tipPinned = false;
+    tipEl.style.display = 'none';
+  });
+
+  /* ---------- TOP TABS ---------- */
+  const TAB_IDS = ['walk', 'elev', 'cmp', 'quiz'];
+  let activeTab = 'walk';
+  function setTab(id) {
+    activeTab = id;
+    TAB_IDS.forEach(k => {
+      const on = k === id;
+      $('tab-' + k).classList.toggle('active', on);
+      $('tab-' + k).setAttribute('aria-selected', String(on));
+      $('pane-' + k).classList.toggle('mw-hidden', !on);
+    });
+    tipEl.style.display = 'none';
+    tipPinned = false;
+    if (id !== 'walk') setWPlaying(false);
+    if (id === 'elev') renderElev();
+    if (id === 'cmp') renderCmp();
+    if (id === 'quiz') renderQuiz();
+  }
+  TAB_IDS.forEach(k => { $('tab-' + k).onclick = () => setTab(k); });
+  $('btn-to-elev').onclick = () => setTab('elev');
+
+  /* ---------- TAB 1: WALKTHROUGH (4 pure steps) ---------- */
+  const BEATS = [
+    {
+      name: '站一排比身高',
+      dur: 6,
+      cap: '三人站在同一条地板线上，画蓝虚线当「小军身高线」。小红高出 12 厘米，小东高出 25 厘米。收起下面一样高的部分，就看见小东比小红多出的绿色那截！',
+      draw(u) {
+        const floorY = 278, baseH = 92, dim = u > 0.58;
+        const pJun = E(seg(u, 0, 0.25));
+        const pLine = E(seg(u, 0.2, 0.42));
+        const pHong = E(seg(u, 0.3, 0.55));
+        const pDong = E(seg(u, 0.45, 0.7));
+        const pDiff = E(seg(u, 0.68, 0.95));
+        let s = `<text x="340" y="26" font-size="13.5" fill="#9aa6c2" text-anchor="middle">先站着比：三个人都站在地板上，小军头顶是共同的起点</text>`;
+        s += `<line x1="70" y1="${floorY}" x2="610" y2="${floorY}" stroke="#475569" stroke-width="3" stroke-linecap="round"/>`;
+        s += `<g opacity="${pJun.toFixed(3)}">${drawPersonBar(160, floorY, baseH, 0, 62, '#38bdf8', '小军', '起点', dim, '小军：小红和小东都跟他比，他是共同标尺。')}</g>`;
+        if (pLine > 0.01) {
+          const lx2 = 120 + 440 * pLine;
+          s += `<line x1="120" y1="${floorY - baseH}" x2="${lx2.toFixed(1)}" y2="${floorY - baseH}" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.85"/>`;
+          s += `<text x="568" y="${floorY - baseH}" font-size="12" fill="#7dd3fc" dominant-baseline="central" opacity="${pLine.toFixed(3)}">小军身高线</text>`;
+        }
+        // Proportional extras: 12 cm -> 48 px, 25 cm -> 100 px (exact 4 px/cm)
+        s += `<g opacity="${pHong.toFixed(3)}">${drawPersonBar(305, floorY, baseH, 48 * pHong, 62, '#fb7185', '小红', pHong > 0.8 ? '高出 +12 厘米' : '', dim, '小红比小军身高线高出 12 厘米。')}</g>`;
+        s += `<g opacity="${pDong.toFixed(3)}">${drawPersonBar(450, floorY, baseH, 100 * pDong, 62, '#f59e0b', '小东', pDong > 0.8 ? '高出 +25 厘米' : '', dim, '小东比小军身高线高出 25 厘米。')}</g>`;
+        if (pDiff > 0.01) {
+          const hy = floorY - baseH - 48; // top of 红
+          const dy = floorY - baseH - 100; // top of 东
+          s += `<g opacity="${pDiff.toFixed(3)}" class="hit" data-tip="小红和小东一样高的那 12 厘米抵消了，绿色这截就是小东比小红多出的 13 厘米！">`;
+          s += `<line x1="336" y1="${hy}" x2="515" y2="${hy}" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+          s += `<line x1="481" y1="${dy}" x2="515" y2="${dy}" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+          s += `<line x1="506" y1="${dy + 2}" x2="506" y2="${hy - 2}" stroke="#34d399" stroke-width="3" marker-start="url(#mw-arr-g)" marker-end="url(#mw-arr-g)"/>`;
+          s += `<rect x="520" y="${((dy + hy) / 2 - 15).toFixed(1)}" width="110" height="30" rx="15" fill="#052e23" stroke="#34d399" stroke-width="1.8"/>`;
+          s += `<text x="575" y="${((dy + hy) / 2).toFixed(1)}" font-size="13.5" font-weight="700" fill="#6ee7b7" text-anchor="middle" dominant-baseline="central">多出 13 厘米</text>`;
+          s += `</g>`;
+        }
+        return s;
+      }
+    },
+    {
+      name: '变身神箭图',
+      dur: 6,
+      cap: '把刚才站着的图放平，就是徐老师课上教的「神箭图」！左边写“矮”、右边写“高”。小军被比了两次，先放左边；小红比小军高 12 放中间偏左；小东比小军高 25 放最右边（按真实比例 12 : 25）。',
+      draw(u) {
+        const axY = 198;
+        const xJun = 148, xHong = 340, xDong = 548; // 12*16 = 192, 25*16 = 400 (exact!)
+        const pAx = E(seg(u, 0, 0.2));
+        const pJ = E(seg(u, 0.15, 0.35));
+        const pH = E(seg(u, 0.35, 0.62));
+        const pD = E(seg(u, 0.58, 0.9));
+        let s = `<text x="340" y="28" font-size="13.5" fill="#9aa6c2" text-anchor="middle">课堂方法：借助「神箭图（数轴图）」把三个人排好队</text>`;
+        s += `<g opacity="${pAx.toFixed(3)}">${drawArrowAxis(74, 608, axY, '矮', '高', 'mw-arr')}</g>`;
+        s += `<g opacity="${pJ.toFixed(3)}">${drawTickPoint(xJun, axY, '军', '#38bdf8', '小军被比了两次，先放到最左边当起点。')}</g>`;
+        if (pH > 0.01) {
+          s += `<g opacity="${pH.toFixed(3)}">${drawTickPoint(xHong, axY, '红', '#fb7185', '小红比小军高 12 厘米。')}${drawBrace(xJun, xHong, axY - 12, -1, '12 厘米', '#fb7185', '小军到小红这一段是 12 厘米。')}</g>`;
+        }
+        if (pD > 0.01) {
+          s += `<g opacity="${pD.toFixed(3)}">${drawTickPoint(xDong, axY, '东', '#f59e0b', '小东比小军高 25 厘米，在最右边。')}${drawBrace(xJun, xDong, axY - 56, -1, '25 厘米', '#f59e0b', '小军到小东整整一大段是 25 厘米。')}</g>`;
+        }
+        s += `<text x="340" y="282" font-size="13" fill="#cbd5e1" text-anchor="middle" opacity="${pD.toFixed(3)}">关键一步：画大括号时，红 12 和东 25 的左端点都在「军」这里！</text>`;
+        return s;
+      }
+    },
+    {
+      name: '大段减小段',
+      dur: 6,
+      cap: '现在题目问：小东比小红高多少？也就是红和东之间这一截「?」。拿整条大段 25，减掉左边小段 12，剩下的绿色那截就是答案：25 − 12 = 13（厘米）！',
+      draw(u) {
+        const axY = 176;
+        const xJun = 148, xHong = 340, xDong = 548;
+        const pAsk = E(seg(u, 0, 0.35));
+        const pCut = E(seg(u, 0.3, 0.62));
+        const pAns = E(seg(u, 0.58, 0.92));
+        let s = `<text x="340" y="26" font-size="13.5" fill="#9aa6c2" text-anchor="middle">整段 25 减掉左半截 12，右边绿色那截就是答案</text>`;
+        s += drawArrowAxis(74, 608, axY, '矮', '高', 'mw-arr');
+        // Cut / dimmed left segment
+        if (pCut > 0.01) {
+          s += `<rect x="${xJun}" y="${axY - 8}" width="${(xHong - xJun)}" height="16" rx="4" fill="#fb7185" opacity="${(0.18 + 0.16 * pCut).toFixed(2)}"/>`;
+          s += `<text x="${(xJun + xHong) / 2}" y="${axY + 26}" font-size="12" fill="#fda4af" text-anchor="middle" opacity="${pCut.toFixed(3)}">✂ 减掉这一截</text>`;
+        }
+        // Highlighted green answer segment (CSS pulse avoids innerHTML thrashing)
+        if (pAns > 0.01) {
+          s += `<g opacity="${pAns.toFixed(3)}" class="hit" data-tip="剩下的这一截正好是小东比小红高的 13 厘米！"><rect x="${xHong}" y="${axY - 7}" width="${(xDong - xHong)}" height="14" rx="5" fill="#34d399" class="mw-pulse"/></g>`;
+        }
+        s += drawTickPoint(xJun, axY, '军', '#38bdf8');
+        s += drawTickPoint(xHong, axY, '红', '#fb7185');
+        s += drawTickPoint(xDong, axY, '东', '#f59e0b');
+        s += drawBrace(xJun, xHong, axY - 12, -1, '12', '#fb7185', '小段 12 厘米');
+        s += drawBrace(xJun, xDong, axY - 54, -1, '大段 25', '#f59e0b', '整条大段 25 厘米');
+        if (pAsk > 0.01) {
+          s += `<g opacity="${pAsk.toFixed(3)}">${drawBrace(xHong, xDong, axY + 34, 1, pAns > 0.65 ? '13 厘米 ✓' : '？', '#34d399', '要求的小东比小红高的那一段。')}</g>`;
+        }
+        if (pAns > 0.01) {
+          s += `<g opacity="${pAns.toFixed(3)}"><rect x="192" y="276" width="296" height="46" rx="14" fill="#052e23" stroke="#34d399" stroke-width="2"/><text x="340" y="299" font-size="20" font-weight="800" fill="#6ee7b7" text-anchor="middle" dominant-baseline="central">25 − 12 = 13（厘米）</text></g>`;
+        }
+        return s;
+      }
+    },
+    {
+      name: '加减避坑总结',
+      dur: 6,
+      cap: '为什么和课堂上的篮球例题不一样？你看上下两张图：上面例题是「接力跑」，两段接起来变长，用加法 17 + 8 = 25；今天第 20 题是「同一个起点」，大段包小段，用减法 25 − 12 = 13！',
+      draw(u) {
+        const pTop = E(seg(u, 0, 0.42));
+        const pBot = E(seg(u, 0.3, 0.72));
+        const pTip = E(seg(u, 0.68, 1));
+        let s = '';
+        // Top lane: teacher example (17 + 8 = 25), exact 17:8 scale across x=160..560
+        s += `<g opacity="${pTop.toFixed(3)}">`;
+        s += `<rect x="24" y="10" width="632" height="176" rx="12" fill="#111827" stroke="#f59e0b" stroke-width="1.4"/>`;
+        s += `<text x="44" y="34" font-size="13.5" font-weight="700" fill="#fde68a">课堂篮球例题 · 接力跑型（首尾相连 → 加法）</text>`;
+        s += `<text x="636" y="34" font-size="13.5" font-weight="800" fill="#fde68a" text-anchor="end">17 + 8 = 25（分）</text>`;
+        s += drawArrowAxis(116, 600, 102, '少', '多', 'mw-arr');
+        s += drawTickPoint(160, 102, '蛋', '#38bdf8');
+        s += drawTickPoint(432, 102, '大', '#fb7185');
+        s += drawTickPoint(560, 102, '皮', '#f59e0b');
+        s += drawBrace(160, 432, 90, -1, '17 分', '#38bdf8');
+        s += drawBrace(432, 560, 90, -1, '8 分', '#fb7185');
+        s += drawBrace(160, 560, 138, 1, '总长 25 分', '#fde68a');
+        s += `</g>`;
+        // Bottom lane: Q20 (25 - 12 = 13), exact 12:13 scale across x=160..560
+        s += `<g opacity="${pBot.toFixed(3)}">`;
+        s += `<rect x="24" y="196" width="632" height="168" rx="12" fill="#111827" stroke="#34d399" stroke-width="1.6"/>`;
+        s += `<text x="44" y="220" font-size="13.5" font-weight="700" fill="#6ee7b7">今天第 20 题 · 同起点型（大段包小段 → 减法）</text>`;
+        s += `<text x="636" y="220" font-size="13.5" font-weight="800" fill="#6ee7b7" text-anchor="end">25 − 12 = 13（厘米）</text>`;
+        s += drawArrowAxis(116, 600, 322, '矮', '高', 'mw-arr');
+        s += `<rect x="352" y="315" width="208" height="14" rx="4" fill="#34d399" opacity="0.55"/>`;
+        s += drawTickPoint(160, 322, '军', '#38bdf8');
+        s += drawTickPoint(352, 322, '红', '#fb7185');
+        s += drawTickPoint(560, 322, '东', '#f59e0b');
+        s += drawBrace(160, 352, 310, -1, '12 厘米', '#fb7185');
+        s += drawBrace(160, 560, 274, -1, '25 厘米', '#f59e0b');
+        s += `</g>`;
+        s += `<text x="340" y="379" font-size="13" font-weight="700" fill="#fde68a" text-anchor="middle" opacity="${pTip.toFixed(3)}">两道题总长都是 25，但接力相加、重叠相减！</text>`;
+        return s;
+      }
+    }
+  ];
+
+  const SETTLE = 0.5, EPS = 0.001;
+  let acc = 0;
+  BEATS.forEach(b => { b.t0 = acc; b.t1 = acc + b.dur + SETTLE; acc = b.t1; });
+  const TOTAL = acc;
+
+  function stateAt(t) {
+    let i = 0;
+    while (i < BEATS.length - 1 && t >= BEATS[i].t1) i++;
+    const b = BEATS[i];
+    const u = t >= b.t1 ? 1 : clamp((t - b.t0) / b.dur);
+    return { i, u, b };
+  }
+
+  let wt = 0, wPlaying = false, wSpeed = 1, wLast = null, skipPause = -1, capKey = '', wDrag = false;
+  const beatAt = tt => { let i = 0; while (i < BEATS.length - 1 && tt >= BEATS[i].t1) i++; return i; };
+  function setWPlaying(p) {
+    wPlaying = p;
+    if (p) {
+      if (wt >= TOTAL - 2 * EPS) wt = 0;
+      const i = beatAt(wt);
+      if (wt >= BEATS[i].t1 - 2 * EPS) skipPause = i;
+    }
+    $('w-play').textContent = p ? '❚❚ 暂停' : '▶ 播放';
+  }
+  function seekW(tt, play) {
+    wt = Math.max(0, Math.min(TOTAL - EPS, tt));
+    skipPause = -1;
+    setWPlaying(!!play);
+  }
+  function fmtTime(s) {
+    return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  }
+
+  $('walk-ticks').innerHTML = BEATS.map(b => `<div class="mw-scrub-tick" style="left:${(b.t0 / TOTAL * 100).toFixed(2)}%"></div>`).join('');
+  $('walk-chips').innerHTML = BEATS.map((b, k) => `<button class="mw-btn" data-beat="${k}">${k + 1}. ${esc(b.name)}</button>`).join('');
+  $('walk-chips').onclick = e => {
+    const btn = e.target.closest('[data-beat]');
+    if (btn) seekW(BEATS[+btn.dataset.beat].t0, true);
+  };
+  $('w-play').onclick = () => setWPlaying(!wPlaying);
+  $('w-replay').onclick = () => seekW(BEATS[beatAt(wt)].t0, true);
+  $('w-next').onclick = () => {
+    const i = beatAt(wt);
+    if (i < BEATS.length - 1) seekW(BEATS[i + 1].t0, true);
+  };
+  $('w-speed').onchange = e => { wSpeed = +e.target.value; };
+  const scEl = $('walk-scrub');
+  const posToT = x => {
+    const r = scEl.getBoundingClientRect();
+    return clamp((x - r.left) / r.width) * TOTAL;
+  };
+  scEl.onpointerdown = e => { wDrag = true; scEl.setPointerCapture(e.pointerId); seekW(posToT(e.clientX), false); };
+  scEl.onpointermove = e => { if (wDrag) seekW(posToT(e.clientX), false); };
+  scEl.onpointerup = () => { wDrag = false; };
+  scEl.onpointercancel = () => { wDrag = false; };
+  document.addEventListener('keydown', e => {
+    if (activeTab !== 'walk') return;
+    if (e.target && e.target.closest('button, select, input')) return;
+    if (e.key === ' ') { e.preventDefault(); setWPlaying(!wPlaying); }
+    else if (e.key === 'ArrowRight') $('w-next').click();
+    else if (e.key === 'ArrowLeft') $('w-replay').click();
+  });
+
+  /* ---------- TAB 2: ASSUMPTION ELEVATOR ---------- */
+  let junH = 100;
+  function calcHeights(h) {
+    return { jun: h, hong: h + 12, dong: h + 25, diff: (h + 25) - (h + 12) };
+  }
+  function renderElev() {
+    const v = calcHeights(junH);
+    const floorY = 296;
+    const scale = 1.4; // 0..170 cm -> y=296..58 (headroom = 58 px!)
+    const py = cm => floorY - cm * scale;
+
+    let s = '';
+    s += `<text x="340" y="22" font-size="13.5" fill="#9aa6c2" text-anchor="middle">拖动小军身高滑块：三个人像坐电梯一样上下动，绿色差值 13 纹丝不动！</text>`;
+    // Ruler ticks 0..160 step 20 + subtle 170 cap tick
+    s += `<line x1="74" y1="54" x2="74" y2="${floorY}" stroke="#475569" stroke-width="2"/>`;
+    for (let cm = 0; cm <= 160; cm += 20) {
+      const y = py(cm);
+      s += `<line x1="68" y1="${y.toFixed(1)}" x2="540" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>`;
+      s += `<text x="62" y="${y.toFixed(1)}" font-size="11.5" fill="#94a3b8" text-anchor="end" dominant-baseline="central">${cm}</text>`;
+    }
+    s += `<line x1="68" y1="${py(170).toFixed(1)}" x2="74" y2="${py(170).toFixed(1)}" stroke="#475569" stroke-width="1.5"/>`;
+    s += `<line x1="74" y1="${floorY}" x2="620" y2="${floorY}" stroke="#64748b" stroke-width="3"/>`;
+    s += `<text x="58" y="42" font-size="11" fill="#94a3b8" text-anchor="end">厘米</text>`;
+
+    // Three columns scaled to exact height cm
+    const drawElevCol = (x, cm, color, name) => {
+      const top = py(cm);
+      const barH = Math.max(0, floorY - top);
+      return `<g class="hit" data-tip="${name}现在是 ${cm} 厘米。">` +
+             (barH > 0 ? `<rect x="${x - 32}" y="${top.toFixed(1)}" width="64" height="${barH.toFixed(1)}" rx="6" fill="${color}" opacity="0.82"/>` : `<rect x="${x - 32}" y="${floorY - 4}" width="64" height="4" rx="2" fill="${color}"/>`) +
+             `<line x1="${x - 36}" y1="${top.toFixed(1)}" x2="${x + 36}" y2="${top.toFixed(1)}" stroke="#f8fafc" stroke-width="2"/>` +
+             `<text x="${x}" y="${(top - 10).toFixed(1)}" font-size="13" font-weight="800" fill="${color}" text-anchor="middle">${cm} 厘米</text>` +
+             `<text x="${x}" y="${floorY + 22}" font-size="14" font-weight="700" fill="#f8fafc" text-anchor="middle">${name}</text></g>`;
+    };
+    s += drawElevCol(168, v.jun, '#38bdf8', '小军');
+    s += drawElevCol(302, v.hong, '#fb7185', '小红');
+    s += drawElevCol(436, v.dong, '#f59e0b', '小东');
+
+    // Locked green difference bracket on the right with horizontal leaders
+    const yH = py(v.hong);
+    const yD = py(v.dong);
+    const yMid = (yH + yD) / 2;
+    s += `<g class="hit" data-tip="小东 ${v.dong} − 小红 ${v.hong} = 13 厘米！不管小军多高，这里永远是 13。">`;
+    s += `<line x1="338" y1="${yH.toFixed(1)}" x2="520" y2="${yH.toFixed(1)}" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    s += `<line x1="472" y1="${yD.toFixed(1)}" x2="520" y2="${yD.toFixed(1)}" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    s += `<line x1="510" y1="${yD.toFixed(1)}" x2="510" y2="${yH.toFixed(1)}" stroke="#34d399" stroke-width="3.2"/>`;
+    s += `<rect x="524" y="${(yMid - 20).toFixed(1)}" width="136" height="40" rx="12" fill="#052e23" stroke="#34d399" stroke-width="2"/>`;
+    s += `<text x="592" y="${(yMid - 6).toFixed(1)}" font-size="13.5" font-weight="800" fill="#6ee7b7" text-anchor="middle" dominant-baseline="central">相差 13 厘米</text>`;
+    s += `<text x="592" y="${(yMid + 10).toFixed(1)}" font-size="11.5" fill="#a7f3d0" text-anchor="middle" dominant-baseline="central">锁死不变！</text>`;
+    s += `</g>`;
+    $('elev-dyn').innerHTML = s;
+
+    $('el-slider').value = String(junH);
+    $('el-val').textContent = `${junH} 厘米`;
+    $('el-jun').textContent = `${v.jun} 厘米`;
+    $('el-hong').textContent = `${v.hong} 厘米`;
+    $('el-dong').textContent = `${v.dong} 厘米`;
+    $('el-diff').textContent = `${v.diff} 厘米`;
+    $('el-formula').innerHTML = `<b>徐老师魔法假设法：</b>假设小军 = <b>${v.jun}</b> 厘米 → 小红 = ${v.jun} + 12 = <b>${v.hong}</b> 厘米 → 小东 = ${v.jun} + 25 = <b>${v.dong}</b> 厘米 → 小东 − 小红 = ${v.dong} − ${v.hong} = <b style="color:#6ee7b7">13 厘米</b>！`;
+    document.querySelectorAll('[data-preset]').forEach(b => {
+      b.classList.toggle('chip-on', +b.dataset.preset === junH);
+    });
+  }
+  $('el-slider').oninput = e => { junH = +e.target.value; renderElev(); };
+  document.querySelectorAll('[data-preset]').forEach(b => {
+    b.onclick = () => { junH = +b.dataset.preset; renderElev(); };
+  });
+
+  /* ---------- TAB 3: COMPARE RELAY vs SAME-ORIGIN ---------- */
+  let cmpMode = 'relay', cmpShowArc = true;
+  function renderCmp() {
+    $('cmp-relay').classList.toggle('chip-on', cmpMode === 'relay');
+    $('cmp-same').classList.toggle('chip-on', cmpMode === 'same');
+    $('cmp-arc').textContent = cmpShowArc ? '隐藏“谁跟谁比”' : '显示“谁跟谁比”';
+    $('cmp-arc').classList.toggle('chip-on', cmpShowArc);
+
+    const axY = 226;
+    let s = '';
+    if (cmpMode === 'relay') {
+      // 蛋(140) --17--> 大(412) --8--> 皮(540) (16 px/分)
+      s += `<text x="340" y="28" font-size="14" font-weight="700" fill="#fde68a" text-anchor="middle">课堂篮球例题：大强比蛋君多 17 分，皮皮比大强多 8 分，问蛋君比皮皮少多少分？</text>`;
+      s += drawArrowAxis(74, 608, axY, '少', '多', 'mw-c-arr');
+      s += drawTickPoint(140, axY, '蛋君', '#38bdf8');
+      s += drawTickPoint(412, axY, '大强', '#fb7185');
+      s += drawTickPoint(540, axY, '皮皮', '#f59e0b');
+      s += drawBrace(140, 412, axY - 12, -1, '+17 分', '#38bdf8');
+      s += drawBrace(412, 540, axY - 12, -1, '+8 分', '#fb7185');
+      s += drawBrace(140, 540, axY + 34, 1, '17 + 8 = 25（分）', '#fde68a');
+      if (cmpShowArc) {
+        s += `<path d="M 144 168 Q 276 88 406 168" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#mw-c-arc)"/>`;
+        s += `<text x="276" y="116" font-size="12" font-weight="700" fill="#ddd6fe" text-anchor="middle">第 1 句：从蛋君→大强</text>`;
+        s += `<path d="M 418 168 Q 478 106 534 168" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#mw-c-arc)"/>`;
+        s += `<text x="480" y="128" font-size="12" font-weight="700" fill="#ddd6fe" text-anchor="middle">第 2 句：接大强→皮皮</text>`;
+      }
+      $('cmp-text').innerHTML = `<b>为什么用加法？</b>第一句说完停在「大强」，第二句又<b>接着「大强」往下比</b>到「皮皮」，就像接力棒一棒传一棒，两段拼起来变总长：<b>17 + 8 = 25（分）</b>。`;
+    } else {
+      // 军(140) --12--> 红(332) --13--> 东(540) (16 px/cm)
+      s += `<text x="340" y="28" font-size="14" font-weight="700" fill="#6ee7b7" text-anchor="middle">今天第 20 题：小东比小军高 25 厘米，小红比小军高 12 厘米，问小东比小红高多少？</text>`;
+      s += drawArrowAxis(74, 608, axY, '矮', '高', 'mw-c-arr');
+      s += `<rect x="332" y="${axY - 7}" width="208" height="14" rx="4" fill="#34d399" opacity="0.55"/>`;
+      s += drawTickPoint(140, axY, '小军', '#38bdf8');
+      s += drawTickPoint(332, axY, '小红', '#fb7185');
+      s += drawTickPoint(540, axY, '小东', '#f59e0b');
+      s += drawBrace(140, 332, axY - 12, -1, '12 厘米', '#fb7185');
+      s += drawBrace(140, 540, axY - 56, -1, '25 厘米', '#f59e0b');
+      s += drawBrace(332, 540, axY + 34, 1, '25 − 12 = 13（厘米）', '#6ee7b7');
+      if (cmpShowArc) {
+        s += `<path d="M 140 128 Q 236 82 328 128" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#mw-c-arc)"/>`;
+        s += `<text x="236" y="96" font-size="12" font-weight="700" fill="#ddd6fe" text-anchor="middle">第 2 句：小军→小红</text>`;
+        s += `<path d="M 140 122 Q 340 30 536 122" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#mw-c-arc)"/>`;
+        s += `<text x="340" y="62" font-size="12" font-weight="700" fill="#ddd6fe" text-anchor="middle">第 1 句：小军→小东（同起点！）</text>`;
+      }
+      $('cmp-text').innerHTML = `<b>为什么用减法？</b>两句话都<b>从「小军」出发</b>，小红的 12 厘米包在小东的 25 厘米里面，所以大段剪掉小段：<b>25 − 12 = 13（厘米）</b>。`;
+    }
+    $('cmp-dyn').innerHTML = s;
+  }
+  $('cmp-relay').onclick = () => { cmpMode = 'relay'; renderCmp(); };
+  $('cmp-same').onclick = () => { cmpMode = 'same'; renderCmp(); };
+  $('cmp-arc').onclick = () => { cmpShowArc = !cmpShowArc; renderCmp(); };
+
+  /* ---------- TAB 4: QUIZ (3 QUESTIONS) ---------- */
+  const QUIZ = [
+    {
+      badge: '第 1 关 · 篮球同起点',
+      q: 'Noah 比小乐多投进 18 个球，小飞比小乐多投进 7 个球。Noah 比小飞多投进几个球？',
+      step1Prompt: '先找标尺人物：谁被比了两次，应该先放在神箭图最左边？',
+      step1Opts: [
+        { label: '小乐', ok: true, msg: '找准啦！Noah 和小飞都跟小乐比，小乐放最左边！' },
+        { label: '小飞', ok: false, msg: '再读一遍题目，两句话后面都是“比小__多”呀？' },
+        { label: 'Noah', ok: false, msg: 'Noah 是投得最多的那个，应该在最右边哦，再试一次！' }
+      ],
+      step2Prompt: '看神箭图，应该怎么算？',
+      step2Opts: [
+        { label: '18 + 7 = 25', ok: false, msg: '两段起点都在小乐这里，大段包小段，不能相加哦！' },
+        { label: '18 − 7 = 11', ok: true, msg: '答对啦！大段 18 减掉小段 7，就是 11 个球！' }
+      ],
+      draw(stage) {
+        const axY = 148;
+        let s = drawArrowAxis(74, 608, axY, '少', '多', 'mw-q-arr');
+        if (stage === 0) {
+          s += `<text x="340" y="72" font-size="15" fill="#9aa6c2" text-anchor="middle">先帮三个人找到谁是共同起点，神箭图马上画出来！</text>`;
+        } else {
+          // 乐(140) --7--> 飞(295.6) --11--> Noah(540), 400/18 px per ball
+          const xL = 140, xF = 140 + (7 / 18) * 400, xN = 540;
+          if (stage >= 2) s += `<rect x="${xF.toFixed(1)}" y="${axY - 7}" width="${(xN - xF).toFixed(1)}" height="14" rx="4" fill="#34d399" opacity="0.6"/>`;
+          s += drawTickPoint(xL, axY, '小乐', '#38bdf8');
+          s += drawTickPoint(xF, axY, '小飞', '#fb7185');
+          s += drawTickPoint(xN, axY, 'Noah', '#f59e0b');
+          s += drawBrace(xL, xF, axY - 12, -1, '7', '#fb7185');
+          s += drawBrace(xL, xN, axY - 56, -1, '18', '#f59e0b');
+          s += drawBrace(xF, xN, axY + 34, 1, stage >= 2 ? '11 个 ✓' : '？', '#34d399');
+        }
+        return s;
+      }
+    },
+    {
+      badge: '第 2 关 · 篮球接力（防背套路！）',
+      q: 'Noah 比小乐多投进 10 个球，小宇又比 Noah 多投进 6 个球。小宇比小乐多投进几个球？',
+      step1Prompt: '注意看！这题是“接力跑型”还是“同起点型”？',
+      step1Opts: [
+        { label: '接力型（首尾相连）', ok: true, msg: '眼睛真尖！第 2 句接着 Noah 往下比，是一棒接一棒！' },
+        { label: '同起点型（大段包小段）', ok: false, msg: '再读第 2 句：小宇是跟“Noah”比，不是跟“小乐”比哦！' }
+      ],
+      step2Prompt: '看神箭图，小宇比小乐多投进几个球？',
+      step2Opts: [
+        { label: '10 + 6 = 16', ok: true, msg: '太棒了！没掉进套路陷阱，两段接起来就是 16 个球！' },
+        { label: '10 − 6 = 4', ok: false, msg: '看图！10 和 6 是首尾连着的，不是重叠的，要用加法哦！' }
+      ],
+      draw(stage) {
+        const axY = 148;
+        let s = drawArrowAxis(74, 608, axY, '少', '多', 'mw-q-arr');
+        if (stage === 0) {
+          s += `<text x="340" y="72" font-size="15" fill="#9aa6c2" text-anchor="middle">小心陷阱！先判断这两句话有没有接龙！</text>`;
+        } else {
+          // 乐(140) --10--> Noah(390) --6--> 小宇(540), 25 px/ball
+          const xL = 140, xN = 390, xD = 540;
+          if (stage >= 2) s += `<rect x="${xL}" y="${axY - 7}" width="${xD - xL}" height="14" rx="4" fill="#34d399" opacity="0.45"/>`;
+          s += drawTickPoint(xL, axY, '小乐', '#38bdf8');
+          s += drawTickPoint(xN, axY, 'Noah', '#fb7185');
+          s += drawTickPoint(xD, axY, '小宇', '#f59e0b');
+          s += drawBrace(xL, xN, axY - 12, -1, '+10 个', '#38bdf8');
+          s += drawBrace(xN, xD, axY - 12, -1, '+6 个', '#fb7185');
+          s += drawBrace(xL, xD, axY + 34, 1, stage >= 2 ? '16 个 ✓' : '？', '#34d399');
+        }
+        return s;
+      }
+    },
+    {
+      badge: '第 3 关 · “矮”字反向进阶',
+      q: '小东比小军矮 20 厘米，小红比小军矮 8 厘米。小红比小东高多少厘米？',
+      step1Prompt: '大家都比小军“矮”，那最高的小军应该放神箭图哪一边？',
+      step1Opts: [
+        { label: '最左边（矮）', ok: false, msg: '小东和小红都比小军矮，所以小军反而是最高的哦，再试试！' },
+        { label: '最右边（高）', ok: true, msg: '聪明！左边是矮、右边是高，小军最高，站最右边！' }
+      ],
+      step2Prompt: '看神箭图，小红比小东高多少厘米？',
+      step2Opts: [
+        { label: '20 − 8 = 12', ok: true, msg: '满分通关！20 减 8 等于 12 厘米，换个方向也难不倒你！' },
+        { label: '20 + 8 = 28', ok: false, msg: '看图！东和红都在军左边，8 包在 20 里面，要相减哦！' }
+      ],
+      draw(stage) {
+        const axY = 148;
+        let s = drawArrowAxis(74, 608, axY, '矮', '高', 'mw-q-arr');
+        if (stage === 0) {
+          s += `<text x="340" y="72" font-size="15" fill="#9aa6c2" text-anchor="middle">换个“矮”字来考考你：三个人里谁最高？</text>`;
+        } else {
+          // 东(140) --12--> 红(380) --8--> 军(540), 20 px/cm
+          const xD = 140, xH = 380, xJ = 540;
+          if (stage >= 2) s += `<rect x="${xD}" y="${axY - 7}" width="${xH - xD}" height="14" rx="4" fill="#34d399" opacity="0.6"/>`;
+          s += drawTickPoint(xD, axY, '小东', '#f59e0b');
+          s += drawTickPoint(xH, axY, '小红', '#fb7185');
+          s += drawTickPoint(xJ, axY, '小军', '#38bdf8');
+          s += drawBrace(xH, xJ, axY - 12, -1, '比军矮 8', '#fb7185');
+          s += drawBrace(xD, xJ, axY - 56, -1, '比军矮 20', '#f59e0b');
+          s += drawBrace(xD, xH, axY + 34, 1, stage >= 2 ? '高 12 厘米 ✓' : '？', '#34d399');
+        }
+        return s;
+      }
+    }
+  ];
+
+  let qIdx = 0;
+  let qState = QUIZ.map(() => ({ stage: 0, fb1: '', ok1: false, fb2: '', ok2: false }));
+
+  function renderQuiz() {
+    $('quiz-nav').innerHTML = QUIZ.map((q, k) => {
+      const done = qState[k].stage >= 2;
+      return `<button class="mw-btn ${k === qIdx ? 'chip-on' : (done ? 'ok' : '')}" data-q="${k}">第 ${k + 1} 关${done ? ' ✓' : ''}</button>`;
+    }).join('');
+    $('quiz-nav').querySelectorAll('[data-q]').forEach(b => {
+      b.onclick = () => { qIdx = +b.dataset.q; renderQuiz(); };
+    });
+
+    const q = QUIZ[qIdx];
+    const st = qState[qIdx];
+    $('quiz-dyn').innerHTML = q.draw(st.stage);
+
+    const allDone = qState.every(x => x.stage >= 2);
+    let body = `<span class="mw-badge">${esc(q.badge)}</span><div class="mw-quiz-q">${esc(q.q)}</div>`;
+
+    // Step 1
+    body += `<div class="mw-quiz-step"><div class="mw-quiz-prompt">第一步：${esc(q.step1Prompt)}</div><div class="mw-opts">`;
+    q.step1Opts.forEach((o, i) => {
+      const cls = st.stage >= 1 && o.ok ? 'ok' : '';
+      const dis = st.stage >= 1 ? ' disabled' : '';
+      body += `<button class="mw-btn ${cls}" data-s1="${i}"${dis}>${esc(o.label)}</button>`;
+    });
+    body += `</div><div class="mw-fb ${st.ok1 ? 'ok' : 'bad'}">${esc(st.fb1)}</div></div>`;
+
+    // Step 2 (shown after step 1 solved)
+    if (st.stage >= 1) {
+      body += `<div class="mw-quiz-step"><div class="mw-quiz-prompt">第二步：${esc(q.step2Prompt)}</div><div class="mw-opts">`;
+      q.step2Opts.forEach((o, i) => {
+        const cls = st.stage >= 2 && o.ok ? 'ok' : '';
+        const dis = st.stage >= 2 ? ' disabled' : '';
+        body += `<button class="mw-btn ${cls}" data-s2="${i}"${dis}>${esc(o.label)}</button>`;
+      });
+      body += `</div><div class="mw-fb ${st.ok2 ? 'ok' : 'bad'}">${esc(st.fb2)}</div></div>`;
+    }
+
+    if (st.stage >= 2 && qIdx < QUIZ.length - 1) {
+      body += `<div style="margin-top:10px"><button class="mw-btn primary" id="q-next-btn">进入第 ${qIdx + 2} 关 →</button></div>`;
+    }
+    if (allDone) {
+      body += `<div class="mw-win" style="margin-top:12px"><b>★ 闯关全部成功！</b><br>Noah 已经分清「同起点减法」「接力加法」和「反向矮字」三种神箭图啦！</div>`;
+    }
+
+    $('quiz-body').innerHTML = body;
+    $('quiz-body').querySelectorAll('[data-s1]').forEach(btn => {
+      btn.onclick = () => {
+        if (st.stage >= 1) return;
+        const opt = q.step1Opts[+btn.dataset.s1];
+        st.fb1 = opt.msg;
+        st.ok1 = opt.ok;
+        if (opt.ok) st.stage = 1;
+        renderQuiz();
+      };
+    });
+    $('quiz-body').querySelectorAll('[data-s2]').forEach(btn => {
+      btn.onclick = () => {
+        if (st.stage >= 2) return;
+        const opt = q.step2Opts[+btn.dataset.s2];
+        st.fb2 = opt.msg;
+        st.ok2 = opt.ok;
+        if (opt.ok) st.stage = 2;
+        renderQuiz();
+      };
+    });
+    const nb = $('q-next-btn');
+    if (nb) nb.onclick = () => { qIdx++; renderQuiz(); };
+  }
+  $('quiz-reset').onclick = () => {
+    qIdx = 0;
+    qState = QUIZ.map(() => ({ stage: 0, fb1: '', ok1: false, fb2: '', ok2: false }));
+    renderQuiz();
+  };
+
+  /* ---------- MAIN LOOP ---------- */
+  let lastWalkKey = '';
+  function tick(now) {
+    const dt = wLast == null ? 0 : Math.min(0.1, (now - wLast) / 1000);
+    wLast = now;
+    if (activeTab === 'walk') {
+      if (wPlaying) {
+        const i = beatAt(wt), b = BEATS[i];
+        let nt = wt + dt * wSpeed;
+        if (i !== skipPause && nt >= b.t1 - EPS) {
+          nt = b.t1 - EPS;
+          setWPlaying(false);
+        }
+        if (nt >= TOTAL - EPS) {
+          nt = TOTAL - EPS;
+          setWPlaying(false);
+        }
+        if (beatAt(nt) !== i) skipPause = -1;
+        wt = nt;
+      }
+      const { i, u, b } = stateAt(wt);
+      const walkKey = `${i}|${u.toFixed(4)}`;
+      if (walkKey !== lastWalkKey) {
+        lastWalkKey = walkKey;
+        $('walk-dyn').innerHTML = b.draw(u);
+      }
+      const atEnd = wt >= b.t1 - 0.03;
+      const isLast = i === BEATS.length - 1;
+      const key = `${i}|${wPlaying}|${atEnd}`;
+      if (key !== capKey) {
+        capKey = key;
+        $('walk-badge').textContent = `第 ${i + 1} / ${BEATS.length} 步 · ${b.name}`;
+        $('walk-text').textContent = b.cap;
+        $('walk-hint').textContent = wPlaying ? '' : (atEnd && isLast ? '动画看完啦！点下面按钮去玩魔法假设法。' : (atEnd ? '已暂停，点「播放」或按空格键看下一步。' : '已暂停。'));
+        $('walk-jump').classList.toggle('mw-hidden', !isLast);
+        $('w-next').disabled = isLast;
+        [...$('walk-chips').children].forEach((c, k) => c.classList.toggle('chip-on', k === i));
+      }
+      const pctNum = Math.round(wt / TOTAL * 100);
+      const pct = (wt / TOTAL * 100).toFixed(2) + '%';
+      $('walk-fill').style.width = pct;
+      $('walk-knob').style.left = pct;
+      scEl.setAttribute('aria-valuenow', String(pctNum));
+      $('w-time').textContent = `${fmtTime(wt)} / ${fmtTime(TOTAL)}`;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.__MW_TEST__ = { stateAt, BEATS, TOTAL, calcHeights, QUIZ };
+
+  seekW(0, false);
+  renderElev();
+  renderCmp();
+  renderQuiz();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
